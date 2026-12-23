@@ -67,7 +67,9 @@ posts.forEach((p) => {
   if (tags.length !== 5) erreurs.push(`#${n} : ${tags.length} hashtags`);
   const corps = p.legende_instagram.split("\n\n")[0];
   if (mots(corps) < 55 || mots(corps) > 95) erreurs.push(`#${n} : légende de ${mots(corps)} mots`);
-  if (/huile essentielle|huiles essentielles/i.test(p.sujet) && !p.slide_4_texte.includes(MENTION_HE))
+  // fiche huile essentielle : la mention standard, ou une formulation plus stricte qui cite grossesse, allaitement et un âge
+  const precautions = (t) => t.includes(MENTION_HE) || (/enceinte|grossesse/i.test(t) && /allait/i.test(t) && /\d+ ans/.test(t));
+  if (/huile essentielle|huiles essentielles/i.test(p.sujet) && !precautions(p.slide_4_texte))
     erreurs.push(`#${n} : mention grossesse/enfants absente`);
 });
 // Dates : calculées en UTC pour éviter tout décalage de fuseau

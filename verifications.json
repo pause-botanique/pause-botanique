@@ -1262,5 +1262,795 @@
     "url": "https://www.anses.fr/fr/content/sprays-et-diffuseurs-base-dhuiles-essentielles-lanses-appelle-la-vigilance"
    }
   ]
+ },
+ "61": {
+  "sujet": "Fatigue de fin d'hiver : les 4 piliers pour retrouver de l'énergie",
+  "date": "2026-12-23",
+  "empreinte": "1d076cf7b4befc49",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Fatigue persistante (> ~4 semaines) ou accompagnée d'autres signes : avis médical",
+    "organisme": "MSD Manuals (version grand public)",
+    "url": "https://www.msdmanuals.com/fr/accueil/sujets-particuliers/symptômes-non-spécifiques/fatigue"
+   },
+   {
+    "affirmation": "L'hypothyroïdie fait partie des causes de fatigue, diagnostic par dosage de TSH",
+    "organisme": "HAS",
+    "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-03/rapport_pertinence_hypothyroidie_vf.pdf"
+   },
+   {
+    "affirmation": "Repères santé publique sur la fatigue",
+    "organisme": "Santé.fr (ministère de la Santé)",
+    "url": "https://www.sante.fr/fatigue"
+   }
+  ]
+ },
+ "62": {
+  "sujet": "Huile essentielle de Marjolaine à coquilles : l'alliée des tensions nerveuses",
+  "date": "2026-12-23",
+  "empreinte": "62977e06c9472a22",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "slide_4_texte (mineure) : La diffusion est proposée sans précaution pour les personnes asthmatiques (huile riche en monoterpènes/terpinen-4-ol, irritante possible des voies respiratoires en diffusion)."
+  ],
+  "sources": [
+   {
+    "affirmation": "Nom latin Origanum majorana L. ; huile volatile dominée par le terpinen-4-ol et le cis-hydrate de sabinène",
+    "organisme": "EMA / HMPC (assessment report Origanum majorana herba)",
+    "url": "https://www.ema.europa.eu/en/documents/herbal-report/final-assessment-report-origanum-majorana-l-herba_en.pdf"
+   },
+   {
+    "affirmation": "Composition de l'huile essentielle de marjolaine (terpinènes, terpinen-4-ol, sabinène)",
+    "organisme": "PubMed Central (revue)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7956842"
+   },
+   {
+    "affirmation": "Prudence générale avec les huiles essentielles pendant la grossesse",
+    "organisme": "Int J Mol Sci (PubMed Central)",
+    "url": "https://www.doi.org/10.3390/ijms22052380"
+   }
+  ]
+ },
+ "63": {
+  "sujet": "Saint-Valentin : un massage à deux avec une huile douce et bien dosée",
+  "date": "2026-12-23",
+  "empreinte": "02636a9c6ad19ddd",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "slide_4_texte (importante) : Fiche Saint-Valentin/massage à deux : il manque l'avertissement que les huiles (végétales, de massage) fragilisent rapidement les préservatifs en latex (risque de rupture : IST, grossesse non désirée).",
+   "legende_instagram (importante) : Même précaution absente de la légende ; ajouter aussi d'éviter les muqueuses (huile essentielle irritante)."
+  ],
+  "sources": [
+   {
+    "affirmation": "Les huiles de massage ne doivent pas être utilisées avec des préservatifs en latex",
+    "organisme": "Planned Parenthood",
+    "url": "https://www.plannedparenthood.org/learn/ask-experts/why-cant-you-use-baby-oil-with-a-condom"
+   },
+   {
+    "affirmation": "Les lubrifiants huileux détériorent le latex des préservatifs en 60 secondes",
+    "organisme": "PubMed (Voeller et al., 1989)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/2535978/"
+   },
+   {
+    "affirmation": "Huile essentielle de lavande vraie : effets indésirables rares, cas très rares d'allergie",
+    "organisme": "EMA / HMPC (Lavandulae aetheroleum)",
+    "url": "https://www.ema.europa.eu/en/medicines/herbal/lavandulae-aetheroleum"
+   },
+   {
+    "affirmation": "Huiles de fruits à coque en usage cutané et allergie",
+    "organisme": "AAAAI",
+    "url": "https://www.aaaai.org/Allergist-Resources/Ask-the-Expert/Answers/Old-Ask-the-Experts/nutoil"
+   }
+  ]
+ },
+ "64": {
+  "sujet": "Les légumineuses en hiver : lentilles, pois chiches et haricots bien préparés",
+  "date": "2026-12-23",
+  "empreinte": "4c734faffdd42330",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "slide_4_texte (importante) : « Bien cuits » est trop vague : les lectines (phytohémagglutinine) des haricots secs ne sont détruites que par une vraie ébullition (trempage puis ≥ 30 min à 100 °C selon les recommandations récentes) ; la mijoteuse/cuisson basse température ne suffit pas et a provoqué des intoxications.",
+   "slide_3_texte (mineure) : Jeter l'eau de trempage manque ; « le cumin facilite la digestion » est une allégation à formuler en usage traditionnel."
+  ],
+  "sources": [
+   {
+    "affirmation": "Lectines des légumineuses sèches : trempage puis ébullition vive ; risques si cuisson insuffisante",
+    "organisme": "Santé Canada",
+    "url": "https://www.canada.ca/fr/sante-canada/services/aliments-nutrition/salubrite-aliments/contaminants-chimiques/toxines-naturelles/lectines-legumineuses.html"
+   },
+   {
+    "affirmation": "Haricots secs : tremper 12 h, jeter l'eau, cuire au moins 30 min dans de l'eau portée à ébullition",
+    "organisme": "Sécurité alimentaire Luxembourg (fiche lectines)",
+    "url": "https://securite-alimentaire.public.lu/dam-assets/fr/publications/fiches/lectines.pdf"
+   },
+   {
+    "affirmation": "Toxi-infection en France liée à des haricots rouges insuffisamment cuits",
+    "organisme": "MesVaccins.net (relais Santé publique)",
+    "url": "https://www.mesvaccins.net/web/news/21156"
+   },
+   {
+    "affirmation": "Trempage 6-12 h et cuisson ≥ 30 min à 100 °C pour désactiver les lectines",
+    "organisme": "UFC-Que Choisir",
+    "url": "https://www.quechoisir.org/actualite-legumineuses-une-preparation-longue-mais-indispensable-n174746/"
+   }
+  ]
+ },
+ "65": {
+  "sujet": "L'hydrolat de fleur d'oranger : douceur pour la peau et la cuisine",
+  "date": "2026-12-23",
+  "empreinte": "8f3df48a6135c97b",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Fleur de bigaradier (Aurantii amari flos, Citrus aurantium) : usage traditionnel doux, pas de monographie HMPC",
+    "organisme": "Altmeyers Enzyklopädie (référence phytothérapie)",
+    "url": "https://altmeyers.org/en/naturopathy/aurantii-amari-flos-160138"
+   },
+   {
+    "affirmation": "Eau florale de fleur d'oranger : risque limité, prudence chez les 0-3 ans pour les produits non rincés",
+    "organisme": "UFC-Que Choisir (comparatif cosmétiques)",
+    "url": "https://www.quechoisir.org/comparatif-ingredients-indesirables-n941/la-vie-claire-fleur-d-oranger-eau-florale-pi916063/"
+   }
+  ]
+ },
+ "66": {
+  "sujet": "La respiration abdominale : 5 minutes pour relâcher les tensions",
+  "date": "2026-12-23",
+  "empreinte": "ef1ff29e59f4fc37",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "La respiration diaphragmatique pourrait aider à réduire le stress ; techniques globalement sûres",
+    "organisme": "NCCIH (NIH)",
+    "url": "https://www.nccih.nih.gov/health/stress/relaxation.htm"
+   },
+   {
+    "affirmation": "Respiration lente : effets modestes sur tension et cortisol ; ne remplace pas un avis médical",
+    "organisme": "NCCIH (NIH)",
+    "url": "https://www.nccih.nih.gov/health/providers/digest/mind-and-body-approaches-for-stress-science"
+   }
+  ]
+ },
+ "67": {
+  "sujet": "Lavande vraie ou lavande aspic : deux huiles essentielles à ne pas confondre",
+  "date": "2026-12-23",
+  "empreinte": "980a8aa8305e64c9",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "slide_4_texte (mineure) : Huile riche en camphre (10-25 %) et 1,8-cinéole (25-35 %), molécules potentiellement convulsivantes : « prudence » est trop faible pour l'épilepsie, et l'application doit rester diluée/ponctuelle."
+  ],
+  "sources": [
+   {
+    "affirmation": "Lavande aspic : linalol 35-51 %, 1,8-cinéole 26-32 %, camphre 10-18 %",
+    "organisme": "PubMed (Carrasco et al., 2015)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26441063/"
+   },
+   {
+    "affirmation": "Lavandin = hybride Lavandula angustifolia × Lavandula latifolia",
+    "organisme": "Kew – Plants of the World Online",
+    "url": "https://powo.science.kew.org/taxon/449048-1"
+   },
+   {
+    "affirmation": "Camphre neurotoxique ; convulsions décrites (camphre, 1,8-cinéole)",
+    "organisme": "Tisserand Institute (R. Tisserand)",
+    "url": "https://tisserandinstitute.org/wp-content/uploads/2016/06/Proof-of-Safety-Robert-Tisserand.pdf"
+   },
+   {
+    "affirmation": "Lavande vraie : usage traditionnel détente/sommeil, adultes et > 12 ans dans la monographie",
+    "organisme": "EMA / HMPC",
+    "url": "https://www.ema.europa.eu/en/medicines/herbal/lavandulae-aetheroleum"
+   }
+  ]
+ },
+ "68": {
+  "sujet": "L'ortie : une plante de saison à redécouvrir en infusion",
+  "date": "2026-12-23",
+  "empreinte": "6b09cceef81bc1c6",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "slide_4_texte (importante) : La monographie EMA déconseille l'usage pendant la grossesse ET l'allaitement ; l'allaitement est omis.",
+   "legende_instagram (mineure) : Nom latin absent ; rappeler de boire suffisamment et de consulter si fièvre, brûlures urinaires ou sang dans les urines (mises en garde EMA)."
+  ],
+  "sources": [
+   {
+    "affirmation": "Usage traditionnel des feuilles d'ortie pour augmenter le volume urinaire ; 2-4 g par tasse ; non recommandé < 12 ans, grossesse et allaitement ; contre-indiqué si restriction hydrique (maladie cardiaque ou rénale sévère)",
+    "organisme": "EMA / HMPC (monographie Urticae folium, EMA/HMPC/508015/2007)",
+    "url": "https://www.ema.europa.eu/en/documents/herbal-monograph/final-community-herbal-monograph-urtica-dioica-l-urtica-urens-l-folium_en.pdf"
+   },
+   {
+    "affirmation": "Données de sécurité insuffisantes (enfants, grossesse, allaitement)",
+    "organisme": "EMA / HMPC (addendum assessment report Urticae folium)",
+    "url": "https://ema.europa.eu/en/documents/herbal-report/addendum-assessment-report-urtica-dioica-l-urtica-urens-l-folium_en.pdf"
+   }
+  ]
+ },
+ "69": {
+  "sujet": "L'huile végétale d'amande douce : la base des soins et des massages",
+  "date": "2026-12-23",
+  "empreinte": "86c98f57f9e7e177",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Allergie aux fruits à coque et huiles végétales en usage cutané (huiles non raffinées plus à risque)",
+    "organisme": "AAAAI",
+    "url": "https://www.aaaai.org/Allergist-Resources/Ask-the-Expert/Answers/Old-Ask-the-Experts/nutoil"
+   },
+   {
+    "affirmation": "Évaluation de sécurité des huiles végétales cosmétiques dont l'huile d'amande douce (Prunus amygdalus dulcis oil)",
+    "organisme": "Cosmetic Ingredient Review (Int J Toxicol)",
+    "url": "https://journals.sagepub.com/doi/10.1177/1091581817740569"
+   },
+   {
+    "affirmation": "L'amande est un allergène fréquent des fruits à coque",
+    "organisme": "Thermo Fisher (fiche allergène clinicien)",
+    "url": "https://www.thermofisher.com/allergy/us/en/allergen-fact-sheets/almond.html"
+   }
+  ]
+ },
+ "70": {
+  "sujet": "Le sucre caché : apprendre à lire les étiquettes",
+  "date": "2026-12-23",
+  "empreinte": "45684cf692b9fbae",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "slide_3_texte (importante) : Imprécision : la ligne « dont sucres » compte tous les sucres, y compris ceux naturellement présents dans le lait et les fruits ; l'OMS vise les sucres libres (ajoutés + miel, sirops, jus), avec une recommandation forte < 10 % des apports et une cible conditionnelle < 5 % (~25 g/j)."
+  ],
+  "sources": [
+   {
+    "affirmation": "Sucres libres < 10 % de l'apport énergétique, idéalement < 5 % (~25 g/j) ; sucres des fruits frais et du lait non concernés",
+    "organisme": "OMS",
+    "url": "https://www.who.int/news/item/04-03-2015-who-calls-on-countries-to-reduce-sugars-intake-among-adults-and-children"
+   },
+   {
+    "affirmation": "Ligne directrice OMS sur l'apport en sucres",
+    "organisme": "OMS",
+    "url": "https://www.who.int/publications/i/item/9789241549028"
+   },
+   {
+    "affirmation": "Ne pas dépasser 100 g/j de sucres totaux hors lactose et galactose chez l'adulte",
+    "organisme": "ANSES",
+    "url": "https://www.anses.fr/fr/content/sucres-dans-lalimentation"
+   }
+  ]
+ },
+ "71": {
+  "sujet": "Huile essentielle de Gaulthérie : précautions indispensables",
+  "date": "2026-12-23",
+  "empreinte": "6e1eca044d723917",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "slide_4_texte (critique) : Pour une HE à ~98 % de salicylate de méthyle, grossesse, allaitement et enfants relèvent de la contre-indication, pas d'un simple « déconseillé sans avis ». Il manque aussi l'asthme (asthme induit par l'aspirine). Moins de 5 ml avalés peuvent tuer un jeune enfant.",
+   "slide_3_texte (mineure) : « Quelques gouttes » est vague pour une huile aussi concentrée en salicylate. Il faut une dilution concrète (≈1 %, sous le maximum cutané de 2,4 % donné par Tisserand & Young) et une durée courte.",
+   "legende_instagram (importante) : La légende ne cite aucune contre-indication (grossesse, allaitement, enfants, anticoagulants)."
+  ],
+  "sources": [
+   {
+    "affirmation": "Moins de 5 ml (environ une cuillère à café) d'huile de gaulthérie peut tuer un jeune enfant",
+    "organisme": "Manuel MSD (version professionnelle)",
+    "url": "https://www.msdmanuals.com/fr/professional/blessures-empoisonnement/intoxications-empoisonnements/intoxication-par-aspirine-et-autres-salicylates"
+   },
+   {
+    "affirmation": "Gaultheria procumbens / G. fragrantissima : monographie, à éviter pendant la grossesse",
+    "organisme": "Egyptian Drug Authority (monographie de plante)",
+    "url": "https://www.edaegypt.gov.eg/media/i3cgydem/gaultheria-procumbens-l-and-g-fragrantissima-wall-%D8%B4%D8%A7%D9%89-%D9%83%D9%86%D8%AF%D8%A7.pdf"
+   },
+   {
+    "affirmation": "Le salicylate de méthyle appliqué sur la peau potentialise la warfarine (INR augmenté) ; à éviter pendant la grossesse et chez le jeune enfant",
+    "organisme": "RxList / WebMD (Natural Medicines)",
+    "url": "https://www.rxlist.com/wintergreen/supplements.htm"
+   },
+   {
+    "affirmation": "Maximum cutané de 2,4 % selon Tisserand & Young",
+    "organisme": "AromaWeb (cite Essential Oil Safety, 2e éd.)",
+    "url": "https://aromaweb.com/essential-oils/wintergreen-oil.asp"
+   }
+  ]
+ },
+ "72": {
+  "sujet": "Le bain chaud aux sels d'Epsom : mode d'emploi et précautions",
+  "date": "2026-12-23",
+  "empreinte": "0ce59423b8238083",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "slide_4_texte (importante) : L'insuffisance rénale manque : c'est le principal facteur de risque d'hypermagnésémie liée aux sels de magnésium."
+  ],
+  "sources": [
+   {
+    "affirmation": "L'hypermagnésémie survient surtout en cas d'insuffisance rénale avec des sels de magnésium (Epsom)",
+    "organisme": "Manuel Merck (grand public)",
+    "url": "https://merckmanuals.com/home/hormonal-and-metabolic-disorders/electrolyte-balance/hypermagnesemia-high-level-of-magnesium-in-the-blood"
+   },
+   {
+    "affirmation": "Hypermagnésémie mortelle après ingestion de sel d'Epsom (d'où « ne les avale jamais »)",
+    "organisme": "PubMed Central (rapport de cas)",
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6230454/"
+   },
+   {
+    "affirmation": "L'absorption transcutanée du magnésium n'est pas démontrée scientifiquement",
+    "organisme": "Gröber et al., Nutrients 2017 (PMC)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5579607"
+   }
+  ]
+ },
+ "73": {
+  "sujet": "Le tilleul : l'infusion douce des soirées d'hiver",
+  "date": "2026-12-23",
+  "empreinte": "d8af71609e245207",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "slide_4_texte (mineure) : « Chez l'enfant » sans âge. La monographie EMA ne recommande pas l'usage contre le stress avant 12 ans (ni contre le rhume avant 4 ans)."
+  ],
+  "sources": [
+   {
+    "affirmation": "Fleur de tilleul (Tilia cordata, T. platyphyllos, T. × vulgaris) : usage traditionnel contre les symptômes du rhume et le stress mental léger, en infusion d'environ 1,5 g par tasse",
+    "organisme": "EMA/HMPC – monographie communautaire de plante",
+    "url": "https://www.ema.europa.eu/en/documents/herbal-monograph/final-community-herbal-monograph-tilia-cordata-miller-tilia-platyphyllos-scop-tilia-x-vulgaris-heyne_en.pdf"
+   },
+   {
+    "affirmation": "Domaines thérapeutiques : toux et rhume, stress mental et troubles de l'humeur",
+    "organisme": "EMA – fiche Tiliae flos",
+    "url": "https://www.ema.europa.eu/en/medicines/herbal/tiliae-flos"
+   }
+  ]
+ },
+ "74": {
+  "sujet": "Huile essentielle de Mandarine : la douceur des soirées",
+  "date": "2026-12-23",
+  "empreinte": "c0652e80092182a7",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "slide_4_texte (importante) : Fiche consacrée à la diffusion sans précaution pour l'asthme ni les animaux. À l'inverse, la mention du soleil est excessive : l'HE de mandarine exprimée n'est pas phototoxique selon Tisserand.",
+   "legende_instagram (mineure) : « Comme les autres agrumes » laisse croire que la mandarine exprimée est photosensibilisante, ce qui est faux selon Tisserand & Young (bergamote, citron et citron vert le sont)."
+  ],
+  "sources": [
+   {
+    "affirmation": "L'HE de mandarine (fruit, exprimée) contient trop peu de furocoumarines pour être phototoxique",
+    "organisme": "Tisserand Institute",
+    "url": "https://tisserandinstitute.org/safety/phototoxicity/"
+   },
+   {
+    "affirmation": "Tisserand & Young : l'HE de mandarine n'est pas phototoxique (à la différence du petitgrain de mandarinier)",
+    "organisme": "AromaWeb (cite Essential Oil Safety)",
+    "url": "https://aromaweb.com/articles/phototoxicity-essential-oils.php"
+   }
+  ]
+ },
+ "75": {
+  "sujet": "Le fer et la fatigue : les bons réflexes dans l'assiette",
+  "date": "2026-12-23",
+  "empreinte": "95918918f3e33ce0",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Le fer héminique (d'origine animale) est mieux absorbé que le fer non héminique ; la vitamine C augmente l'absorption et les tanins la diminuent",
+    "organisme": "ANSES",
+    "url": "https://www.anses.fr/fr/content/tout-savoir-sur-le-fer"
+   },
+   {
+    "affirmation": "Le thé pris pendant le repas réduit l'absorption du fer non héminique ; environ une heure après le repas, il n'interfère plus",
+    "organisme": "Santé.fr (ministère de la Santé)",
+    "url": "https://www.sante.fr/decryptage/nos-reponses/boire-du-en-mangeant-empeche-t-il-labsorption-du-fer"
+   }
+  ]
+ },
+ "76": {
+  "sujet": "Les bains de forêt : se ressourcer au contact des arbres",
+  "date": "2026-12-23",
+  "empreinte": "f5e40096a55a446e",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "slide_4_texte (mineure) : La fiche est publiée en hiver, en pleine saison de chasse : il manque le réflexe de vérifier les jours de chasse.",
+   "slide_3_texte (mineure) : « Suffisent pour en profiter » est une promesse un peu forte : les études sont peu nombreuses et l'effet placebo est possible."
+  ],
+  "sources": [
+   {
+    "affirmation": "Méta-analyse : baisse du cortisol après un bain de forêt, avec des données limitées et un effet placebo possible",
+    "organisme": "PubMed (Antonelli et al., 2019)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31001682/"
+   },
+   {
+    "affirmation": "Revue systématique de la recherche médicale sur le shinrin-yoku",
+    "organisme": "PubMed Central",
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6886167/"
+   },
+   {
+    "affirmation": "Au retour d'une balade, inspecter soigneusement son corps (tiques)",
+    "organisme": "Ministère de la Santé",
+    "url": "https://sante.gouv.fr/cet-ete-adoptons-les-bons-gestes-pour-se-proteger-des-tiques"
+   },
+   {
+    "affirmation": "Sécurité des non-chasseurs pendant la saison de chasse",
+    "organisme": "OFB",
+    "url": "https://ofb.gouv.fr/la-securite-a-la-chasse"
+   }
+  ]
+ },
+ "77": {
+  "sujet": "L'hydrolat de rose de Damas : la lotion douce du visage",
+  "date": "2026-12-23",
+  "empreinte": "e4c579b876dcc773",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "slide_3_texte (mineure) : Les fabricants déconseillent le contact direct avec l'œil, et un hydrolat n'est pas stérile."
+  ],
+  "sources": [
+   {
+    "affirmation": "Conservation au réfrigérateur et utilisation dans les 6 mois après ouverture",
+    "organisme": "Fiche technique fabricant (Aroma-Zone)",
+    "url": "https://www.aroma-zone.com/aroma/fichehydrolatrose.asp"
+   },
+   {
+    "affirmation": "Ne pas vaporiser directement dans les yeux, éviter le contour des yeux ; 6 mois maximum après ouverture",
+    "organisme": "Fiche produit Pranarom (Easypara)",
+    "url": "https://www.easypara.fr/rose-de-damas-bio-50-ml.html"
+   }
+  ]
+ },
+ "78": {
+  "sujet": "Le millepertuis : une plante aux nombreuses interactions médicamenteuses",
+  "date": "2026-12-23",
+  "empreinte": "75d997534245a383",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "slide_4_texte (importante) : Il manque la grossesse, l'allaitement et l'âge (le Vidal place les moins de 18 ans en précaution, avec une posologie réservée aux adultes).",
+   "slide_3_texte (importante) : Il manque les immunosuppresseurs (risque de rejet de greffe), les antiépileptiques et la digoxine (« traitements du cœur »), tous classés critiques par le Vidal.",
+   "slide_2_texte (mineure) : Garder le ton d'un usage reconnu sans promesse ; le nom latin (Hypericum perforatum) n'apparaît nulle part."
+  ],
+  "sources": [
+   {
+    "affirmation": "Interactions critiques : contraceptifs, AVK, immunosuppresseurs, antirétroviraux, digoxine, antiépileptiques ; syndrome sérotoninergique avec les ISRS/IMAO ; photosensibilisation ; moins de 18 ans en précaution",
+    "organisme": "Vidal",
+    "url": "https://www.vidal.fr/medicaments/substances/millepertuis-15066.html"
+   },
+   {
+    "affirmation": "Avis HMPC 2023 : usage traditionnel oral jugé non justifié en raison du risque élevé d'interactions",
+    "organisme": "EMA/HMPC",
+    "url": "https://www.ema.europa.eu/en/documents/herbal-opinion/opinion-hmpc-european-union-herbal-monograph-hypericum-perforatum-l-herba-revision-1_en.pdf"
+   },
+   {
+    "affirmation": "Le millepertuis est un inducteur enzymatique (Thésaurus des interactions médicamenteuses)",
+    "organisme": "ANSM",
+    "url": "https://www.ansm.sante.fr/documents/reference/thesaurus-des-interactions-medicamenteuses-1"
+   }
+  ]
+ },
+ "79": {
+  "sujet": "Les galettes de sarrasin : une recette d'hiver naturellement sans gluten",
+  "date": "2026-12-23",
+  "empreinte": "5a7471e74c54f6b9",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "L'allergie au sarrasin peut provoquer une anaphylaxie médiée par les IgE",
+    "organisme": "PubMed Central (Norbäck & Wieslander, 2021)",
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8005110/"
+   },
+   {
+    "affirmation": "Mention « sans gluten » encadrée (≤ 20 mg/kg) ; allergènes réglementaires selon le règlement UE 1169/2011",
+    "organisme": "Service-public.fr",
+    "url": "https://entreprendre.service-public.gouv.fr/vosdroits/F32192?profil=tout"
+   },
+   {
+    "affirmation": "Le sarrasin est aussi vendu sous le nom de « blé noir » ; l'allergie impose de l'éviter",
+    "organisme": "Anaphylaxis UK",
+    "url": "https://www.anaphylaxis.org.uk/wp-content/uploads/2022/10/Buckwheat-Factsheet-V4-Final-2025.pdf"
+   }
+  ]
+ },
+ "80": {
+  "sujet": "Huile essentielle d'Hélichryse italienne : l'huile des bleus et des bosses",
+  "date": "2026-12-23",
+  "empreinte": "d0ea9f47b7a27463",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "slide_4_texte (mineure) : Il manque une durée limitée et la précaution d'allergie aux astéracées (immortelle = famille des Asteraceae)."
+  ],
+  "sources": [
+   {
+    "affirmation": "L'effet anticoagulant de l'immortelle n'est pas démontré ; les italidiones sont des β-dicétones (la prudence sous anticoagulant reste raisonnable)",
+    "organisme": "Tisserand Institute",
+    "url": "https://tisserandinstitute.org/immortelle-oil-to-coagulate-or-not-to-coagulate/"
+   },
+   {
+    "affirmation": "Tisserand & Young n'indiquent pas de précaution particulière ; italidiones 3 à 10 %",
+    "organisme": "AromaWeb (cite Essential Oil Safety)",
+    "url": "https://www.aromaweb.com/essential-oils/helichrysum-oil.asp"
+   },
+   {
+    "affirmation": "Contre-indications en aromathérapie (hélichryse : aucune connue)",
+    "organisme": "International Federation of Aromatherapists",
+    "url": "https://ifaroma.org/application/files/7515/5499/8821/CONTRAINDICATIONS_IN_AROMATHERAPY_GUIDELINES.pdf"
+   }
+  ]
+ },
+ "81": {
+  "sujet": "Auto-massage du visage et des tempes : 3 minutes pour relâcher les tensions",
+  "date": "2026-12-23",
+  "empreinte": "231b2ccb27062561",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Le massage fait partie des activités relaxantes conseillées en cas de céphalée de tension ; consulter si maux de tête fréquents (plusieurs par semaine) ou intenses",
+    "organisme": "NHS",
+    "url": "https://www.nhs.uk/conditions/tension-headaches/"
+   },
+   {
+    "affirmation": "Consulter si les maux de tête sont réguliers ou s'aggravent ; signes d'alerte justifiant un avis urgent",
+    "organisme": "NHS",
+    "url": "https://www.nhs.uk/conditions/headaches/"
+   }
+  ]
+ },
+ "82": {
+  "sujet": "Le thé vert : bienfaits et précautions",
+  "date": "2026-12-23",
+  "empreinte": "7707e0285812db04",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "slide_4_texte (importante) : Allaitement non mentionné (EFSA : 200 mg de caféine/j max. pendant la grossesse ET l'allaitement) ; interactions médicamenteuses absentes (le thé vert réduit l'absorption du nadolol et d'autres médicaments ; il freine aussi l'absorption du fer et de l'acide folique).",
+   "legende_instagram (mineure) : Hashtag mal orthographié."
+  ],
+  "sources": [
+   {
+    "affirmation": "Les compléments apportant ≥ 800 mg/j d'EGCG sont associés à un risque d'atteinte hépatique ; les infusions traditionnelles sont considérées comme sûres",
+    "organisme": "EFSA",
+    "url": "https://www.efsa.europa.eu/en/press/news/180418"
+   },
+   {
+    "affirmation": "Avis scientifique sur la sécurité des catéchines du thé vert",
+    "organisme": "EFSA",
+    "url": "https://www.efsa.europa.eu:443/en/efsajournal/pub/5239"
+   },
+   {
+    "affirmation": "Caféine : jusqu'à 200 mg/j sans risque pendant la grossesse et l'allaitement",
+    "organisme": "EFSA",
+    "url": "https://efsa.europa.eu/en/efsajournal/pub/4102"
+   },
+   {
+    "affirmation": "Pas de problème de sécurité pour le thé vert en boisson chez l'adulte ; contient de la caféine ; effets indésirables des extraits",
+    "organisme": "NCCIH",
+    "url": "https://nccih.nih.gov/health/green-tea"
+   },
+   {
+    "affirmation": "Le thé vert peut diminuer l'absorption du fer et de l'acide folique, et les taux sanguins de nadolol",
+    "organisme": "MSD Manuals",
+    "url": "https://msdmanuals.com/home/special-subjects/dietary-supplements-and-vitamins/green-tea"
+   }
+  ]
+ },
+ "83": {
+  "sujet": "L'huile végétale d'argan : nourrir la peau et les cheveux secs",
+  "date": "2026-12-23",
+  "empreinte": "f702c4ca325eb729",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Huile alimentaire issue d'amandons torréfiés, huile cosmétique d'amandons non torréfiés ; composition (acides gras, tocophérols)",
+    "organisme": "Frontiers in Nutrition (revue, 2022)",
+    "url": "https://www.frontiersin.org/articles/10.3389/fnut.2021.804587/full"
+   },
+   {
+    "affirmation": "Des réactions allergiques à l'huile d'argan cosmétique ont été rapportées (cas isolés) : intérêt du test cutané préalable",
+    "organisme": "Revue pharmacognosie (DergiPark)",
+    "url": "https://dergipark.org.tr/en/download/article-file/2096399"
+   }
+  ]
+ },
+ "84": {
+  "sujet": "Le kéfir de fruits : une boisson fermentée maison",
+  "date": "2026-12-23",
+  "empreinte": "4682fe07fdda0b9b",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "slide_4_texte (importante) : La présence d'alcool justifie d'éviter la boisson pendant la grossesse et chez l'enfant (un simple « demande conseil » est insuffisant) ; enfants non mentionnés.",
+   "legende_instagram (importante) : « très faible quantité d'alcool » minimise : en Australie 74 % des kéfirs de fruits testés dépassaient 0,5 % vol., une partie dépassait 1 %, et la teneur augmente avec la durée de fermentation (fait maison : plus variable)."
+  ],
+  "sources": [
+   {
+    "affirmation": "Les boissons fermentées (kéfir de fruits, kombucha) contiennent de l'alcool, dont la teneur peut augmenter avec le temps",
+    "organisme": "NSW Health (Australie)",
+    "url": "https://www.health.nsw.gov.au/aod/resources/Pages/fermented-drinks-and-alcohol.aspx"
+   },
+   {
+    "affirmation": "74 % des kéfirs de fruits testés > 0,5 % d'alcool ; hausse de la teneur au cours de la conservation",
+    "organisme": "Food Standards Australia New Zealand",
+    "url": "https://www.foodstandards.gov.au/sites/default/files/science-data/surveillance/Documents/Summary Coordinated survey of alcohol content and labelling of fermented soft drinks.pdf"
+   },
+   {
+    "affirmation": "19 % des kéfirs de fruits du commerce analysés dépassaient 1 % vol.",
+    "organisme": "BCIT Environmental Health Journal",
+    "url": "https://journals.bcit.ca/index.php/ehj/article/view/21"
+   }
+  ]
+ },
+ "85": {
+  "sujet": "Huile essentielle d'Ylang-ylang : la fleur de la détente, à doser avec parcimonie",
+  "date": "2026-12-23",
+  "empreinte": "dc7746eb0ba659d5",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "slide_4_texte (importante) : « Très diluée » sans repère chiffré alors que l'ylang-ylang est l'une des HE les plus sensibilisantes (Tisserand suit la limite IFRA de 0,8 %) ; précaution asthme absente pour une fiche centrée sur la diffusion."
+  ],
+  "sources": [
+   {
+    "affirmation": "L'ylang-ylang est l'une des huiles essentielles les plus réactives pour la peau ; limite dermique de 0,8 % (IFRA)",
+    "organisme": "Robert Tisserand (co-auteur d'Essential Oil Safety)",
+    "url": "https://roberttisserand.com/2011/07/question-answer-ylangylang-safety-perfume/"
+   },
+   {
+    "affirmation": "Réactions de sensibilisation cutanée rapportées chez l'animal et l'humain",
+    "organisme": "Food and Chemical Toxicology (PubMed)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17980945/"
+   },
+   {
+    "affirmation": "Les vapeurs d'huiles essentielles peuvent irriter les voies respiratoires et aggraver l'asthme ; avis médical avant usage autour d'un enfant",
+    "organisme": "UK Health Security Agency (gov.uk)",
+    "url": "https://www.gov.uk/chemical-risks-to-human-health/essential-oils"
+   },
+   {
+    "affirmation": "Les HE sont déconseillées aux enfants et aux femmes enceintes ; avis d'un pharmacien",
+    "organisme": "ANSES",
+    "url": "https://www.anses.fr/fr/content/huiles-essentielles-risques-et-precautions"
+   }
+  ]
+ },
+ "86": {
+  "sujet": "Le gratte-langue : un geste simple d'hygiène buccale",
+  "date": "2026-12-23",
+  "empreinte": "d04e1233e78af7f2",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "slide_2_texte (mineure) : Effet présenté comme acquis : Cochrane ne trouve qu'un effet faible et de courte durée ; l'ADA estime qu'il n'est pas prouvé que gratter la langue prévienne la mauvaise haleine. Nuancer.",
+   "legende_instagram (mineure) : Même nuance sur l'efficacité."
+  ],
+  "sources": [
+   {
+    "affirmation": "Les gratte-langue réduisent un peu plus que la brosse les composés soufrés volatils ; effet faible et de courte durée",
+    "organisme": "Cochrane (Outhouse et al., 2006)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17004573/"
+   },
+   {
+    "affirmation": "Pas de preuve que gratter la langue prévienne la mauvaise haleine ; les bactéries se reforment rapidement",
+    "organisme": "American Dental Association (MouthHealthy)",
+    "url": "https://www.mouthhealthy.org/en/az-topics/t/tongue-scrapers"
+   },
+   {
+    "affirmation": "Revue Cochrane élargie : preuves de très faible certitude pour le nettoyage mécanique de la langue",
+    "organisme": "Cochrane",
+    "url": "https://www.cochrane.org/CD012213"
+   }
+  ]
+ },
+ "87": {
+  "sujet": "Bien conserver ses huiles essentielles et ses hydrolats",
+  "date": "2026-12-23",
+  "empreinte": "469726eaa6b25be5",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "slide_4_texte (importante) : Conduite à tenir en cas d'ingestion accidentelle absente (motif fréquent d'appels aux centres antipoison selon l'ANSES) ; la phrase « Déconseillé aux… » n'a pas de sujet dans une fiche sur la conservation."
+  ],
+  "sources": [
+   {
+    "affirmation": "Garder les huiles essentielles hors de portée des enfants ; hausse des appels aux centres antipoison",
+    "organisme": "ANSES",
+    "url": "https://www.anses.fr/fr/content/huiles-essentielles-risques-et-precautions"
+   },
+   {
+    "affirmation": "Flacons et diffuseurs à ranger hors de portée des jeunes enfants, comme les médicaments",
+    "organisme": "ANSES",
+    "url": "https://www.anses.fr/fr/content/sprays-et-diffuseurs-base-dhuiles-essentielles-lanses-appelle-la-vigilance"
+   },
+   {
+    "affirmation": "Les hydroperoxydes formés par l'auto-oxydation (limonène, linalol) sont les principaux allergènes ; l'oxydation augmente aussi l'irritation",
+    "organisme": "Commission européenne (SCCS)",
+    "url": "https://ec.europa.eu/health/scientific_committees/opinions_layman/perfume-allergies/en/figtableboxes/table-5-1.htm"
+   },
+   {
+    "affirmation": "L'oxydation à l'air augmente l'irritation cutanée des terpènes",
+    "organisme": "PubMed (Contact Dermatitis)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19125719/"
+   }
+  ]
+ },
+ "88": {
+  "sujet": "Le jeûne intermittent : ce qu'il faut savoir avant de commencer",
+  "date": "2026-12-23",
+  "empreinte": "548f612a83c8b14b",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "slide_4_texte (importante) : Populations à risque incomplètes : maigreur/dénutrition et traitements médicamenteux réguliers (risque d'hypoglycémie, de malaise) non cités.",
+   "legende_instagram (mineure) : Allaitement absent de la légende ; incohérence avec la slide (« diabétiques » vs « diabète traité »)."
+  ],
+  "sources": [
+   {
+    "affirmation": "Femmes enceintes ou allaitantes et personnes anorexiques ou boulimiques ne devraient jamais pratiquer ce type de jeûne ; perturbation du contrôle glycémique",
+    "organisme": "Santé.fr (ministère de la Santé)",
+    "url": "https://www.sante.fr/decryptage/nos-reponses/le-jeune-occasionnel-est-il-bon-pour-la-sante-permet-il-de-perdre-du-poids"
+   },
+   {
+    "affirmation": "Essai TREATY : restriction horaire + restriction calorique pas plus efficace que la restriction calorique seule",
+    "organisme": "New England Journal of Medicine (PubMed)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35443107/"
+   },
+   {
+    "affirmation": "Essai TREAT : la restriction horaire seule n'est pas plus efficace pour la perte de poids",
+    "organisme": "JAMA Internal Medicine (PubMed)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32986097/"
+   }
+  ]
+ },
+ "89": {
+  "sujet": "Huile essentielle de Lemongrass : fraîcheur en diffusion, prudence sur la peau",
+  "date": "2026-12-23",
+  "empreinte": "09931623c7f6084b",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "slide_4_texte (importante) : Grossesse/allaitement : Tisserand & Young signalent un risque tératogène (citral) et l'IFA, qui s'appuie sur eux, recommande d'éviter le lemongrass pendant la grossesse et l'allaitement : « sans avis médical » est trop permissif. Pas de repère de dilution (sensibilisant modéré ; max. ~0,7 % selon Tisserand & Young, chiffre rapporté par des sources secondaires). Asthme non cité.",
+   "slide_3_texte (mineure) : « Une huile plus douce » est ambigu (on pourrait comprendre une huile végétale, inadaptée à un diffuseur).",
+   "legende_instagram (mineure) : Même ambiguïté ; grossesse non évoquée dans la légende."
+  ],
+  "sources": [
+   {
+    "affirmation": "Lemongrass : éviter pendant la grossesse et l'allaitement, sensibilisant cutané modéré, interaction CYP2B6 (d'après Tisserand & Young)",
+    "organisme": "International Federation of Aromatherapists",
+    "url": "https://ifaroma.org/application/files/7515/5499/8821/CONTRAINDICATIONS_IN_AROMATHERAPY_GUIDELINES.pdf"
+   },
+   {
+    "affirmation": "Le citral et le myrcène du lemongrass ont provoqué des malformations chez le rat : éviter pendant la grossesse",
+    "organisme": "Memorial Sloan Kettering Cancer Center",
+    "url": "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/lemongrass"
+   },
+   {
+    "affirmation": "Le citral est le constituant principal de l'huile de lemongrass ; classification comme sensibilisant cutané",
+    "organisme": "ECHA",
+    "url": "https://echa.europa.eu/documents/10162/daf0b846-f53d-f173-f741-ac4ddf74629e"
+   },
+   {
+    "affirmation": "Les vapeurs d'HE peuvent déclencher ou aggraver l'asthme",
+    "organisme": "UK Health Security Agency (gov.uk)",
+    "url": "https://www.gov.uk/chemical-risks-to-human-health/essential-oils"
+   }
+  ]
+ },
+ "90": {
+  "sujet": "Les herbes aromatiques sur le balcon : préparer ses plantations de printemps",
+  "date": "2026-12-23",
+  "empreinte": "25ffa809c18e208c",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "slide_4_texte (mineure) : Avertissement trop vague : la ciboulette (Allium) et la menthe, citées dans la fiche, sont listées toxiques pour chats et chiens par l'ASPCA (ciboulette : anémie hémolytique).",
+   "slide_3_texte (mineure) : Quatre heures de soleil sont insuffisantes pour le basilic, le thym et le romarin, qui demandent le plein soleil et un endroit chaud (RHS)."
+  ],
+  "sources": [
+   {
+    "affirmation": "La ciboulette (Allium schoenoprasum) est toxique pour chiens, chats et chevaux",
+    "organisme": "ASPCA Animal Poison Control",
+    "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/chives"
+   },
+   {
+    "affirmation": "La menthe (Mentha sp.) est toxique pour chiens, chats et chevaux (vomissements, diarrhée)",
+    "organisme": "ASPCA Animal Poison Control",
+    "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/mint"
+   },
+   {
+    "affirmation": "Basilic : semis à l'intérieur dès mars, sortie après les dernières gelées, en plein soleil dans un endroit chaud",
+    "organisme": "Royal Horticultural Society",
+    "url": "https://www.rhs.org.uk/herbs/basil"
+   },
+   {
+    "affirmation": "Culture des aromatiques en pots",
+    "organisme": "Royal Horticultural Society",
+    "url": "https://rhs.org.uk/herbs/containers"
+   }
+  ]
  }
 }
