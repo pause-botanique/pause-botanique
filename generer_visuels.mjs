@@ -8,6 +8,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { empreinte, lireVerifications, blocage } from "./outils/verification.mjs";
+import { fabriquerReel } from "./outils/reel.mjs";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const COMPTE = "@Pause.Botanique";
@@ -93,6 +94,14 @@ if (erreurs.length) {
 console.log(`Contrôles OK : ${posts.length} posts conformes, bio de ${BIO.length}/150 caractères, du ${posts[0].date} au ${posts.at(-1).date}.`);
 if (process.argv.includes("--check")) process.exit(0);
 
+// Légende du Reel : courte, renvoie vers le carrousel ; reprend les hashtags et la mention légale de la fiche
+function legendeReel(p) {
+  const [corps] = p.legende_instagram.split("\n\n");
+  const tags = (p.legende_instagram.match(/#\w+/gu) || []).join(" ");
+  const phrase = corps.split(/(?<=[.!?])\s/)[0];
+  return `${p.slide_1_titre}\n\n${phrase}\n\nLa fiche complète est en carrousel sur le profil : enregistre-la pour la garder sous la main.\n\n${tags}\n\n${MENTION_LEGALE}`;
+}
+
 // ---------- CSV (colonnes du Google Sheet) ----------
 const COLONNES = ["Sujet", "Statut", "Slide_1_Titre", "Slide_2_Titre", "Slide_2_Texte", "Slide_3_Titre",
   "Slide_3_Texte", "Slide_4_Titre", "Slide_4_Texte", "Slide_5_Titre", "Slide_5_Texte", "Legende_Instagram", "Date_Publication"];
@@ -114,7 +123,7 @@ mkdirSync(join(ROOT, "apercu"), { recursive: true });
 writeFileSync(join(ROOT, "apercu", "posts.json"), JSON.stringify({
   profil: { identifiant: IDENTIFIANT, nom: NOM_AFFICHE, bio: BIO },
   posts: posts.map((p) => ({ n: p.n, dir: dossierDe(p), titre: p.slide_1_titre, sujet: p.sujet,
-    motif: p.motif, date: p.date, quand: p.date_lisible, legende: p.legende_instagram, empreinte: p.empreinte })),
+    motif: p.motif, date: p.date, quand: p.date_lisible, legende: p.legende_instagram, legende_reel: legendeReel(p), empreinte: p.empreinte })),
 }));
 
 // ---------- Visuels ----------
@@ -214,6 +223,7 @@ if (seulProfil || !choix.length) {
   console.log("✓ profil/photo_profil.png");
 }
 const page = await browser.newPage({ viewport: { width: 1080, height: 1350 } });
+const pageStory = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
 const debordements = [];
 for (const [idx, p] of posts.entries()) {
   const n = p.n;
@@ -233,6 +243,26 @@ for (const [idx, p] of posts.entries()) {
     // JPEG pour l'API Instagram (elle n'accepte que ce format)
     await page.screenshot({ path: join(dossier, `slide_${i}.jpg`), type: "jpeg", quality: 92 });
   }
+  // Story (1080×1920) : la couverture en vitrine, pour annoncer la fiche du jour
+  // Couverture sans « Glisse → » (inutile dans une story ou un Reel, où l'on ne fait pas glisser)
+  const sansGlisse = html(p, 1).replace("</head>", "<style>.glisse { display: none; }</style></head>");
+  if (sansGlisse === html(p, 1)) throw new Error("couverture : balise </head> introuvable");
+  await page.setContent(sansGlisse, { waitUntil: "load" });
+  await page.evaluate(() => document.fonts.ready);
+  await page.screenshot({ path: join(dossier, "couverture.png") });
+  const couv = "data:image/png;base64," + readFileSync(join(dossier, "couverture.png")).toString("base64");
+  await pageStory.setContent(`<!DOCTYPE html><html><head><meta charset="utf-8"><style>${css}
+    html, body { width: 1080px; height: 1920px; background: ${C.vert}; }
+    .haut, .bas { position: absolute; left: 0; right: 0; text-align: center; font-family: Montserrat; color: ${C.fond}; }
+    .haut { top: 150px; font-weight: 600; font-size: 34px; letter-spacing: .3em; color: ${C.terracotta}; }
+    .bas { top: 1620px; font-size: 36px; line-height: 1.5; }
+    img { position: absolute; left: 90px; top: 300px; width: 900px; border-radius: 24px; box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+    </style></head><body><div class="haut">NOUVELLE FICHE</div><img src="${couv}">
+    <div class="bas">Retrouve-la en entier sur le profil<br><b>${COMPTE}</b></div></body></html>`, { waitUntil: "load" });
+  await pageStory.evaluate(() => document.fonts.ready);
+  await pageStory.screenshot({ path: join(dossier, "story.jpg"), type: "jpeg", quality: 90 });
+  // Reel (vidéo 9:16 avec fond sonore composé)
+  fabriquerReel(dossier, p);
   console.log(`✓ ${dossier.replace(ROOT + "/", "")}`);
 }
 await browser.close();

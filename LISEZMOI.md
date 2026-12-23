@@ -20,6 +20,14 @@ Le robot (`robot/publier.mjs`, lancé chaque jour par GitHub Actions) publie un 
 **Ajouter des fiches** : voir « Vérification obligatoire » ci-dessous. Elles partiront à la suite, une par jour.
 Installation et suivi : voir **ROBOT.md**. Images envoyées à Instagram : `posts/NN-…/slide_N.jpg` (l'API n'accepte que le JPEG).
 
+## Reels et stories automatiques
+
+- **18 h 30** : le carrousel du jour, puis sa couverture en **story** (`posts/NN-…/story.jpg`, 1080×1920).
+- **12 h 30** : un **Reel** (`posts/NN-…/reel.mp4`, environ 18 s en 9:16, avec les 5 slides en fondu) pour la plus ancienne fiche déjà parue en carrousel. Le Reel n'est pas ajouté à la grille du profil (`share_to_feed=false`), il vit dans l'onglet Reels.
+- Le **fond sonore** des Reels est composé par `outils/reel.mjs` (nappes douces et léger souffle, 4 ambiances) : aucune musique sous droits.
+- Tout est fabriqué par `node generer_visuels.mjs` (ffmpeg est fourni par la dépendance `ffmpeg-static`).
+- L'état est dans `robot/publies.json` : `media` pour le carrousel, `story` et `reel` pour les autres formats.
+
 ## Vérification obligatoire (verrou)
 
 Aucune fiche ne peut être générée ni publiée sans avoir été vérifiée par un agent « pharmacien / phytothérapeute / aromatologue » appuyé sur des sources officielles (ANSM, ANSES, HAS, EMA/HMPC, OMS, Vidal, PubMed…).

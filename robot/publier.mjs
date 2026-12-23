@@ -7,6 +7,8 @@
 // Lancé chaque jour par GitHub Actions (.github/workflows/publier.yml). À la main :
 //   IG_TOKEN=... IMAGES_BASE=https://... node robot/publier.mjs           publie le post du jour s'il y en a un
 //   IG_TOKEN=... IMAGES_BASE=https://... node robot/publier.mjs --essai   vérifie tout sans rien publier
+//   TACHE=reel ... node robot/publier.mjs                                  publie le Reel du jour (fiche déjà parue en carrousel)
+// Après chaque carrousel, la couverture est aussi publiée en story.
 //
 // Variables : IG_TOKEN (jeton du tableau de bord Meta), IMAGES_BASE (adresse publique du dépôt),
 //             IG_ID (facultatif : identifiant du compte Instagram, si Meta ne le donne pas automatiquement),
@@ -26,6 +28,7 @@ const ESSAI = process.argv.includes("--essai");
 const PAUSE_MS = Number(process.env.PAUSE_MS || 15000); // attente entre deux vérifications de statut
 const ESSAIS_MAX = 20;                                  // 20 × 15 s = 5 min maximum, comme le conseille Meta
 const ESPACEMENT_MIN = Number(process.env.ESPACEMENT_MIN ?? 10); // minutes entre deux posts publiés le même jour
+const TACHE = process.env.TACHE === "reel" ? "reel" : "carrousel";
 
 const stop = (msg) => { console.error(`✗ ${msg}`); process.exit(1); };
 process.on("unhandledRejection", (e) => stop(e?.message || String(e)));
@@ -55,14 +58,40 @@ async function ig(chemin, { method = "GET", params = {} } = {}) {
   return data;
 }
 const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
-async function attendrePret(id, nom) {
-  for (let k = 0; k < ESSAIS_MAX; k++) {
+async function attendrePret(id, nom, max = ESSAIS_MAX) {
+  for (let k = 0; k < max; k++) {
     const { status_code } = await ig(`/${id}`, { params: { fields: "status_code" } });
     if (status_code === "FINISHED") return;
     if (status_code === "ERROR" || status_code === "EXPIRED") throw new Error(`${nom} refusé par Instagram (${status_code}).`);
     await attendre(PAUSE_MS);
   }
-  throw new Error(`${nom} toujours en préparation après 5 minutes.`);
+  throw new Error(`${nom} toujours en préparation après ${Math.round(max * PAUSE_MS / 60000)} minutes.`);
+}
+
+// Story : la couverture de la fiche, publiée juste après le carrousel (un échec ici ne bloque pas le carrousel)
+async function story(p, publier) {
+  const image_url = `${BASE}/posts/${p.dir}/story.jpg`;
+  const { id } = await ig(`/${moi.user_id}/media`, { method: "POST", params: { image_url, media_type: "STORIES" } });
+  await attendrePret(id, "Story");
+  if (!publier) return null;
+  return (await ig(`/${moi.user_id}/media_publish`, { method: "POST", params: { creation_id: id } })).id;
+}
+
+// Reel : la vidéo est envoyée directement depuis le dépôt (envoi « resumable »), puis publiée
+async function reel(p, publier) {
+  const fichier = join(ROOT, "posts", p.dir, "reel.mp4");
+  if (!existsSync(fichier)) throw new Error(`vidéo absente : posts/${p.dir}/reel.mp4`);
+  const video = readFileSync(fichier);
+  const conteneur = await ig(`/${moi.user_id}/media`, { method: "POST", params: {
+    media_type: "REELS", upload_type: "resumable", caption: p.legende_reel, share_to_feed: "false" } });
+  const uri = conteneur.uri || `https://rupload.facebook.com/ig-api-upload/v27.0/${conteneur.id}`;
+  const r = await fetch(uri, { method: "POST", body: video,
+    headers: { Authorization: `OAuth ${TOKEN}`, offset: "0", file_size: String(video.length) } });
+  const rep = await r.json().catch(() => ({}));
+  if (!r.ok || rep.success === false || rep.error) throw new Error(`envoi de la vidéo refusé : ${rep.error?.message || rep.debug_info?.message || r.status}`);
+  await attendrePret(conteneur.id, "Reel", 40); // une vidéo peut demander une dizaine de minutes de traitement
+  if (!publier) return null;
+  return (await ig(`/${moi.user_id}/media_publish`, { method: "POST", params: { creation_id: conteneur.id } })).id;
 }
 
 // 1. Compte Instagram à utiliser
@@ -81,6 +110,30 @@ async function compte() {
 const moi = await compte();
 console.log(`Compte : @${moi.username} (id ${moi.user_id}) · méthode : ${MODE === "instagram" ? "Instagram login" : "unified login"} · aujourd'hui : ${aujourdhui}`);
 
+const sauver = () => writeFileSync(ETAT, JSON.stringify(etat, null, 2) + "\n");
+
+// Tâche « reel » (vers 12 h 30) : le Reel de la plus ancienne fiche déjà parue en carrousel et sans Reel
+if (TACHE === "reel") {
+  if (!ESSAI && Object.values(etat).some((e) => e.reel_jour === aujourdhui)) { console.log("Le Reel du jour est déjà publié."); process.exit(0); }
+  const p = posts.find((x) => etat[x.n]?.media && !etat[x.n].reel && x.date <= aujourdhui);
+  if (!p) { console.log("Aucun Reel à publier aujourd'hui."); process.exit(0); }
+  const bloque = blocage(p.n, p.empreinte, VERIFS);
+  if (bloque) stop(`publication refusée : ${bloque}.`);
+  console.log(`Reel ${ESSAI ? "(essai) " : ""}: fiche ${p.n} « ${p.titre} »`);
+  const recents = await ig(`/${moi.user_id}/media`, { params: { fields: "id,caption,timestamp", limit: "25" } });
+  const deja = (recents.data || []).find((m) => (m.caption || "").startsWith(p.legende_reel.slice(0, 80)));
+  if (deja) {
+    console.log(`Reel déjà publié (média ${deja.id}) : je l'enregistre sans republier.`);
+    if (!ESSAI) { etat[p.n].reel = deja.id; sauver(); }
+    process.exit(0);
+  }
+  const id = await reel(p, !ESSAI).catch((e) => stop(`Reel : ${e.message}`));
+  if (ESSAI) { console.log("✓ Essai Reel réussi : vidéo envoyée et acceptée par Instagram, rien n'a été publié."); process.exit(0); }
+  etat[p.n].reel = id; etat[p.n].reel_jour = aujourdhui; sauver();
+  console.log(`✓ Reel de la fiche ${p.n} publié (média ${id}).`);
+  process.exit(0);
+}
+
 // 2. Posts à publier : ceux dont la date est arrivée et qui ne sont pas encore publiés, du plus ancien au plus récent.
 //    D'habitude un seul par jour ; le jour du lancement (ou après une panne), plusieurs, espacés de ESPACEMENT_MIN minutes.
 const dus = posts.filter((p) => p.date <= aujourdhui && !etat[p.n]);
@@ -91,7 +144,6 @@ if (!dus.length) {
 }
 if (dus.length > 1) console.log(`${dus.length} posts à publier aujourd'hui (${dus.map((p) => p.n).join(", ")}), espacés de ${ESPACEMENT_MIN} min.`);
 
-const sauver = () => writeFileSync(ETAT, JSON.stringify(etat, null, 2) + "\n");
 const liste = ESSAI ? [dus[0] || suivant] : dus;
 for (const [k, p] of liste.entries()) {
   if (k > 0) { console.log(`… pause de ${ESPACEMENT_MIN} min avant le suivant`); await attendre(ESPACEMENT_MIN * 60000); }
@@ -129,6 +181,10 @@ for (const [k, p] of liste.entries()) {
       const { id } = await ig(`/${moi.user_id}/media`, { method: "POST", params: { image_url: images[0], is_carousel_item: "true" } });
       await attendrePret(id, "Slide de test");
       console.log("Permission de publier : OK (slide de test préparée par Instagram, non publiée).");
+      await story(p, false);
+      console.log("Story : OK (préparée par Instagram, non publiée).");
+      await reel(p, false);
+      console.log("Reel : OK (vidéo envoyée et acceptée par Instagram, non publiée).");
     } catch (e) {
       stop(`la permission de publier ne fonctionne pas : ${e.message}\n  → vérifie que la configuration Meta inclut « instagram_content_publish », puis régénère le jeton.`);
     }
@@ -151,4 +207,8 @@ for (const [k, p] of liste.entries()) {
   etat[p.n] = { media, le: new Date().toISOString() };
   sauver();
   console.log(`✓ Post ${p.n} publié (média ${media}).`);
+  try {
+    etat[p.n].story = await story(p, true); sauver();
+    console.log(`✓ Story publiée (média ${etat[p.n].story}).`);
+  } catch (e) { console.log(`⚠ Story non publiée : ${e.message}`); }
 }

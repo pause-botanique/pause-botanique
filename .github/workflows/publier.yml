@@ -1,16 +1,23 @@
-name: Publier le post du jour
+name: Publier le post du jour (carrousel + story à 18 h 30, Reel à 12 h 30)
 
 on:
   schedule:
     # 17 h 30 UTC = 18 h 30 à Paris en hiver (GitHub peut lancer avec quelques minutes de retard).
     # À partir du 28 mars (heure d'été), mettre "30 16 * * *" pour rester à 18 h 30.
     - cron: "30 17 * * *"
+    # 11 h 30 UTC = 12 h 30 à Paris : le Reel du jour (à passer à "30 10 * * *" en heure d'été).
+    - cron: "30 11 * * *"
   workflow_dispatch:
     inputs:
       essai:
         description: "Essai : tout vérifier sans rien publier"
         type: boolean
         default: true
+      tache:
+        description: "Que publier ?"
+        type: choice
+        options: [carrousel, reel]
+        default: carrousel
 
 permissions:
   contents: write   # pour enregistrer robot/publies.json après chaque publication
@@ -36,6 +43,7 @@ jobs:
           IG_ID: ${{ vars.IG_ID }}
           IMAGES_BASE: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}
           ESSAI: ${{ github.event_name == 'workflow_dispatch' && inputs.essai && '--essai' || '' }}
+          TACHE: ${{ github.event.schedule == '30 11 * * *' && 'reel' || inputs.tache || 'carrousel' }}
         run: node robot/publier.mjs $ESSAI
 
       - name: Enregistrer le post publié
