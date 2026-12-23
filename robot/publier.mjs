@@ -107,8 +107,19 @@ if (deja) {
 }
 
 if (ESSAI) {
-  const quota = await ig(`/${moi.user_id}/content_publishing_limit`).catch(() => null);
-  if (quota?.data?.[0]) console.log(`Quota : ${quota.data[0].quota_usage} publication(s) via l'API sur les dernières 24 h.`);
+  const quota = await ig(`/${moi.user_id}/content_publishing_limit`, { params: { fields: "quota_usage,config" } })
+    .catch((e) => ({ erreur: e.message }));
+  if (quota.erreur) console.log(`⚠ Quota illisible : ${quota.erreur}`);
+  else console.log(`Quota : ${quota.data?.[0]?.quota_usage ?? "?"} publication(s) via l'API sur les dernières 24 h.`);
+  // Test de la permission de publier : on prépare la slide 1 SANS la publier.
+  // Ce brouillon n'apparaît jamais sur le compte et Instagram le supprime seul au bout de 24 h.
+  try {
+    const { id } = await ig(`/${moi.user_id}/media`, { method: "POST", params: { image_url: images[0], is_carousel_item: "true" } });
+    await attendrePret(id, "Slide de test");
+    console.log("Permission de publier : OK (slide de test préparée par Instagram, non publiée).");
+  } catch (e) {
+    stop(`la permission de publier ne fonctionne pas : ${e.message}\n  → vérifie que la configuration Meta inclut « instagram_content_publish », puis régénère le jeton.`);
+  }
   console.log("✓ Essai réussi : tout est prêt, rien n'a été publié.");
   process.exit(0);
 }
