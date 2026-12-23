@@ -1,0 +1,113 @@
+// Robot de publication @pause.botanique : publie le carrousel du jour via l'API officielle d'Instagram
+// (« Instagram API with Instagram Login », sans Page Facebook).
+//
+// Lancé chaque jour par GitHub Actions (.github/workflows/publier.yml). À la main :
+//   IG_TOKEN=... IMAGES_BASE=https://... node robot/publier.mjs           publie le post du jour s'il y en a un
+//   IG_TOKEN=... IMAGES_BASE=https://... node robot/publier.mjs --essai   vérifie tout sans rien publier
+//
+// Variables : IG_TOKEN (jeton du tableau de bord Meta, 60 jours), IMAGES_BASE (adresse publique du dépôt),
+//             IG_API (facultatif, pour les tests), DATE_JOUR (facultatif, AAAA-MM-JJ, pour les tests).
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const ETAT = join(ROOT, "robot", "publies.json");
+const API = process.env.IG_API || "https://graph.instagram.com/v27.0";
+const TOKEN = process.env.IG_TOKEN;
+const BASE = (process.env.IMAGES_BASE || "").replace(/\/$/, "");
+const ESSAI = process.argv.includes("--essai");
+const PAUSE_MS = Number(process.env.PAUSE_MS || 15000); // attente entre deux vérifications de statut
+const ESSAIS_MAX = 20;                                  // 20 × 15 s = 5 min maximum, comme le conseille Meta
+
+const stop = (msg) => { console.error(`✗ ${msg}`); process.exit(1); };
+process.on("unhandledRejection", (e) => stop(e?.message || String(e)));
+if (!TOKEN) stop("IG_TOKEN manquant (secret GitHub « IG_TOKEN »).");
+if (!BASE.startsWith("http")) stop("IMAGES_BASE manquant ou invalide.");
+
+const { posts } = JSON.parse(readFileSync(join(ROOT, "apercu", "posts.json"), "utf8"));
+const etat = existsSync(ETAT) ? JSON.parse(readFileSync(ETAT, "utf8")) : {};
+const aujourdhui = process.env.DATE_JOUR ||
+  new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris" }).format(new Date()); // AAAA-MM-JJ, heure de Paris
+
+async function ig(chemin, { method = "GET", params = {} } = {}) {
+  const url = new URL(API + chemin);
+  const init = { method, headers: { Authorization: `Bearer ${TOKEN}` } };
+  if (method === "GET") for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
+  else init.body = new URLSearchParams(params);
+  const r = await fetch(url, init);
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok || data.error) {
+    const e = data.error || {};
+    const indice = e.code === 190 ? " → jeton expiré ou invalide : génère-en un nouveau (voir ROBOT.md)." : "";
+    throw new Error(`API ${method} ${chemin} : ${e.message || r.status}${indice}`);
+  }
+  return data;
+}
+const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
+async function attendrePret(id, nom) {
+  for (let k = 0; k < ESSAIS_MAX; k++) {
+    const { status_code } = await ig(`/${id}`, { params: { fields: "status_code" } });
+    if (status_code === "FINISHED") return;
+    if (status_code === "ERROR" || status_code === "EXPIRED") throw new Error(`${nom} refusé par Instagram (${status_code}).`);
+    await attendre(PAUSE_MS);
+  }
+  throw new Error(`${nom} toujours en préparation après 5 minutes.`);
+}
+
+// 1. Compte connecté
+const moi = await ig("/me", { params: { fields: "user_id,username" } });
+console.log(`Compte : @${moi.username} (id ${moi.user_id}) · aujourd'hui : ${aujourdhui}`);
+
+// 2. Post à publier : le plus ancien dont la date est arrivée et qui n'est pas encore publié (un seul par jour)
+const prochain = posts.find((p) => p.date <= aujourdhui && !etat[p.n]);
+if (!prochain) {
+  const suivant = posts.find((p) => !etat[p.n]);
+  console.log(suivant ? `Rien à publier aujourd'hui. Prochain : post ${suivant.n} le ${suivant.quand}.` : "Les 30 posts sont publiés.");
+  if (!ESSAI || !suivant) process.exit(0);
+}
+const p = prochain || posts.find((x) => !etat[x.n]);
+const images = [1, 2, 3, 4, 5].map((i) => `${BASE}/posts/${p.dir}/slide_${i}.jpg`);
+console.log(`${prochain ? "À publier" : "Prochain (essai)"} : post ${p.n} « ${p.titre} » (${p.quand})`);
+
+// 3. Les images doivent être publiques : Instagram les télécharge lui-même
+for (const url of images) {
+  const r = await fetch(url, { method: "HEAD" });
+  const type = r.headers.get("content-type") || "";
+  if (!r.ok || !type.includes("jpeg")) stop(`image inaccessible ou pas en JPEG (${r.status} ${type}) : ${url}`);
+}
+console.log("Images : 5/5 accessibles en JPEG.");
+
+// 4. Sécurité anti-doublon : si la légende est déjà sur le compte, on note le post comme publié sans le republier
+const debut = p.legende.slice(0, 80);
+const recents = await ig(`/${moi.user_id}/media`, { params: { fields: "id,caption,timestamp", limit: "15" } });
+const deja = (recents.data || []).find((m) => (m.caption || "").startsWith(debut));
+if (deja) {
+  console.log(`Déjà publié (média ${deja.id}) : je l'enregistre sans republier.`);
+  if (!ESSAI) { etat[p.n] = { media: deja.id, le: deja.timestamp }; writeFileSync(ETAT, JSON.stringify(etat, null, 2) + "\n"); }
+  process.exit(0);
+}
+
+if (ESSAI) {
+  const quota = await ig(`/${moi.user_id}/content_publishing_limit`).catch(() => null);
+  if (quota?.data?.[0]) console.log(`Quota : ${quota.data[0].quota_usage} publication(s) via l'API sur les dernières 24 h.`);
+  console.log("✓ Essai réussi : tout est prêt, rien n'a été publié.");
+  process.exit(0);
+}
+
+// 5. Publication : 5 conteneurs d'images → 1 conteneur carrousel → publication
+const enfants = [];
+for (const [i, image_url] of images.entries()) {
+  const { id } = await ig(`/${moi.user_id}/media`, { method: "POST", params: { image_url, is_carousel_item: "true" } });
+  await attendrePret(id, `Slide ${i + 1}`);
+  enfants.push(id);
+}
+const carrousel = await ig(`/${moi.user_id}/media`, {
+  method: "POST", params: { media_type: "CAROUSEL", children: enfants.join(","), caption: p.legende },
+});
+await attendrePret(carrousel.id, "Carrousel");
+const { id: media } = await ig(`/${moi.user_id}/media_publish`, { method: "POST", params: { creation_id: carrousel.id } });
+
+etat[p.n] = { media, le: new Date().toISOString() };
+writeFileSync(ETAT, JSON.stringify(etat, null, 2) + "\n");
+console.log(`✓ Post ${p.n} publié (média ${media}).`);

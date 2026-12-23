@@ -1,0 +1,6 @@
+# Outils locaux (non nécessaires au robot)
+node_modules/
+.libs/
+.planche.mjs
+.t.mjs
+.m.mjs

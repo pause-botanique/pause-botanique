@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pause.Botanique : les 30 carrousels</title>
+<meta name="claude:search" content="Aperçu et plan de lancement de 30 carrousels éducatifs de naturopathie et d'aromathérapie. On coche les étapes de mise en place du compte, on copie la bio, puis on parcourt les posts dans un cadre de téléphone avec leur date de publication et leur légende à copier. Fond vert forêt, visuels beige lin à motifs au trait terracotta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#2C4235,#18251e);--ink:#F7F4EF;--card:light-dark(#F7F4EF,#22332a);--cardink:light-dark(#2C4235,#EDE8DF);--acc:#C87D55;--soft:light-dark(#d9d2c5,#3a4d42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+header{max-width:1240px;margin:0 auto;padding:36px 16px 8px}
+h1{font:700 clamp(32px,5vw,48px)/1.05 Lora,Georgia,serif;margin:0 0 12px}
+header p{margin:0;max-width:68ch;opacity:.88}
+main{max-width:1240px;margin:0 auto;padding:24px 16px 64px;display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.viewer{position:sticky;top:16px}
+@media(max-width:860px){.viewer{position:static}}
+.phone{background:var(--card);color:var(--cardink);border-radius:34px;padding:14px;box-shadow:0 30px 60px rgba(0,0,0,.35);max-width:400px;margin:0 auto}
+.head{display:flex;align-items:center;gap:10px;padding:6px 6px 12px}
+.av{width:36px;height:36px;border-radius:50%;background:var(--acc);display:grid;place-items:center;color:#fff;font:700 16px Lora,serif;flex:none}
+.head b{font-weight:600;font-size:14px}
+.head span{display:block;font-size:12px;opacity:.7}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:12px;scrollbar-width:none;background:#F7F4EF}
+.track::-webkit-scrollbar{display:none}
+.track img{flex:0 0 100%;width:100%;aspect-ratio:1080/1350;scroll-snap-align:start;display:block}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 2px 6px}
+.mid{text-align:center}
+.dots{display:flex;gap:6px;justify-content:center}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--soft)}
+.dots i.on{background:var(--acc)}
+.count{font-size:12px;opacity:.75}
+button{font:600 15px Montserrat,sans-serif;min-width:44px;min-height:44px;border-radius:22px;border:1.5px solid var(--acc);background:transparent;color:inherit;cursor:pointer;padding:0 14px}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,.grid a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.cap{white-space:pre-line;font-size:13.5px;line-height:1.5;padding:4px 6px 8px;max-height:260px;overflow:auto}
+.postnav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:16px auto 0;max-width:400px}
+.postnav span{font-size:14px;opacity:.85;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.grid a{display:block;color:inherit;text-decoration:none;border-radius:10px;transition:transform .15s}
+.grid a:hover{transform:translateY(-3px)}
+.grid img{width:100%;aspect-ratio:1080/1350;display:block;border-radius:10px;border:3px solid transparent}
+.grid a[aria-current] img{border-color:var(--acc)}
+.grid small{display:block;font-size:12.5px;line-height:1.35;padding:6px 2px 0;opacity:.85}
+.grid b{color:var(--acc);font-weight:600}
+h2{font:600 22px/1.2 Lora,serif;margin:0 0 14px}
+@media(prefers-reduced-motion:reduce){.grid a{transition:none}}
+.fin{max-width:1240px;margin:0 auto;padding:12px 16px 8px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px}
+@media(max-width:860px){.fin{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);color:var(--cardink);border-radius:20px;padding:24px}
+.box h2{margin-bottom:6px}
+.prog{font-size:14px;opacity:.8;margin:0 0 12px}
+.prog b{color:var(--acc)}
+.meter{height:8px;border-radius:4px;background:var(--soft);margin-bottom:16px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+ol label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:8px 6px;border-radius:10px;cursor:pointer;font-size:15px;line-height:1.45}
+ol label:hover{background:color-mix(in srgb,var(--acc) 10%,transparent)}
+ol input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--acc)}
+ol input:checked+span{opacity:.55;text-decoration:line-through}
+ol small{display:block;font-size:13px;opacity:.75;text-decoration:none}
+.prof{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;margin-bottom:14px}
+.prof img{width:96px;height:96px;border-radius:50%;display:block}
+.prof b{display:block;font-size:16px}
+.prof span{font-size:14px;opacity:.8}
+.bio{white-space:pre-line;font-size:14.5px;line-height:1.55;border-left:3px solid var(--acc);padding:2px 0 2px 12px;margin:0 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ok{font-size:13px;opacity:.85;min-height:1.2em}
+.tip{font-size:13px;opacity:.75;margin:12px 0 0}
+.quand{display:block;color:var(--acc);font-weight:600;font-size:12px}
+.copycap{margin:4px 6px 8px}
+</style>
+</head>
+<body>
+<header>
+<h1>Les 30 carrousels de Pause.Botanique</h1>
+<p>Clique sur une couverture pour voir ses 5 slides et sa légende dans le téléphone. Tu peux faire défiler au doigt, avec les boutons ou avec les flèches du clavier (← → pour les slides, ↑ ↓ pour changer de post).</p>
+</header>
+<section class="fin" aria-label="Pour finaliser">
+<div class="box">
+<h2>Pour finaliser</h2>
+<p class="prog" id="prog">0 étape sur 7</p>
+<div class="meter" aria-hidden="true"><i id="meter"></i></div>
+<ol id="steps">
+<li><label><input type="checkbox" id="s1"><span>Créer le compte Instagram avec une adresse e-mail dédiée et l'identifiant <b>pause.botanique</b>.<small>Si l'identifiant est déjà pris : pause.botanique.fr ou lapause.botanique.</small></span></label></li>
+<li><label><input type="checkbox" id="s2"><span>Mettre la photo de profil et coller la bio et le nom affiché (carte à droite).<small>Modifier le profil → Modifier la photo, puis les champs Nom et Bio.</small></span></label></li>
+<li><label><input type="checkbox" id="s3"><span>Passer en compte professionnel.<small>Menu ☰ → Paramètres et confidentialité → Type de compte et outils → Passer à un compte professionnel → Créateur, catégorie Blog personnel.</small></span></label></li>
+<li><label><input type="checkbox" id="s4"><span>Relire les 30 fiches, idéalement avec un naturopathe ou un pharmacien.<small>Ce sont des conseils santé publiés sous ton nom : relis-les avant la mise en ligne.</small></span></label></li>
+<li><label><input type="checkbox" id="s5"><span>Créer le compte GitHub, le dépôt public « pause-botanique », et y envoyer le projet.<small>Guide ROBOT.md, étapes 2 et 3.</small></span></label></li>
+<li><label><input type="checkbox" id="s6"><span>Créer l'app Meta, générer le jeton Instagram et l'enregistrer dans le secret IG_TOKEN.<small>Guide ROBOT.md, étapes 4 et 5. Pas besoin de Page Facebook.</small></span></label></li>
+<li><label><input type="checkbox" id="s7"><span>Lancer l'essai dans l'onglet Actions de GitHub.<small>Message attendu : « Essai réussi ». Le robot publie ensuite un post par jour vers 18 h 30, dès le lun. 28 déc.</small></span></label></li>
+</ol>
+<p class="tip">Les cases cochées sont mémorisées dans ce navigateur.</p>
+</div>
+<div class="box">
+<h2>Ton profil</h2>
+<div class="prof"><img src="profil/photo_profil.png" alt="Photo de profil : brin de lavande et « Pause Botanique » sur fond vert forêt"><div><b id="ident">@pause.botanique</b><span id="nom">Pause Botanique · Naturo-Aroma</span></div></div>
+<p class="bio" id="bio">Chargement…</p>
+<div class="row"><button id="cpbio">Copier la bio</button><button id="cpnom">Copier le nom</button><span class="ok" id="okp" role="status"></span></div>
+<p class="tip">Pour la photo : clic droit (ou appui long) sur l'image → Enregistrer l'image. Elle est aussi dans le dossier <b>profil/</b> du projet.</p>
+</div>
+</section>
+<main>
+<section class="viewer" aria-label="Aperçu du post sélectionné">
+<article class="phone">
+<div class="head"><div class="av">P</div><div><b>Pause.Botanique</b><span id="sujet">Fiche pratique</span></div></div>
+<div class="track" id="track" tabindex="0" aria-label="Slides du carrousel"></div>
+<div class="bar">
+<button id="prev" aria-label="Slide précédente">←</button>
+<div class="mid"><div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div><div class="count" id="count">1 / 5</div></div>
+<button id="next" aria-label="Slide suivante">→</button>
+</div>
+<div class="cap" id="cap">Chargement…</div>
+<div class="row copycap"><button id="cpcap">Copier la légende</button><span class="ok" id="okc" role="status"></span></div>
+</article>
+<nav class="postnav" aria-label="Changer de post">
+<button id="pprev">← Post</button><span id="pnum">Post 1 sur 30</span><button id="pnext">Post →</button>
+</nav>
+</section>
+<section>
+<h2>Toutes les couvertures</h2>
+<div class="grid" id="grid">Chargement des 30 posts…</div>
+</section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const track=$('track'),dots=[...$('dots').children];
+let posts=[],cur=0,slide=0;
+const KEY='pb-checklist';
+const boxes=[...document.querySelectorAll('#steps input')];
+const prog=()=>{const n=boxes.filter(b=>b.checked).length;$('prog').innerHTML=n===boxes.length?'<b>Tout est fait</b> : bon lancement !':`<b>${n}</b> étape${n>1?'s':''} sur ${boxes.length}`;$('meter').style.width=`${100*n/boxes.length}%`};
+try{const st=JSON.parse(localStorage.getItem(KEY)||'{}');boxes.forEach(b=>b.checked=!!st[b.id])}catch{}
+boxes.forEach(b=>b.addEventListener('change',()=>{try{localStorage.setItem(KEY,JSON.stringify(Object.fromEntries(boxes.map(x=>[x.id,x.checked]))))}catch{}prog()}));
+prog();
+async function copy(text,out){
+  try{await navigator.clipboard.writeText(text);out.textContent='Copié ✓'}
+  catch{out.textContent='Copie refusée : sélectionne le texte et fais Ctrl+C'}
+  setTimeout(()=>out.textContent='',2500);
+}
+let profil={};
+$('cpbio').addEventListener('click',()=>copy(profil.bio||'',$('okp')));
+$('cpnom').addEventListener('click',()=>copy(profil.nom||'',$('okp')));
+$('cpcap').addEventListener('click',()=>copy(posts[cur-1]?.legende||'',$('okc')));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const showSlide=i=>{slide=i;dots.forEach((d,k)=>d.classList.toggle('on',k===i));$('count').textContent=`${i+1} / 5`;$('prev').disabled=i===0;$('next').disabled=i===4};
+const goSlide=i=>{i=Math.max(0,Math.min(4,i));track.scrollTo({left:i*track.clientWidth,behavior:reduce?'auto':'smooth'})};
+function open(n){
+  n=Math.max(1,Math.min(posts.length,n));cur=n;const p=posts[n-1];
+  track.innerHTML=[1,2,3,4,5].map(i=>`<img src="posts/${esc(p.dir)}/slide_${i}.png" alt="Post ${n}, slide ${i} sur 5">`).join('');
+  track.scrollLeft=0;showSlide(0);
+  $('sujet').textContent=`Programmé le ${p.quand}`;
+  $('cap').innerHTML=`<b>Pause.Botanique</b> ${esc(p.legende)}`;
+  $('pnum').textContent=`Post ${n} sur ${posts.length}`;
+  $('pprev').disabled=n===1;$('pnext').disabled=n===posts.length;
+  document.querySelectorAll('.grid a').forEach(a=>a.toggleAttribute('aria-current',+a.dataset.n===n));
+  if(location.hash!==`#post-${n}`)history.replaceState(null,'',`#post-${n}`);
+}
+const fromHash=()=>{const m=/^#post-(\d+)$/.exec(location.hash);return m?+m[1]:1};
+track.addEventListener('scroll',()=>{const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==slide)showSlide(i)},{passive:true});
+$('prev').addEventListener('click',()=>goSlide(slide-1));
+$('next').addEventListener('click',()=>goSlide(slide+1));
+$('pprev').addEventListener('click',()=>open(cur-1));
+$('pnext').addEventListener('click',()=>open(cur+1));
+addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft')goSlide(slide-1);
+  else if(e.key==='ArrowRight')goSlide(slide+1);
+  else if(e.key==='ArrowUp'){e.preventDefault();open(cur-1)}
+  else if(e.key==='ArrowDown'){e.preventDefault();open(cur+1)}
+});
+addEventListener('hashchange',()=>open(fromHash()));
+$('grid').addEventListener('click',e=>{const a=e.target.closest('a[data-n]');if(!a)return;e.preventDefault();open(+a.dataset.n);if(innerWidth<=860)$('track').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})});
+fetch('posts.json').then(r=>r.json()).then(d=>{
+  posts=d.posts;profil=d.profil;
+  $('ident').textContent='@'+profil.identifiant;$('nom').textContent=profil.nom;$('bio').textContent=profil.bio;
+  $('grid').innerHTML=posts.map(p=>`<a href="#post-${p.n}" data-n="${p.n}"><img src="posts/${esc(p.dir)}/slide_1.png" alt="" loading="lazy"><small><span class="quand">${esc(p.quand)}</span><b>${p.n}.</b> ${esc(p.titre)}</small></a>`).join('');
+  open(fromHash());
+}).catch(()=>{$('grid').textContent='Impossible de charger la liste des posts.';$('cap').textContent=''});
+}
+</script>
+</body>
+</html>
