@@ -34,6 +34,9 @@ if (!BASE.startsWith("http")) stop("IMAGES_BASE manquant ou invalide.");
 
 const { posts } = JSON.parse(readFileSync(join(ROOT, "apercu", "posts.json"), "utf8"));
 const etat = existsSync(ETAT) ? JSON.parse(readFileSync(ETAT, "utf8")) : {};
+// Verrou : on ne publie jamais une fiche non vérifiée (ou modifiée depuis sa vérification)
+const { lireVerifications, blocage } = await import("../outils/verification.mjs");
+const VERIFS = lireVerifications(ROOT);
 const aujourdhui = process.env.DATE_JOUR ||
   new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris" }).format(new Date()); // AAAA-MM-JJ, heure de Paris
 
@@ -92,6 +95,8 @@ const sauver = () => writeFileSync(ETAT, JSON.stringify(etat, null, 2) + "\n");
 const liste = ESSAI ? [dus[0] || suivant] : dus;
 for (const [k, p] of liste.entries()) {
   if (k > 0) { console.log(`… pause de ${ESPACEMENT_MIN} min avant le suivant`); await attendre(ESPACEMENT_MIN * 60000); }
+  const bloque = blocage(p.n, p.empreinte, VERIFS);
+  if (bloque) stop(`publication refusée : ${bloque}.`);
   const images = [1, 2, 3, 4, 5].map((i) => `${BASE}/posts/${p.dir}/slide_${i}.jpg`);
   console.log(`${dus.length ? "À publier" : "Prochain (essai)"} : post ${p.n} « ${p.titre} » (${p.quand})`);
 

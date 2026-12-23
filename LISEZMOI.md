@@ -17,8 +17,24 @@
 ## Publication automatique
 Le robot (`robot/publier.mjs`, lancé chaque jour par GitHub Actions) publie un post par jour à 18 h 30 (et tous les posts en retard, espacés de 10 min, s'il y en a plusieurs).
 
-**Ajouter des fiches** : ajoute-les à la fin de `contenus.json` (mêmes champs, `motif` compris), lance `node generer_visuels.mjs`, puis `git add -A && git commit -m "Nouvelles fiches" && git push`. Elles partiront à la suite, une par jour.
+**Ajouter des fiches** : voir « Vérification obligatoire » ci-dessous. Elles partiront à la suite, une par jour.
 Installation et suivi : voir **ROBOT.md**. Images envoyées à Instagram : `posts/NN-…/slide_N.jpg` (l'API n'accepte que le JPEG).
+
+## Vérification obligatoire (verrou)
+
+Aucune fiche ne peut être générée ni publiée sans avoir été vérifiée par un agent « pharmacien / phytothérapeute / aromatologue » appuyé sur des sources officielles (ANSM, ANSES, HAS, EMA/HMPC, OMS, Vidal, PubMed…).
+
+- `verifications.json` garde, pour chaque fiche : la date, les sources consultées, les corrections appliquées et l'**empreinte** du texte vérifié.
+- Si une fiche n'y figure pas, ou si son texte a changé depuis (même une virgule), `generer_visuels.mjs` refuse de générer et le robot refuse de publier.
+
+Circuit pour une nouvelle série ou une modification :
+1. Rédiger ou modifier les fiches dans `contenus.json` (nom latin dans le champ `latin` pour une huile essentielle, un hydrolat ou une huile végétale).
+2. Faire vérifier chaque fiche par l'agent pharmacien, avec sources réellement consultées.
+3. Appliquer ses corrections dans `contenus.json`.
+4. `node outils/enregistrer_verifications.mjs resultats.json AAAA-MM-JJ`
+5. `node generer_visuels.mjs`, puis `git add -A && git commit -m "Nouvelles fiches" && git push`.
+
+Textes : 30 mots par slide visés, 40 au maximum si une précision l'exige.
 
 ## Modifier un texte ou ajouter des posts
 ```bash

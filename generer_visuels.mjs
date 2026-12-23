@@ -7,6 +7,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { empreinte, lireVerifications, blocage } from "./outils/verification.mjs";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const COMPTE = "@Pause.Botanique";
@@ -38,6 +39,7 @@ const posts = JSON.parse(readFileSync(join(ROOT, "contenus.json"), "utf8"));
 // Numérotation : le post « Bienvenue » (type "bienvenue", en tête de liste) porte le n° 0, les fiches gardent 1, 2, 3…
 const DECALAGE = posts[0]?.type === "bienvenue" ? 0 : 1;
 posts.forEach((p, i) => { p.n = i + DECALAGE; });
+const MOTS_MAX = 40; // mots max par slide (30 visé, 40 si une précision l'exige)
 const SLIDES = ["slide_1_titre", "slide_2_titre", "slide_2_texte", "slide_3_titre", "slide_3_texte",
   "slide_4_titre", "slide_4_texte", "slide_5_titre", "slide_5_texte"];
 
@@ -50,11 +52,12 @@ posts.forEach((p) => {
   for (const k of SLIDES) {
     if (!p[k]) erreurs.push(`#${n} ${k} vide`);
     else {
-      if (mots(p[k]) > 25) erreurs.push(`#${n} ${k} : ${mots(p[k])} mots`);
+      if (mots(p[k]) > MOTS_MAX) erreurs.push(`#${n} ${k} : ${mots(p[k])} mots`);
       if (EMOJI.test(p[k])) erreurs.push(`#${n} ${k} : emoji`);
     }
   }
   if (!p.motif) erreurs.push(`#${n} : motif absent`);
+  if (p.latin && mots(p.latin) > 8) erreurs.push(`#${n} : nom latin trop long`);
   const tout = SLIDES.map((k) => p[k]).join(" ") + " " + p.legende_instagram;
   if (INTERDITS.test(tout)) erreurs.push(`#${n} : terme médical interdit (${tout.match(INTERDITS)[0]})`);
   if (!p.legende_instagram.trim().endsWith(MENTION_LEGALE)) erreurs.push(`#${n} : mention légale absente`);
@@ -80,6 +83,9 @@ if (new Set(posts.slice(LOT_LANCEMENT - 1).map((p) => p.date)).size !== posts.le
 if (BIO.length > 150) erreurs.push(`bio de ${BIO.length} caractères (150 max)`);
 if (NOM_AFFICHE.length > 30) erreurs.push(`nom affiché de ${NOM_AFFICHE.length} caractères (30 max)`);
 if (!/^[a-z0-9._]{1,30}$/.test(IDENTIFIANT)) erreurs.push("identifiant Instagram invalide");
+// Verrou : aucune fiche ne passe sans vérification sourcée par l'agent pharmacien, ni après modification
+const VERIFS = lireVerifications(ROOT);
+posts.forEach((p) => { p.empreinte = empreinte(p); const b = blocage(p.n, p.empreinte, VERIFS); if (b) erreurs.push(b); });
 if (erreurs.length) {
   console.error("Contrôles en échec :\n- " + erreurs.join("\n- "));
   process.exit(1);
@@ -108,7 +114,7 @@ mkdirSync(join(ROOT, "apercu"), { recursive: true });
 writeFileSync(join(ROOT, "apercu", "posts.json"), JSON.stringify({
   profil: { identifiant: IDENTIFIANT, nom: NOM_AFFICHE, bio: BIO },
   posts: posts.map((p) => ({ n: p.n, dir: dossierDe(p), titre: p.slide_1_titre, sujet: p.sujet,
-    motif: p.motif, date: p.date, quand: p.date_lisible, legende: p.legende_instagram })),
+    motif: p.motif, date: p.date, quand: p.date_lisible, legende: p.legende_instagram, empreinte: p.empreinte })),
 }));
 
 // ---------- Visuels ----------
@@ -155,6 +161,7 @@ h1 { font-family: Lora; font-weight: 700; font-size: ${px(TAILLE.couverture)}; l
 h2 { font-family: Lora; font-weight: 700; font-size: ${px(TAILLE.titre)}; line-height: 1.2; text-wrap: balance; }
 .trait { width: 90px; height: 4px; background: ${C.terracotta}; margin: 40px 0; border-radius: 2px; }
 .couv .trait { margin: 48px auto; }
+.latin { font-family: Lora; font-style: italic; font-size: ${px(24)}; text-align: center; color: ${C.terracotta}; margin-top: ${px(18)}; }
 p { font-weight: 400; font-size: ${px(TAILLE.texte)}; line-height: 1.3; text-wrap: pretty; }
 .encadre { background: ${C.encadre}; border: 2px solid ${C.terracotta}; border-radius: 18px; padding: 48px 52px; }
 .compte { position: absolute; bottom: 70px; left: 0; right: 0; text-align: center; font-size: ${px(TAILLE.compte)}; font-weight: 500; letter-spacing: .04em; }
@@ -170,7 +177,7 @@ function html(p, i) {
   let corps;
   if (i === 1) {
     corps = `${motif(p.motif, "fond")}<div class="page couv">${motif(p.motif, "grand")}<div class="petit">${esc(p.etiquette || "FICHE PRATIQUE")}</div><div class="trait"></div>
-      <h1>${esc(p.slide_1_titre)}</h1><div class="trait"></div></div>
+      <h1>${esc(p.slide_1_titre)}</h1>${p.latin ? `<div class="latin">${esc(p.latin)}</div>` : ""}<div class="trait"></div></div>
       <div class="glisse">Glisse →</div>`;
   } else {
     const texte = `<p>${esc(p[`slide_${i}_texte`])}</p>`;

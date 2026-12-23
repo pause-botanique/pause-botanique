@@ -1,0 +1,1266 @@
+{
+ "0": {
+  "sujet": "Bienvenue sur Pause Botanique",
+  "date": "2026-12-23",
+  "empreinte": "c4d1834fce0e528a",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Les huiles essentielles nécessitent un avis médical en cas de grossesse et chez l'enfant ; le contenu ne remplace pas un avis professionnel",
+    "organisme": "ANSES",
+    "url": "https://www.anses.fr/fr/content/huiles-essentielles-risques-et-precautions"
+   }
+  ]
+ },
+ "1": {
+  "sujet": "Huile essentielle de Lavande vraie : 3 usages indispensables au quotidien",
+  "date": "2026-12-23",
+  "empreinte": "7360e95f5f9ad9f4",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Huile essentielle de lavande : usage traditionnel pour soulager les symptômes légers de stress mental et favoriser le sommeil ; effets indésirables rares (allergies très rares)",
+    "organisme": "EMA/HMPC",
+    "url": "https://www.ema.europa.eu/en/medicines/herbal/lavandulae-aetheroleum"
+   }
+  ]
+ },
+ "2": {
+  "sujet": "Comment bien préparer une infusion de plantes pour garder tous ses bienfaits",
+  "date": "2026-12-23",
+  "empreinte": "c7a7a62abcbfb687",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "slide_2_texte (securite) : Le BfR (agence fédérale allemande d'évaluation des risques, équivalent de l'ANSES) recommande de verser une eau bouillante sur les tisanes de plantes, et non une eau à 80-85 °C, car les plantes sèches peuvent porter des bactéries, levures ou moisissures (parfois des salmonelles). Les monographies EMA prévoient elles aussi une eau bouillante pour les tisanes.",
+   "slide_5_texte (securite) : Doit rester cohérent avec la recommandation d'une eau bouillante (hygiène microbiologique des plantes sèches).",
+   "legende_instagram (securite) : Pour des raisons d'hygiène, une eau frémissante plutôt que bouillante n'est pas recommandée pour les tisanes de plantes sèches (BfR).",
+   "legende_instagram (securite) : La phrase laisse entendre que feuilles et fleurs se préparent à une eau moins chaude, ce qui contredit la recommandation d'hygiène (eau bouillante)."
+  ],
+  "sources": [
+   {
+    "affirmation": "Les tisanes de plantes doivent être préparées avec une eau bouillante (risque microbiologique, eau à 80-85 °C insuffisante) et infuser au moins 5 minutes",
+    "organisme": "BfR (Bundesinstitut für Risikobewertung)",
+    "url": "https://www.bfr.bund.de/presseinformation/kraeutertees-unbedingt-mit-kochendem-wasser-aufgiessen/"
+   },
+   {
+    "affirmation": "Ne pas utiliser de fontaines à eau chaude (80-85 °C) pour préparer les tisanes de plantes",
+    "organisme": "BfR",
+    "url": "https://www.bfr.bund.de/cm/343/temperierte_heisswasserspender_fuer_kraeuterteeaufguesse_nicht_geeignet.pdf"
+   }
+  ]
+ },
+ "3": {
+  "sujet": "L'huile essentielle de Menthe poivrée contre les maux de tête : mode d'emploi",
+  "date": "2026-12-23",
+  "empreinte": "30ef9dbf00ba06bb",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "slide_4_texte (securite) : Selon la monographie EMA/HMPC, les préparations d'huile essentielle de menthe poivrée appliquées sur le front et les tempes contre les maux de tête ne doivent pas être utilisées avant 18 ans. La mention générale « enfants de moins de 6 ans » laisse croire que l'usage est possible chez l'enfant de 6 ans et plus."
+  ],
+  "sources": [
+   {
+    "affirmation": "Usage cutané (front, tempes) traditionnel contre les maux de tête légers ; déconseillé avant 18 ans ; jamais avant 2 ans ; possible irritation des yeux",
+    "organisme": "EMA/HMPC",
+    "url": "https://www.ema.europa.eu/en/medicines/herbal/menthae-piperitae-aetheroleum"
+   },
+   {
+    "affirmation": "Huiles essentielles déconseillées aux enfants et aux femmes enceintes (substances neurotoxiques)",
+    "organisme": "ANSES",
+    "url": "https://www.anses.fr/fr/content/huiles-essentielles-risques-et-precautions"
+   }
+  ]
+ },
+ "4": {
+  "sujet": "4 aliments riches en magnésium pour réduire la fatigue nerveuse",
+  "date": "2026-12-23",
+  "empreinte": "2e60f49e1e35dfc5",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Références nutritionnelles en magnésium (apports satisfaisants adultes)",
+    "organisme": "ANSES",
+    "url": "https://www.anses.fr/fr/content/les-references-nutritionnelles-en-vitamines-et-mineraux"
+   },
+   {
+    "affirmation": "Magnésium : rôle, sources alimentaires (oléagineux, légumineuses, céréales complètes, chocolat noir, eaux minérales)",
+    "organisme": "Vidal",
+    "url": "https://www.vidal.fr/parapharmacie/complements-alimentaires/magnesium.html"
+   }
+  ]
+ },
+ "5": {
+  "sujet": "Comprendre la différence entre une huile essentielle et un hydrolat (eau florale)",
+  "date": "2026-12-23",
+  "empreinte": "e5c7055e53a0bd91",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Définition Ph. Eur. de l'huile essentielle : entraînement à la vapeur d'eau, distillation sèche ou procédé mécanique sans chauffage (épicarpe des Citrus)",
+    "organisme": "ANSM (Pharmacopée)",
+    "url": "https://ansm.sante.fr/uploads/2021/03/11/657257784ff10b16654e1ac94b60e3fb.pdf"
+   },
+   {
+    "affirmation": "L'hydrolat (eau distillée végétale) est la phase aqueuse recondensée, séparée de l'huile essentielle après entraînement à la vapeur",
+    "organisme": "ANSM (Pharmacopée française)",
+    "url": "https://ansm.sante.fr/uploads/2020/10/22/eaux-distillees-vegetales-et-eaux-aromatisees-vegetales.pdf"
+   },
+   {
+    "affirmation": "Les huiles essentielles sont des mélanges complexes, à utiliser avec précaution",
+    "organisme": "ANSES",
+    "url": "https://www.anses.fr/fr/content/huiles-essentielles-risques-et-precautions"
+   }
+  ]
+ },
+ "6": {
+  "sujet": "Le brossage à sec : comment stimuler sa circulation lymphatique en 3 minutes",
+  "date": "2026-12-23",
+  "empreinte": "2fc55812cf9885c1",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Le brossage à sec augmente brièvement le flux sanguin cutané, mais aucune étude ne prouve un effet sur le drainage lymphatique. La formulation prudente de la fiche (« rituel… pour accompagner ») est donc adaptée. À éviter en cas d'eczéma, de psoriasis ou de peau lésée.",
+    "organisme": "Synthèse de vulgarisation médicale (en l'absence d'étude PubMed trouvée)",
+    "url": "https://www.news-medical.net/health/Dry-Brushing-What-Are-the-Health-Benefits-and-Potential-Risks.aspx"
+   }
+  ]
+ },
+ "7": {
+  "sujet": "Huile essentielle de Tea Tree (Arbre à thé) : l'alliée des petites imperfections",
+  "date": "2026-12-23",
+  "empreinte": "07715be113980582",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Huile essentielle de Melaleuca alternifolia traditionnellement utilisée en application cutanée pour les petits furoncles et l'acné légère ; consulter si les symptômes persistent",
+    "organisme": "EMA/HMPC",
+    "url": "https://www.ema.europa.eu/en/medicines/herbal/melaleucae-aetheroleum"
+   },
+   {
+    "affirmation": "Monographie de l'UE sur Melaleuca alternifolia (et autres espèces), aetheroleum",
+    "organisme": "EMA/HMPC",
+    "url": "https://www.ema.europa.eu/en/documents/herbal-monograph/final-european-union-herbal-monograph-melaleuca-alternifolia-maiden-and-betch-cheel-m-linariifolia-smith-m-dissitiflora-f-mueller-and-or-other-species-melaleuca-aetheroleum-first-version_en.pdf"
+   }
+  ]
+ },
+ "8": {
+  "sujet": "3 réflexes naturopathiques pour faciliter la digestion après un repas lourd",
+  "date": "2026-12-23",
+  "empreinte": "7e36d346df521529",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "slide_2_texte (securite) : Le fenouil en tisane n'est pas recommandé pendant la grossesse et l'allaitement (estragole), ni avant 4 ans sans avis pédiatrique (HMPC). La précaution manque, et « favorise » se présente comme un effet établi.",
+   "slide_4_texte (imprecis) : Le texte présente comme un fait établi une pratique naturopathique (chaleur sur le foie) ; il faut garder le ton « traditionnel » et ajouter une précaution contre les brûlures.",
+   "legende_instagram (securite) : « accessibles à tous » est inexact : le fenouil est déconseillé pendant la grossesse, l'allaitement et chez le jeune enfant."
+  ],
+  "sources": [
+   {
+    "affirmation": "Fenouil : usage non recommandé pendant la grossesse et l'allaitement (estragole), ni avant 4 ans sans avis pédiatrique",
+    "organisme": "EMA/HMPC",
+    "url": "https://www.ema.europa.eu/en/documents/herbal-monograph/final-european-union-herbal-monograph-foeniculum-vulgare-miller-subsp-vulgare-var-vulgare-fructus-revision-1_en.pdf"
+   },
+   {
+    "affirmation": "Fenouil doux : précaution générale chez la femme enceinte ou allaitante",
+    "organisme": "EMA/HMPC",
+    "url": "https://www.ema.europa.eu/fr/medicines/herbal/foeniculi-dulcis-fructus"
+   }
+  ]
+ },
+ "9": {
+  "sujet": "Comment diluer une huile essentielle dans une huile végétale (les bons dosages)",
+  "date": "2026-12-23",
+  "empreinte": "baa019ee124d5ae9",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Des terpènes (camphre, eucalyptol, menthol) présents dans les huiles essentielles peuvent provoquer des effets indésirables neurologiques chez l'enfant, d'où des concentrations maximales fixées (dilution indispensable, prudence chez l'enfant)",
+    "organisme": "ANSM",
+    "url": "https://ansm.sante.fr/uploads/2020/11/04/20201104-reco-terpenes.pdf"
+   },
+   {
+    "affirmation": "Les huiles essentielles appliquées sur la peau peuvent provoquer irritations et réactions allergiques (d'où l'intérêt du test cutané)",
+    "organisme": "EMA/HMPC (Melaleucae aetheroleum)",
+    "url": "https://www.ema.europa.eu/en/medicines/herbal/melaleucae-aetheroleum"
+   }
+  ]
+ },
+ "10": {
+  "sujet": "La cohérence cardiaque : la méthode 365 pour apaiser le stress en 5 minutes",
+  "date": "2026-12-23",
+  "empreinte": "bff9123246bd6973",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Respirer à environ 6 cycles par minute (fréquence de résonance) augmente la variabilité de la fréquence cardiaque",
+    "organisme": "PubMed (Steffen et al., 2017)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28890890/"
+   },
+   {
+    "affirmation": "Un rythme de 5,5 à 6 respirations par minute avec inspiration et expiration égales augmente la variabilité de la fréquence cardiaque",
+    "organisme": "PubMed (Lin et al., 2014)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24380741/"
+   }
+  ]
+ },
+ "11": {
+  "sujet": "Huile essentielle de Ravintsara : comment l'utiliser pour soutenir l'immunité en hiver",
+  "date": "2026-12-23",
+  "empreinte": "1899680996f075ed",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "slide_3_texte (imprecis) : Allégation formulée comme un effet établi (« elle soutient les défenses naturelles ») au lieu d'un usage traditionnel ; la dilution n'est pas assez soulignée pour une HE à 1,8-cinéole appliquée sur la peau.",
+   "legende_instagram (imprecis) : « elle assainit l'air » est une affirmation d'efficacité non démontrée en usage domestique ; l'ANSES signale peu de données et des COV potentiellement irritants en diffusion."
+  ],
+  "sources": [
+   {
+    "affirmation": "Ravintsara = huile essentielle de feuilles de Cinnamomum camphora de Madagascar, dominée par le 1,8-cinéole",
+    "organisme": "Perfumer & Flavorist (publication technique)",
+    "url": "https://img.perfumerflavorist.com/files/base/allured/all/document/2016/05/pf.PF_30_01_060_06.pdf"
+   },
+   {
+    "affirmation": "Huiles essentielles déconseillées aux enfants, femmes enceintes/allaitantes et asthmatiques (substances neurotoxiques)",
+    "organisme": "ANSES",
+    "url": "https://www.anses.fr/fr/content/huiles-essentielles-risques-et-precautions"
+   },
+   {
+    "affirmation": "Diffuseurs : émission de COV irritants, peu de données, vigilance",
+    "organisme": "ANSES",
+    "url": "https://www.anses.fr/fr/content/sprays-et-diffuseurs-base-dhuiles-essentielles-lanses-appelle-la-vigilance"
+   }
+  ]
+ },
+ "12": {
+  "sujet": "3 plantes adaptogènes pour aider l'organisme à gérer le stress chronique",
+  "date": "2026-12-23",
+  "empreinte": "42c9ec6164af7536",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "slide_4_texte (securite) : Il manque la restriction d'âge. L'ANSES déconseille l'ashwagandha avant 18 ans, l'EMA ne recommande pas la rhodiola avant 18 ans, ni l'éleuthérocoque avant 12 ans.",
+   "slide_2_texte (forme) : Erreur d'accord : « la rhodiola » est féminin, il faut écrire « utilisée »."
+  ],
+  "sources": [
+   {
+    "affirmation": "Ashwagandha : l'ANSES le déconseille pendant la grossesse et l'allaitement, avant 18 ans, en cas de troubles thyroïdiens, hépatiques ou cardiaques, et avec les sédatifs",
+    "organisme": "ANSES (avis 2021-SA-0077)",
+    "url": "https://www.anses.fr/system/files/NUT2021SA0077.pdf"
+   },
+   {
+    "affirmation": "Rhodiola : usage traditionnel contre les symptômes du stress (fatigue, faiblesse), non recommandé avant 18 ans",
+    "organisme": "EMA/HMPC",
+    "url": "https://www.ema.europa.eu/en/medicines/herbal/rhodiolae-roseae-rhizoma-et-radix"
+   },
+   {
+    "affirmation": "Éleuthérocoque : usage traditionnel contre l'asthénie (fatigue, faiblesse), à réserver aux plus de 12 ans",
+    "organisme": "EMA/HMPC",
+    "url": "https://www.ema.europa.eu/en/medicines/herbal/eleutherococci-radix"
+   }
+  ]
+ },
+ "13": {
+  "sujet": "Les règles d'or de la diffusion d'huiles essentielles à la maison (durée et précautions)",
+  "date": "2026-12-23",
+  "empreinte": "15d7725771001866",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "slide_4_texte (securite) : Il manque l'épilepsie. Diffuser des huiles essentielles riches en dérivés terpéniques (1,8-cinéole, cétones, camphre) expose à un risque de convulsions chez les personnes épileptiques. L'ANSM et l'EMA retiennent ce risque pour les dérivés terpéniques."
+  ],
+  "sources": [
+   {
+    "affirmation": "Les diffuseurs d'huiles essentielles émettent des COV irritants ou sensibilisants. Il faut aérer et ne pas en utiliser en cas d'affection respiratoire (asthme), de grossesse ou d'allaitement. Flacons et diffuseurs doivent rester hors de portée des enfants.",
+    "organisme": "ANSES",
+    "url": "https://www.anses.fr/fr/content/sprays-et-diffuseurs-base-dhuiles-essentielles-lanses-appelle-la-vigilance"
+   },
+   {
+    "affirmation": "Les dérivés terpéniques exposent à un risque de convulsions chez le jeune enfant et en cas d'antécédents d'épilepsie.",
+    "organisme": "EMA",
+    "url": "https://www.ema.europa.eu/fr/documents/referral/questions-and-answers-review-suppositories-containing-terpenic-derivatives_fr.pdf"
+   }
+  ]
+ },
+ "14": {
+  "sujet": "Pourquoi et comment mastiquer davantage pour améliorer son énergie",
+  "date": "2026-12-23",
+  "empreinte": "c7446c3a18ac2f09",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Mastiquer plus longtemps diminue la faim et, dans de nombreuses études, la quantité ingérée",
+    "organisme": "PubMed (Physiol Behav 2015, méta-analyse)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26188140/"
+   },
+   {
+    "affirmation": "La façon de mâcher (oral processing) influence la prise alimentaire",
+    "organisme": "PubMed (Appetite 2018, méta-analyse)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29408331/"
+   }
+  ]
+ },
+ "15": {
+  "sujet": "L'hydrolat de Camomille romaine : apaiser les yeux fatigués et les peaux sensibles",
+  "date": "2026-12-23",
+  "empreinte": "ffc8e66755e8d080",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "slide_4_texte (securite) : La contre-indication en cas d'allergie aux astéracées manque : les camomilles contiennent des lactones sesquiterpéniques sensibilisantes, et des dermatites de contact sont décrites.",
+   "legende_instagram (imprecis) : « Très bien toléré » est trop affirmatif : des réactions allergiques aux camomilles (astéracées) existent."
+  ],
+  "sources": [
+   {
+    "affirmation": "Les lactones sesquiterpéniques des astéracées, dont la camomille, sont responsables de dermatites allergiques",
+    "organisme": "PubMed (Contact Dermatitis)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27568784/"
+   },
+   {
+    "affirmation": "Allergie de contact aux composées (astéracées) liée aux lactones sesquiterpéniques",
+    "organisme": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/5548463"
+   }
+  ]
+ },
+ "16": {
+  "sujet": "4 habitudes du soir pour favoriser un sommeil profond et réparateur",
+  "date": "2026-12-23",
+  "empreinte": "e8159679da27f12e",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Une température d'environ 18 °C dans la chambre favorise le sommeil",
+    "organisme": "INSV (Institut national du sommeil et de la vigilance)",
+    "url": "https://institut-sommeil-vigilance.org/wp-content/uploads/2026/02/carnet-2_sommeil-chambre-et-environnement-cp.pdf"
+   },
+   {
+    "affirmation": "Le tilleul est traditionnellement utilisé pour soulager les symptômes légers de stress mental",
+    "organisme": "EMA/HMPC",
+    "url": "https://www.ema.europa.eu/en/medicines/herbal/tiliae-flos"
+   },
+   {
+    "affirmation": "Mélanges de plantes traditionnellement utilisés pour le stress léger et pour favoriser le sommeil",
+    "organisme": "EMA/HMPC (rapport d'évaluation Species sedativae)",
+    "url": "https://ema.europa.eu/en/documents/herbal-report/final-assessment-report-species-sedativae_en.pdf"
+   }
+  ]
+ },
+ "17": {
+  "sujet": "Huile essentielle de Petit Grain Bigarade : le réflexe anti-stress express",
+  "date": "2026-12-23",
+  "empreinte": "2c87311aef3a8bc0",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "slide_2_texte (imprecis) : « Favorise la détente en un instant » promet un effet immédiat. Les données sur Citrus aurantium portent surtout sur l'essence de zeste et restent limitées chez l'humain. Il faut garder le ton de l'usage traditionnel."
+  ],
+  "sources": [
+   {
+    "affirmation": "L'huile essentielle des feuilles (petit grain) contient environ 50 % d'acétate de linalyle ; les effets anxiolytiques sont surtout documentés en préclinique",
+    "organisme": "PubMed Central (revue, 2019)",
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6304613/"
+   },
+   {
+    "affirmation": "Effets anxiolytiques montrés pour l'essence de zeste, pas pour l'extrait de feuilles (souris)",
+    "organisme": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/12499653/"
+   },
+   {
+    "affirmation": "Précautions générales sur les huiles essentielles",
+    "organisme": "ANSES",
+    "url": "https://www.anses.fr/fr/content/huiles-essentielles-risques-et-precautions"
+   }
+  ]
+ },
+ "18": {
+  "sujet": "Le rôle du foie et 3 aliments amers pour le soutenir naturellement",
+  "date": "2026-12-23",
+  "empreinte": "81eb5f0faa652d6c",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Feuille d'artichaut : usage traditionnel pour les troubles digestifs ; contre-indiquée dans certains troubles hépatiques et biliaires et en cas d'allergie aux Astéracées",
+    "organisme": "EMA / HMPC",
+    "url": "https://www.ema.europa.eu/fr/medicines/herbal/cynarae-folium"
+   }
+  ]
+ },
+ "19": {
+  "sujet": "Les 5 erreurs à ne jamais commettre avec les huiles essentielles",
+  "date": "2026-12-23",
+  "empreinte": "04d4b364f6bfb7b9",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Huiles essentielles : prudence, risques d'allergie, de photosensibilisation et de brûlures cutanées ; publics fragiles",
+    "organisme": "ANSES",
+    "url": "https://www.anses.fr/fr/content/huiles-essentielles-risques-et-precautions"
+   },
+   {
+    "affirmation": "La phototoxicité des agrumes pressés vient des furocoumarines (bergaptène, oxypeucédanine)",
+    "organisme": "PubMed (étude sur la phototoxicité de l'huile de citron)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/4096528/"
+   }
+  ]
+ },
+ "20": {
+  "sujet": "Comment choisir une huile essentielle de qualité (chémotype, label, flacon)",
+  "date": "2026-12-23",
+  "empreinte": "fbcdf60f11d7e654",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "slide_4_texte (imprecis) : « Toujours diluée » est faux pour la diffusion, où l'huile s'utilise pure. La dilution concerne l'application sur la peau."
+  ],
+  "sources": [
+   {
+    "affirmation": "Les huiles essentielles contiennent des substances neurotoxiques et sont déconseillées aux enfants et aux femmes enceintes. Un usage prudent s'impose.",
+    "organisme": "ANSES",
+    "url": "https://www.anses.fr/fr/content/huiles-essentielles-risques-et-precautions"
+   },
+   {
+    "affirmation": "Certains COV émis par les huiles essentielles, même naturels, sont irritants ou sensibilisants.",
+    "organisme": "ANSES",
+    "url": "https://www.anses.fr/fr/content/sprays-et-diffuseurs-base-dhuiles-essentielles-lanses-appelle-la-vigilance"
+   }
+  ]
+ },
+ "21": {
+  "sujet": "Les bienfaits des graines germées et comment les faire pousser chez soi",
+  "date": "2026-12-23",
+  "empreinte": "f2d060c3669e632f",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "legende_instagram (securite) : La légende ne signale aucun risque sanitaire. Or les graines germées crues ont causé des épidémies à E. coli (fenugrec en 2011), et l'ANSES/l'AFSSA les déconseillent aux personnes vulnérables. La précaution figure sur la slide 4 mais elle manque dans la légende. Le premier paragraphe passe à environ 79 mots."
+  ],
+  "sources": [
+   {
+    "affirmation": "Après l'épidémie à E. coli liée aux graines germées, l'ANSES a rappelé les recommandations de ne pas les consommer crues",
+    "organisme": "ANSES",
+    "url": "https://www.anses.fr/fr/content/infection-e-coli-et-consommation-de-graines-germees-lanses-fait-un-point-sur-letat-des"
+   },
+   {
+    "affirmation": "Les jeunes enfants et les personnes âgées sont plus exposés aux formes graves d'infection à EHEC",
+    "organisme": "ANSES",
+    "url": "https://www.anses.fr/fr/content/que-sont-ehec-et-comment-se-premunir"
+   },
+   {
+    "affirmation": "Avis de l'ANSES de 2011 sur les graines germées",
+    "organisme": "ANSES",
+    "url": "https://www.anses.fr/fr/system/files/MIC2011sa0158.pdf?download=1"
+   }
+  ]
+ },
+ "22": {
+  "sujet": "Huile essentielle d'Eucalyptus radié : dégager les voies respiratoires en douceur",
+  "date": "2026-12-23",
+  "empreinte": "5821a10c32b5d9a1",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Huiles essentielles à 1,8-cinéole : risque de laryngospasme chez le jeune enfant, prudence en cas d'antécédents de convulsions ; usage en inhalation pour les affections respiratoires",
+    "organisme": "EMA/HMPC",
+    "url": "https://www.ema.europa.eu/fr/medicines/herbal/eucalypti-aetheroleum"
+   },
+   {
+    "affirmation": "Les dérivés terpéniques (eucalyptol) abaissent le seuil épileptogène et exposent à des convulsions chez l'enfant",
+    "organisme": "EMA / ANSM",
+    "url": "https://www.ema.europa.eu/fr/medicines/human/referrals/terpenic-derivatives"
+   }
+  ]
+ },
+ "23": {
+  "sujet": "L'importance de l'hydratation : comment boire suffisamment sans se forcer",
+  "date": "2026-12-23",
+  "empreinte": "f359bb2132e75819",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "L'alimentation apporte environ un litre d'eau par jour, et les besoins augmentent avec la chaleur, la fièvre, l'effort, la grossesse ou l'allaitement",
+    "organisme": "Vidal",
+    "url": "https://www.vidal.fr/sante/nutrition/corps-aliments/eau-vivre.html"
+   }
+  ]
+ },
+ "24": {
+  "sujet": "L'huile végétale de Jojoba : pourquoi elle convient à presque toutes les peaux",
+  "date": "2026-12-23",
+  "empreinte": "b899a33a667a9fc0",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "L'huile de jojoba est composée à environ 98 % de cires (esters de cires)",
+    "organisme": "PubMed (revue, Polymers 2021)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34073772/"
+   },
+   {
+    "affirmation": "Composition proche du sébum humain, qui contient des esters de cires",
+    "organisme": "Frontiers in Pharmacology 2024",
+    "url": "https://www.frontiersin.org/articles/10.3389/fphar.2024.1333085/full"
+   },
+   {
+    "affirmation": "Usages du jojoba en dermatologie",
+    "organisme": "PubMed (revue, 2013)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24442052/"
+   }
+  ]
+ },
+ "25": {
+  "sujet": "3 épices anti-inflammatoires à intégrer dans sa cuisine quotidienne",
+  "date": "2026-12-23",
+  "empreinte": "4f71a5af40d8e838",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Curcuma : non recommandé en cas d'obstruction des voies biliaires, cholangite, maladie du foie, calculs biliaires",
+    "organisme": "EMA / HMPC",
+    "url": "https://www.ema.europa.eu/en/documents/herbal-monograph/final-european-union-herbal-monograph-curcuma-longa-l-rhizoma-revision-1_en.pdf"
+   },
+   {
+    "affirmation": "Coumarine : risque hépatique, cannelle de Chine riche en coumarine ; aliments riches en cannelle déconseillés en cas d'antécédents de maladie du foie",
+    "organisme": "ANSES",
+    "url": "https://www.anses.fr/fr/content/complements-alimentaires-base-de-plantes-contenant-de-la-coumarine-attention-la"
+   },
+   {
+    "affirmation": "La cannelle de Ceylan ne contient que des traces de coumarine, contre beaucoup pour la cannelle de Chine (casse)",
+    "organisme": "Agence canadienne d'inspection des aliments",
+    "url": "https://inspection.canada.ca/fr/salubrite-alimentaire-lindustrie/chimie-microbiologie-alimentaires/rapports-danalyse-articles-revues-sa/coumarine"
+   }
+  ]
+ },
+ "26": {
+  "sujet": "Huile essentielle de Citron : précautions face au soleil (photosensibilisation)",
+  "date": "2026-12-23",
+  "empreinte": "20816cdb5ec03e51",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "legende_instagram (imprecis) : Tous les agrumes ne sont pas photosensibilisants : l'orange douce et la mandarine pressées le sont peu ou pas. Le risque concerne surtout la bergamote, le citron, le citron vert, le pamplemousse et l'orange amère pressés (furocoumarines encadrées par IFRA 089)."
+  ],
+  "sources": [
+   {
+    "affirmation": "La phototoxicité de l'huile de citron vient du bergaptène et de l'oxypeucédanine (furocoumarines)",
+    "organisme": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/4096528/"
+   },
+   {
+    "affirmation": "Les huiles d'agrumes pressées à froid, citron compris, sont soumises à une restriction pour les furocoumarines",
+    "organisme": "IFRA (Standard 089)",
+    "url": "https://ifrafragrance.org/standards/IFRA_STD_089.pdf"
+   },
+   {
+    "affirmation": "L'huile de citron pressée contient des furocoumarines et peut provoquer une phototoxicité",
+    "organisme": "EFSA",
+    "url": "https://air.unimi.it/retrieve/handle/2434/927506/2032586/j.efsa.2021.6548.pdf"
+   }
+  ]
+ },
+ "27": {
+  "sujet": "La douche écossaise (alternance chaud/froid) : bienfaits et mode d'emploi",
+  "date": "2026-12-23",
+  "empreinte": "e4360b424a1d3efb",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "slide_2_texte (imprecis) : La phrase présente des effets physiologiques comme établis (« stimule la circulation, tonifie la peau »). Les données sont limitées : l'essai randomisé de Buijze 2016 ne montre qu'un effet sur l'absentéisme déclaré. Il faut revenir au registre de l'usage traditionnel.",
+   "slide_3_texte (imprecis) : Contradiction : la slide 3 dit de revenir au chaud après le froid, alors que la slide 5 dit de finir par le froid. Le protocole évalué (hot-to-cold) se termine par l'eau froide."
+  ],
+  "sources": [
+   {
+    "affirmation": "Essai randomisé (n = 3018) d'une douche chaude terminée par 30 à 90 s d'eau froide : baisse de l'absentéisme déclaré, sans effet sur les jours de maladie. Adultes sans comorbidité sévère.",
+    "organisme": "PLoS One / PubMed Central (Buijze et al., 2016)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5025014"
+   },
+   {
+    "affirmation": "Le froid déclenche les crises du phénomène de Raynaud : la précaution de la fiche est justifiée.",
+    "organisme": "Manuel MSD",
+    "url": "https://www.msdmanuals.com/fr/accueil/troubles-cardiaques-et-vasculaires/maladies-artérielles-périphériques/syndrome-de-raynaud"
+   }
+  ]
+ },
+ "28": {
+  "sujet": "Quel support utiliser pour avaler une huile essentielle sans brûler ses muqueuses",
+  "date": "2026-12-23",
+  "empreinte": "f55a298dc95a1e0e",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Chez la femme enceinte et chez l'enfant, les huiles essentielles demandent un avis médical préalable, surtout par voie orale ; usage limité à quelques jours sans avis médical",
+    "organisme": "ANSM",
+    "url": "https://ansm.sante.fr/evenements/impression/468"
+   },
+   {
+    "affirmation": "Les mélanges oraux d'huiles essentielles sont préparés et délivrés par le pharmacien avec des conseils",
+    "organisme": "ANSM (Formulaire national)",
+    "url": "https://ansm.sante.fr/uploads/2022/12/30/formulaire-national-melange-he-voie-orale-ntpp1281-2023.pdf"
+   },
+   {
+    "affirmation": "Risques des huiles essentielles et précautions d'usage",
+    "organisme": "ANSES",
+    "url": "https://www.anses.fr/fr/content/huiles-essentielles-risques-et-precautions"
+   }
+  ]
+ },
+ "29": {
+  "sujet": "3 signes qui montrent que votre microbiote intestinal a besoin d'être chouchouté",
+  "date": "2026-12-23",
+  "empreinte": "2a1df4d9c7c02a4a",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Repères PNNS : fibres, légumes variés, alimentation diversifiée",
+    "organisme": "Santé publique France / sante.fr",
+    "url": "https://www.sante.fr/les-recommandations-sur-lalimentation-lactivite-physique-et-la-sedentarite"
+   }
+  ]
+ },
+ "30": {
+  "sujet": "Trousse d'aromathérapie minimaliste : les 4 flacons essentiels pour débuter",
+  "date": "2026-12-23",
+  "empreinte": "1a11aede1ab7cc10",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "slide_4_texte (securite) : Précaution manquante : la menthe poivrée (menthol, menthone) et le ravintsara (1,8-cinéole) contiennent des dérivés terpéniques à risque neurologique (convulsions) et peuvent provoquer des bronchospasmes. Les médicaments à base d'huile essentielle de menthe sont interdits chez les enfants ayant des antécédents de convulsions, et les dérivés terpéniques sont contre-indiqués en cas d'antécédents d'épilepsie. Le champ passe à 32 mots."
+  ],
+  "sources": [
+   {
+    "affirmation": "Huile essentielle de menthe poivrée : usage contre les maux de tête léger réservé aux plus de 18 ans ; interdite chez les enfants ayant des antécédents de convulsions ; possible constriction des voies respiratoires",
+    "organisme": "EMA/HMPC",
+    "url": "https://www.ema.europa.eu/fr/medicines/herbal/menthae-piperitae-aetheroleum"
+   },
+   {
+    "affirmation": "Dérivés terpéniques (cinéole, menthol, camphre) : risque de convulsions, contre-indiqués en cas d'antécédents d'épilepsie ou de convulsions fébriles",
+    "organisme": "EMA (saisine dérivés terpéniques)",
+    "url": "https://www.ema.europa.eu/en/medicines/human/referrals/terpenic-derivatives"
+   },
+   {
+    "affirmation": "Lavande vraie : usage traditionnel contre le stress léger et pour favoriser le sommeil",
+    "organisme": "EMA/HMPC",
+    "url": "https://www.ema.europa.eu/en/medicines/herbal/lavandulae-aetheroleum"
+   },
+   {
+    "affirmation": "Tea tree (Melaleuca alternifolia) : usage traditionnel sur les petites plaies superficielles, les petits boutons et l'acné légère ; réactions cutanées possibles",
+    "organisme": "EMA/HMPC",
+    "url": "https://www.ema.europa.eu/en/medicines/herbal/melaleucae-aetheroleum"
+   }
+  ]
+ },
+ "31": {
+  "sujet": "Huile essentielle de Thym à linalol : la douce alliée de la gorge en hiver",
+  "date": "2026-12-23",
+  "empreinte": "fe5c1b84f045f787",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Thymus vulgaris CT linalol : linalol majoritaire (environ 70 %), alors que les chémotypes à phénols (thymol) sont plus agressifs",
+    "organisme": "PubMed Central",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8140451/table/Tab3"
+   },
+   {
+    "affirmation": "Précautions générales sur les huiles essentielles (enfants, grossesse)",
+    "organisme": "ANSES",
+    "url": "https://www.anses.fr/fr/content/huiles-essentielles-risques-et-precautions"
+   }
+  ]
+ },
+ "32": {
+  "sujet": "Le lavage de nez à l'eau salée : le geste simple de la saison des rhumes",
+  "date": "2026-12-23",
+  "empreinte": "32f7984f61798f9c",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Technique du lavage nasal (tête penchée, respiration par la bouche, sortie par l'autre narine) ; jamais d'eau du robinet non stérilisée (décès liés aux pots néti)",
+    "organisme": "Le Quotidien du Médecin (FMC)",
+    "url": "https://diabetologie-endocrinologie.lequotidiendumedecin.fr/fmc-recos/le-lavage-de-nez-pour-qui"
+   },
+   {
+    "affirmation": "Protocole de lavage du nez",
+    "organisme": "CHUV (Centre hospitalier universitaire vaudois)",
+    "url": "https://www.chuv.ch/fileadmin/sites/dfme/documents/dmcp-lavage-du-nez.pdf"
+   }
+  ]
+ },
+ "33": {
+  "sujet": "Huile essentielle de Niaouli : prendre soin de la sphère ORL en hiver",
+  "date": "2026-12-23",
+  "empreinte": "729041094092037e",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Melaleuca quinquenervia de Nouvelle-Calédonie : chémotype à 1,8-cinéole majoritaire (jusqu'à environ 80 %), présence de viridiflorol",
+    "organisme": "Flavour and Fragrance Journal (publication scientifique)",
+    "url": "https://zendy.io/title/10.1002/ffj.1649"
+   },
+   {
+    "affirmation": "Les huiles essentielles sont déconseillées chez l'enfant, la femme enceinte ou allaitante et les personnes fragiles ; elles exigent des précautions",
+    "organisme": "ANSES",
+    "url": "https://www.anses.fr/fr/content/huiles-essentielles-risques-et-precautions"
+   }
+  ]
+ },
+ "34": {
+  "sujet": "Le baume pectoral maison : recette et bons dosages pour adultes",
+  "date": "2026-12-23",
+  "empreinte": "52beda5d39341b2c",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Les dérivés terpéniques (cinéole, huiles d'eucalyptus et d'aiguilles de pin) exposent à un risque de convulsions chez le jeune enfant et en cas d'épilepsie. La fiche réserve le baume à l'adulte et l'exclut en cas d'épilepsie : c'est cohérent.",
+    "organisme": "EMA",
+    "url": "https://www.ema.europa.eu/fr/documents/referral/questions-and-answers-review-suppositories-containing-terpenic-derivatives_fr.pdf"
+   },
+   {
+    "affirmation": "Recommandations de l'ANSM sur les produits contenant des terpènes, notamment chez l'enfant.",
+    "organisme": "ANSM",
+    "url": "https://ansm.sante.fr/uploads/2020/11/04/20201104-reco-terpenes.pdf"
+   },
+   {
+    "affirmation": "Huiles essentielles déconseillées aux femmes enceintes, aux asthmatiques et aux enfants.",
+    "organisme": "ANSES",
+    "url": "https://www.anses.fr/fr/content/huiles-essentielles-risques-et-precautions"
+   }
+  ]
+ },
+ "35": {
+  "sujet": "Le sureau noir : une tradition d'hiver, et pourquoi on ne mange jamais ses baies crues",
+  "date": "2026-12-23",
+  "empreinte": "fc15f8a2049324da",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "slide_4_texte (securite) : L'EMA/HMPC réserve la fleur de sureau aux adultes et aux adolescents de plus de 12 ans. La précaution pour l'enfant manque."
+  ],
+  "sources": [
+   {
+    "affirmation": "La fleur de sureau est traditionnellement utilisée contre les premiers symptômes du rhume ; adultes et adolescents de plus de 12 ans ; consulter si les symptômes durent plus d'une semaine",
+    "organisme": "EMA/HMPC",
+    "url": "https://www.ema.europa.eu/en/medicines/herbal/sambuci-flos"
+   },
+   {
+    "affirmation": "Les baies du sureau hièble sont toxiques (troubles digestifs sévères) ; celles du sureau noir se consomment cuites",
+    "organisme": "ANSES",
+    "url": "https://www.anses.fr/fr/content/plante-comestible-et-plante-toxique-gare-aux-confusions"
+   }
+  ]
+ },
+ "36": {
+  "sujet": "L'échinacée : bien connaître la plante de l'hiver et ses précautions",
+  "date": "2026-12-23",
+  "empreinte": "4a8ee85cede7fa4d",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "slide_4_texte (securite) : L'allaitement manque (usage non recommandé faute de données), ainsi que les maladies systémiques évolutives (tuberculose, VIH, sclérose en plaques), contre-indications classiques de l'échinacée."
+  ],
+  "sources": [
+   {
+    "affirmation": "Échinacée contre-indiquée en cas de tuberculose, de sclérose en plaques, de maladie auto-immune, d'immunodéficience ou d'immunosuppression ; à éviter pendant la grossesse",
+    "organisme": "Vidal",
+    "url": "https://www.vidal.fr/parapharmacie/phytotherapie-plantes/echinacees-echinacea-angustifolia.html"
+   },
+   {
+    "affirmation": "Usage réservé aux plus de 12 ans, usage court (consulter au-delà de 10 jours), contre-indiqué en cas d'allergie aux astéracées",
+    "organisme": "EMA/HMPC",
+    "url": "https://www.ema.europa.eu/en/medicines/herbal/echinaceae-purpureae-herba"
+   },
+   {
+    "affirmation": "Notice Échinacée pourpre Humexphyto : avis médical en cas de maladie auto-immune ; grossesse et allaitement mal connus",
+    "organisme": "Vidal",
+    "url": "https://www.vidal.fr/medicaments/gammes/echinacee-pourpre-humexphyto-87530.html"
+   }
+  ]
+ },
+ "37": {
+  "sujet": "Le miel en hiver : bien le choisir, et jamais avant 1 an",
+  "date": "2026-12-23",
+  "empreinte": "9bda572902c11ab1",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Pas de miel avant l'âge d'un an, à cause du risque de botulisme infantile",
+    "organisme": "ANSES",
+    "url": "https://www.anses.fr/fr/article/pas-de-miel-les-enfants-de-moins-dun-an"
+   },
+   {
+    "affirmation": "Le miel est le seul facteur de risque alimentaire documenté du botulisme infantile ; il est recommandé de ne pas en donner avant 12 mois",
+    "organisme": "Santé publique France",
+    "url": "https://www.santepubliquefrance.fr/botulisme/article/le-botulisme-infantile-en-france-1991-2009"
+   }
+  ]
+ },
+ "38": {
+  "sujet": "Vitamine D en hiver : pourquoi elle baisse et comment la soutenir",
+  "date": "2026-12-23",
+  "empreinte": "5a7ca2ea40a0dc21",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Risque de surdosage en vitamine D chez l'enfant avec les compléments alimentaires ; ne pas multiplier les produits",
+    "organisme": "ANSM",
+    "url": "https://ansm.sante.fr/actualites/vitamine-d-chez-lenfant-recourir-aux-medicaments-et-non-aux-complements-alimentaires-pour-prevenir-le-risque-de-surdosage"
+   },
+   {
+    "affirmation": "Hypercalcémies sévères chez des nourrissons liées au mésusage de compléments",
+    "organisme": "ANSES",
+    "url": "https://www.anses.fr/fr/content/vitamine-d-privilegier-les-medicaments-pour-eviter-le-surdosage-chez-les-nourrissons"
+   },
+   {
+    "affirmation": "Synthèse cutanée par l'exposition solaire ; apports de référence ; sources alimentaires",
+    "organisme": "ANSES",
+    "url": "https://www.anses.fr/fr/content/vitamine-d-pourquoi-et-comment-assurer-un-apport-suffisant"
+   }
+  ]
+ },
+ "39": {
+  "sujet": "Agrumes et kiwi : faire le plein de vitamine C de saison",
+  "date": "2026-12-23",
+  "empreinte": "cc9777e7046ea69c",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Référence nutritionnelle en vitamine C : 110 mg/j chez l'adulte ; table Ciqual pour les aliments riches",
+    "organisme": "ANSES",
+    "url": "https://www.anses.fr/en/content/vitamin-c"
+   },
+   {
+    "affirmation": "Le pamplemousse interagit avec de nombreux médicaments (via le CYP3A4)",
+    "organisme": "Sante.fr (ministère de la Santé)",
+    "url": "https://www.sante.fr/decryptage/nos-reponses/faut-il-vraiment-eviter-le-pamplemousse-lorsquon-prend-des-medicaments"
+   },
+   {
+    "affirmation": "Médicaments incompatibles avec le jus de pamplemousse",
+    "organisme": "Vidal",
+    "url": "https://www.vidal.fr/actualites/18338-ces-medicaments-qui-ne-supportent-pas-le-jus-de-pamplemousse.html"
+   }
+  ]
+ },
+ "40": {
+  "sujet": "3 légumes d'hiver et leurs atouts : poireau, chou, courge",
+  "date": "2026-12-23",
+  "empreinte": "ab26ff3b8c929ead",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Sous AVK, les aliments riches en vitamine K (dont le chou) restent permis s'ils sont consommés régulièrement et sans excès",
+    "organisme": "ANSM",
+    "url": "https://ansm.sante.fr/dossiers-thematiques/les-anti-vitamine-k-avk"
+   },
+   {
+    "affirmation": "Bon usage des AVK : apport alimentaire en vitamine K régulier et sans excès",
+    "organisme": "ANSM",
+    "url": "https://ansm.sante.fr/uploads/2021/01/13/bon-usage-avk-actualisee-juillet-2012.pdf"
+   }
+  ]
+ },
+ "41": {
+  "sujet": "Le bouillon maison : la boisson réconfortante de janvier",
+  "date": "2026-12-23",
+  "empreinte": "ef6635c005bc9b69",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Ne pas laisser refroidir un plat chaud plus de 2 h à température ambiante. Conserver les restes faits maison au réfrigérateur et les consommer dans les 3 jours.",
+    "organisme": "Santé.fr (ministère de la Santé)",
+    "url": "https://www.sante.fr/petit-guide-de-la-conservation-des-aliments-et-regles-dhygiene"
+   },
+   {
+    "affirmation": "Bien conserver ses aliments et respecter la chaîne du froid.",
+    "organisme": "ANSES",
+    "url": "https://www.anses.fr/fr/content/comment-bien-conserver-ses-aliments-et-ne-pas-interrompre-la-chaine-du-froid"
+   }
+  ]
+ },
+ "42": {
+  "sujet": "La choucroute maison : initiation à la lacto-fermentation",
+  "date": "2026-12-23",
+  "empreinte": "fe9d880e4fbfe8b0",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "slide_4_texte (securite) : La choucroute est riche en tyramine. Associée à un antidépresseur IMAO, elle peut déclencher une crise hypertensive : cette interaction manque."
+  ],
+  "sources": [
+   {
+    "affirmation": "La choucroute fait partie des aliments à forte teneur en tyramine, à proscrire sous IMAO",
+    "organisme": "PubMed (J Clin Psychopharmacol 1996)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/8889911/"
+   },
+   {
+    "affirmation": "La tyramine combinée aux IMAO peut provoquer une crise hypertensive",
+    "organisme": "NCBI Bookshelf",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK563197/"
+   }
+  ]
+ },
+ "43": {
+  "sujet": "Noix et graines de courge : oméga-3 et zinc pour l'hiver",
+  "date": "2026-12-23",
+  "empreinte": "8218762860b0c1eb",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "slide_4_texte (securite) : Il manque le risque d'étouffement ou d'inhalation chez le jeune enfant : les fruits à coque et petites graines entières ne doivent pas être proposés aux tout-petits."
+  ],
+  "sources": [
+   {
+    "affirmation": "Fruits à coque à ne pas proposer entiers aux jeunes enfants, en raison du risque d'étouffement",
+    "organisme": "Vidal",
+    "url": "https://www.vidal.fr/sante/nutrition/equilibre-alimentaire-enfant-adolescent/recommandations-nutritionnelles-enfants.html"
+   },
+   {
+    "affirmation": "Noix et graines : risque d'étouffement à surveiller jusqu'à 4 ans",
+    "organisme": "INSPQ (santé publique, Québec)",
+    "url": "https://www.inspq.qc.ca/mieux-vivre/alimentation/aliments/risques-d-etouffement-surveiller-jusqu-4-ans"
+   },
+   {
+    "affirmation": "Repère PNNS : une petite poignée de fruits à coque non salés par jour",
+    "organisme": "Santé publique France / sante.fr",
+    "url": "https://www.sante.fr/les-recommandations-sur-lalimentation-lactivite-physique-et-la-sedentarite"
+   }
+  ]
+ },
+ "44": {
+  "sujet": "Le citron chaud du matin : ce qu'on peut vraiment en attendre",
+  "date": "2026-12-23",
+  "empreinte": "543a6c6a8d4d5849",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Après des produits acides comme le jus de citron, ne pas se brosser les dents tout de suite, pour laisser la salive reminéraliser l'émail",
+    "organisme": "UFSBD",
+    "url": "https://www.ufsbd.fr/wp-content/uploads/2024/08/UFSBD-fiche-patient-Alimentation.pdf"
+   },
+   {
+    "affirmation": "Repères d'hydratation quotidienne et rôle de l'eau dans l'organisme",
+    "organisme": "Vidal",
+    "url": "https://www.vidal.fr/sante/nutrition/corps-aliments/eau-vivre.html"
+   }
+  ]
+ },
+ "45": {
+  "sujet": "Le grog sans alcool : citron, miel et gingembre",
+  "date": "2026-12-23",
+  "empreinte": "12e3605b647c0c5c",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Pas de miel avant un an (risque de botulisme infantile)",
+    "organisme": "ANSES",
+    "url": "https://www.anses.fr/fr/content/pas-de-miel-les-enfants-de-moins-dun-an"
+   },
+   {
+    "affirmation": "Recommandation de ne pas donner de miel avant 12 mois",
+    "organisme": "Santé publique France",
+    "url": "https://www.santepubliquefrance.fr/botulisme/notre-action"
+   },
+   {
+    "affirmation": "Monographie du rhizome de gingembre (aucune interaction connue ; la prudence avec les anticoagulants reste une précaution raisonnable)",
+    "organisme": "EMA/HMPC",
+    "url": "https://www.ema.europa.eu/en/medicines/herbal/zingiberis-rhizoma"
+   }
+  ]
+ },
+ "46": {
+  "sujet": "Le blues hivernal : 4 gestes quand les jours raccourcissent",
+  "date": "2026-12-23",
+  "empreinte": "a4807ff0a05467b0",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Le 3114 est le numéro national de prévention du suicide, gratuit, 24h/24 et 7j/7",
+    "organisme": "Sante.fr (ministère de la Santé)",
+    "url": "https://www.sante.fr/le-numero-national-de-prevention-du-suicide-0"
+   },
+   {
+    "affirmation": "Épisode dépressif : symptômes présents depuis au moins deux semaines",
+    "organisme": "HAS",
+    "url": "https://www.has-sante.fr/upload/docs/application/pdf/2017-10/depression_adulte_fiche_de_synthese_diagnostic.pdf"
+   },
+   {
+    "affirmation": "Distinguer tristesse passagère et dépression ; consulter si elle persiste",
+    "organisme": "Gouvernement (info.gouv.fr)",
+    "url": "https://www.info.gouv.fr/actualite/tristesse-passagere-ou-depression"
+   }
+  ]
+ },
+ "47": {
+  "sujet": "La lumière du matin : pourquoi sortir 20 minutes change tout",
+  "date": "2026-12-23",
+  "empreinte": "594b27b5515d026e",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Luminothérapie : demander un avis en cas de maladie oculaire (glaucome, DMLA, rétinopathie, cataracte) ; place de la luminothérapie dans la dépression saisonnière",
+    "organisme": "Santé.fr (Service public d'information en santé)",
+    "url": "https://www.sante.fr/decryptage/nos-reponses/la-luminotherapie-est-elle-efficace-contre-la-depression-saisonniere"
+   },
+   {
+    "affirmation": "Luminothérapie à 10 000 lux, précautions",
+    "organisme": "Vidal",
+    "url": "https://www.vidal.fr/actualites/37411-fiat-lux-la-luminotherapie-contre-la-depression-saisonniere.html"
+   }
+  ]
+ },
+ "48": {
+  "sujet": "Huile essentielle d'Orange douce : la gaieté en diffusion les soirs d'hiver",
+  "date": "2026-12-23",
+  "empreinte": "6dc8dd90266a4342",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "L'huile essentielle d'orange douce est obtenue par expression à froid du zeste frais de Citrus sinensis.",
+    "organisme": "Cosmetic Ingredient Review",
+    "url": "https://www.cir-safety.org/sites/default/files/cpeelo092014FR.pdf"
+   },
+   {
+    "affirmation": "Les huiles d'agrumes expressées peuvent contenir des furocoumarines photosensibilisantes. La précaution « pas sur la peau avant le soleil » est prudente.",
+    "organisme": "IFRA (Standard 089)",
+    "url": "https://ifrafragrance.org/standards/IFRA_STD_089.pdf"
+   },
+   {
+    "affirmation": "Diffusion courte en pièce aérée ; pas d'huiles essentielles en cas d'affection respiratoire, de grossesse ou d'allaitement.",
+    "organisme": "ANSES",
+    "url": "https://www.anses.fr/fr/content/sprays-et-diffuseurs-base-dhuiles-essentielles-lanses-appelle-la-vigilance"
+   }
+  ]
+ },
+ "49": {
+  "sujet": "Infusion de romarin : le coup de fouet du matin à la place du 2e café",
+  "date": "2026-12-23",
+  "empreinte": "d10afd98fa43a50b",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "slide_4_texte (securite) : L'EMA/HMPC contre-indique la feuille de romarin par voie orale en cas d'obstruction des voies biliaires, de cholécystite, de calculs biliaires et de toute maladie du foie. La maladie hépatique manque."
+  ],
+  "sources": [
+   {
+    "affirmation": "Feuille de romarin : déconseillée avant 12 ans ; contre-indiquée en cas d'obstruction biliaire, de calculs biliaires ou de maladie du foie ; pas pendant la grossesse ni l'allaitement",
+    "organisme": "EMA/HMPC",
+    "url": "https://www.ema.europa.eu/en/medicines/herbal/rosmarini-folium"
+   },
+   {
+    "affirmation": "Monographie communautaire de Rosmarinus officinalis L., folium (usage traditionnel digestif, contre-indications hépatobiliaires)",
+    "organisme": "EMA/HMPC",
+    "url": "https://www.ema.europa.eu/en/documents/herbal-monograph/superseded-community-herbal-monograph-rosmarinus-officinalis-l-folium_en.pdf"
+   }
+  ]
+ },
+ "50": {
+  "sujet": "Bonnes résolutions version naturo : 5 petits objectifs réalistes pour janvier",
+  "date": "2026-12-23",
+  "empreinte": "bc844174aa6c0271",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Repères PNNS : légumes chaque jour, activité physique quotidienne, réduction de la sédentarité",
+    "organisme": "Santé publique France / sante.fr",
+    "url": "https://www.sante.fr/les-recommandations-sur-lalimentation-lactivite-physique-et-la-sedentarite"
+   }
+  ]
+ },
+ "51": {
+  "sujet": "L'après-fêtes : soutenir les émonctoires en douceur, sans « détox » miracle",
+  "date": "2026-12-23",
+  "empreinte": "8e30a3ec1c5f7858",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Repères d'hydratation et rôle de l'eau dans l'élimination (reins)",
+    "organisme": "Vidal",
+    "url": "https://www.vidal.fr/sante/nutrition/corps-aliments/eau-vivre.html"
+   }
+  ]
+ },
+ "52": {
+  "sujet": "Lèvres et mains gercées : 2 soins maison au beurre de karité",
+  "date": "2026-12-23",
+  "empreinte": "3c98af7f35f89b85",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Le beurre de karité a des propriétés émollientes ; usage cosmétique sûr",
+    "organisme": "PubMed (Int J Dermatol 2020)",
+    "url": "https://www.pubmed.gov/33107031/"
+   }
+  ]
+ },
+ "53": {
+  "sujet": "L'huile végétale de Calendula : pour les peaux sèches et irritées par le froid",
+  "date": "2026-12-23",
+  "empreinte": "8ea9066b37ec4a21",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Fleur de souci (Calendula officinalis) : usage traditionnel pour les petites inflammations de la peau ; contre-indiquée en cas d'allergie aux Astéracées, sensibilisation cutanée possible",
+    "organisme": "EMA / HMPC",
+    "url": "https://www.ema.europa.eu/fr/medicines/herbal/calendulae-flos"
+   },
+   {
+    "affirmation": "Monographie européenne de Calendula officinalis L., flos",
+    "organisme": "EMA / HMPC",
+    "url": "https://ema.europa.eu/en/documents/herbal-monograph/final-european-union-herbal-monograph-calendula-officinalis-l-flos-revision-1_en.pdf"
+   }
+  ]
+ },
+ "54": {
+  "sujet": "Le bain de pieds chaud aux plantes : réchauffer les extrémités",
+  "date": "2026-12-23",
+  "empreinte": "a984440142eec1f5",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Pied diabétique et à risque : contrôler la température de l'eau, bien sécher entre les orteils, prudence avec les bains de pieds",
+    "organisme": "HAS (fiche outil sur la prévention du pied à risque)",
+    "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/parcours_dt2_fiche_outil_prevention_pied_a_risque.pdf"
+   },
+   {
+    "affirmation": "Soin quotidien des pieds (lavage, séchage, vérification de la température)",
+    "organisme": "Santé.fr",
+    "url": "https://www.sante.fr/node/8086481"
+   }
+  ]
+ },
+ "55": {
+  "sujet": "Pieds et mains froids : 3 réflexes pour soutenir la circulation",
+  "date": "2026-12-23",
+  "empreinte": "3921de37b9cd5b97",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Phénomène de Raynaud : doigts qui pâlissent puis bleuissent au froid, parfois avec des ulcères. Le tabac est un facteur aggravant ; la prévention passe par la protection contre le froid et l'arrêt du tabac.",
+    "organisme": "Manuel MSD",
+    "url": "https://www.msdmanuals.com/fr/accueil/troubles-cardiaques-et-vasculaires/maladies-artérielles-périphériques/syndrome-de-raynaud"
+   },
+   {
+    "affirmation": "Maladie de Raynaud : information grand public.",
+    "organisme": "Santé.fr",
+    "url": "https://www.sante.fr/node/2055681"
+   }
+  ]
+ },
+ "56": {
+  "sujet": "Le cuir chevelu en hiver : le bain d'huile avant shampoing",
+  "date": "2026-12-23",
+  "empreinte": "cf593b4a6ccc0bf2",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Appliquée avant le lavage, l'huile de coco réduit la perte de protéines du cheveu",
+    "organisme": "PubMed (J Cosmet Sci 2003)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/12715094/"
+   }
+  ]
+ },
+ "57": {
+  "sujet": "Huile essentielle de Pin sylvestre : respirer la forêt chez soi",
+  "date": "2026-12-23",
+  "empreinte": "ab8b201d7d8e449f",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Les dérivés terpéniques (dont les pinènes) abaissent le seuil épileptogène : prudence chez l'enfant",
+    "organisme": "ANSM",
+    "url": "https://ansm.sante.fr/uploads/2020/11/04/20201104-reco-terpenes.pdf"
+   },
+   {
+    "affirmation": "Recommandations d'usage des huiles essentielles chez l'enfant (monographies HMPC)",
+    "organisme": "EMA/HMPC",
+    "url": "https://www.ema.europa.eu/en/documents/other/european-union-herbal-monographs-overview-recommendations-uses-herbal-medicinal-products-paediatric-population_en.pdf"
+   }
+  ]
+ },
+ "58": {
+  "sujet": "Huile essentielle de Sapin baumier : l'ambiance cocooning des soirs d'hiver",
+  "date": "2026-12-23",
+  "empreinte": "06889370daee6f3a",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "L'huile essentielle d'Abies balsamea est composée à plus de 95 % de monoterpènes (β-pinène, δ-3-carène, acétate de bornyle), ce qui justifie une forte dilution sur la peau",
+    "organisme": "PubMed (Planta Medica 2003)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/12802719/"
+   },
+   {
+    "affirmation": "Composition de l'huile essentielle de sapin baumier du Québec (β-pinène, Δ3-carène, α-pinène)",
+    "organisme": "PMC (publication scientifique)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10421038/"
+   }
+  ]
+ },
+ "59": {
+  "sujet": "Huile essentielle de Cannelle : pourquoi elle est dermocaustique",
+  "date": "2026-12-23",
+  "empreinte": "6835c3a7467bf127",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "L'huile essentielle d'écorce de cannelle (environ 80 % de cinnamaldéhyde) peut provoquer des brûlures chimiques et des sensibilisations, même diluée",
+    "organisme": "PubMed Central (cas clinique)",
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5459757/"
+   },
+   {
+    "affirmation": "Le cinnamaldéhyde est irritant et sensibilisant pour la peau",
+    "organisme": "NTP/NIEHS",
+    "url": "https://ntp.niehs.nih.gov/ntp/htdocs/chem_background/exsumpdf/cinnamaldehyde_508.pdf"
+   },
+   {
+    "affirmation": "Précautions générales sur les huiles essentielles et la diffusion",
+    "organisme": "ANSES",
+    "url": "https://www.anses.fr/fr/content/huiles-essentielles-risques-et-precautions"
+   }
+  ]
+ },
+ "60": {
+  "sujet": "Aérer son intérieur en hiver : 10 minutes par jour, et une diffusion raisonnée",
+  "date": "2026-12-23",
+  "empreinte": "4329f7eba0575b3c",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [],
+  "sources": [
+   {
+    "affirmation": "Aérer 5 à 10 minutes par jour, fenêtres grandes ouvertes, même en hiver, sans refroidir le logement",
+    "organisme": "ADEME",
+    "url": "https://agirpourlatransition.ademe.fr/particuliers/proteger-sante/eviter-polluants/aeration-quotidienne-logement"
+   },
+   {
+    "affirmation": "Fermer les radiateurs avant d'ouvrir les fenêtres",
+    "organisme": "ADEME",
+    "url": "https://librairie.ademe.fr/ged/9752/guide-comment-passer-hiver-au-chaud-FALC.pdf"
+   },
+   {
+    "affirmation": "Diffuseurs d'huiles essentielles : COV irritants ; déconseillés aux asthmatiques, aux femmes enceintes et aux enfants",
+    "organisme": "ANSES",
+    "url": "https://www.anses.fr/fr/content/sprays-et-diffuseurs-base-dhuiles-essentielles-lanses-appelle-la-vigilance"
+   }
+  ]
+ }
+}
