@@ -81,7 +81,7 @@ console.log(`Compte : @${moi.username} (id ${moi.user_id}) · méthode : ${MODE 
 const prochain = posts.find((p) => p.date <= aujourdhui && !etat[p.n]);
 if (!prochain) {
   const suivant = posts.find((p) => !etat[p.n]);
-  console.log(suivant ? `Rien à publier aujourd'hui. Prochain : post ${suivant.n} le ${suivant.quand}.` : "Les 30 posts sont publiés.");
+  console.log(suivant ? `Rien à publier aujourd'hui. Prochain : post ${suivant.n} le ${suivant.quand}.` : `Les ${posts.length} posts sont publiés : ajoute les suivants dans contenus.json (voir LISEZMOI.md).`);
   if (!ESSAI || !suivant) process.exit(0);
 }
 const p = prochain || posts.find((x) => !etat[x.n]);

@@ -40,7 +40,7 @@ const SLIDES = ["slide_1_titre", "slide_2_titre", "slide_2_texte", "slide_3_titr
 // ---------- Contrôles ----------
 const mots = (s) => s.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
 const erreurs = [];
-if (posts.length !== 30) erreurs.push(`${posts.length} posts au lieu de 30`);
+if (!posts.length) erreurs.push("aucun post dans contenus.json");
 posts.forEach((p, i) => {
   const n = i + 1;
   for (const k of SLIDES) {
@@ -80,7 +80,7 @@ if (erreurs.length) {
   console.error("Contrôles en échec :\n- " + erreurs.join("\n- "));
   process.exit(1);
 }
-console.log(`Contrôles OK : 30 posts conformes, bio de ${BIO.length}/150 caractères, du ${posts[0].date} au ${posts.at(-1).date}.`);
+console.log(`Contrôles OK : ${posts.length} posts conformes, bio de ${BIO.length}/150 caractères, du ${posts[0].date} au ${posts.at(-1).date}.`);
 if (process.argv.includes("--check")) process.exit(0);
 
 // ---------- CSV (colonnes du Google Sheet) ----------
