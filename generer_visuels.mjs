@@ -189,9 +189,9 @@ const seulProfil = process.argv.includes("--profil");
 const profil = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${css}
 html, body { width: 1080px; height: 1080px; background: ${C.vert}; }
 .rond { position: absolute; inset: 64px; border: 8px solid ${C.terracotta}; border-radius: 50%; }
-.logo { position: absolute; left: 50%; top: 150px; width: 520px; height: 520px; transform: translateX(-50%); color: ${C.fond}; stroke-width: 3.4; }
-.nom { position: absolute; left: 0; right: 0; top: 670px; text-align: center; font: 700 104px/1 Lora; color: ${C.fond}; }
-.sous { position: absolute; left: 0; right: 0; top: 792px; text-align: center; font: 700 58px/1 Montserrat; letter-spacing: .16em; padding-left: .16em; color: ${C.terracotta}; }
+.logo { position: absolute; left: 50%; top: 185px; width: 380px; height: 380px; transform: translateX(-50%); color: ${C.fond}; stroke-width: 3.6; }
+.nom { position: absolute; left: 0; right: 0; top: 575px; text-align: center; font: 700 112px/1 Lora; color: ${C.fond}; }
+.sous { position: absolute; left: 0; right: 0; top: 717px; text-align: center; font: 800 100px/1 Montserrat; letter-spacing: .03em; padding-left: .03em; color: ${C.terracotta}; }
 </style></head><body><div class="rond"></div>${motif("lavande", "logo")}<div class="nom">Pause</div><div class="sous">BOTANIQUE</div></body></html>`;
 // Bibliothèques système de Chromium extraites localement (pas besoin de sudo) : voir LISEZMOI.md
 const libs = join(ROOT, ".libs/root/usr/lib/x86_64-linux-gnu");
