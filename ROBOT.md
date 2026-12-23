@@ -38,18 +38,28 @@ git push -u origin main
 ```
 Au moment du push, Username = ton identifiant GitHub, Password = le jeton `ghp_…` (pas ton mot de passe).
 
-### 4. Obtenir le jeton Instagram (application Meta)
+### 4. Obtenir le jeton Instagram (application Meta, « unified login »)
 1. Va sur **developers.facebook.com** → *Commencer*. La connexion se fait avec ton compte Facebook :
    c'est seulement ton espace développeur, rien n'est visible publiquement.
-2. *Mes apps* → **Créer une app** → cas d'usage *Autre* ou *Gérer les messages et contenus sur Instagram* → type **Entreprise** (Business).
-   Nom : `Robot Pause Botanique`.
-3. Dans l'app, ajoute le produit **Instagram** → *Configuration de l'API avec la connexion professionnelle Instagram*
-   (en anglais : *API setup with Instagram business login*).
-4. Dans *Générer des jetons d'accès*, clique sur **Ajouter un compte**, connecte-toi avec @pause.botanique et accepte,
-   puis clique sur **Générer un jeton** à côté du compte. Copie le jeton : une longue suite de caractères, valable **60 jours**.
-   - Si Meta demande d'abord d'inviter le compte comme **testeur** : *Rôles de l'app* → *Testeurs Instagram* → ajoute
-     `pause.botanique`. Ensuite, dans Instagram : Paramètres → *Apps et sites web* → *Invitations de testeur* → Accepter.
-   - Laisse l'app en **mode développement** : pour publier sur ton propre compte, pas besoin de validation par Meta.
+2. *Mes apps* → **Créer une app** → cas d'usage **Gérer les messages et le contenu sur Instagram**. L'app doit être
+   rattachée à un **portefeuille d'entreprise** (Business portfolio), sinon l'onglet de l'étape 3 n'apparaît pas.
+   Aucune Page Facebook n'est nécessaire.
+3. Dans l'app : **Cas d'usage** → **Personnaliser** → **API setup with unified login**.
+4. **Créer une configuration** :
+   - Permissions : il faut au minimum **instagram_basic** et **instagram_content_publish**. Avec *Modifier les autorisations*,
+     tu peux retirer celles dont le robot n'a pas besoin (messages, commentaires, publicités).
+   - Si une **URL de redirection** est demandée, mets `https://github.com/pause-botanique/pause-botanique`.
+   - Regarde l'**aperçu** de la configuration : il indique la durée de validité du jeton.
+   - Valide avec *Utiliser cette configuration* → *Enregistrer*.
+5. **Générer des jetons d'accès** → **Ajouter un compte** → invite `pause.botanique` comme **Testeur Instagram**.
+   Accepte l'invitation sur instagram.com (ordinateur) : *Paramètres* → *Autorisations du site web* → *Apps et sites web*
+   → *Invitations de testeur* → **Accepter**.
+6. De retour dans l'app : **Générer un jeton** à côté du compte, connecte-toi avec @pause.botanique, puis **copie le jeton**.
+   Il commence en général par `EAA…` et **ne s'affiche qu'une seule fois**.
+7. Laisse l'app en **mode développement** : pour ton propre compte, l'accès standard suffit et aucune validation Meta n'est nécessaire.
+
+*Ancienne méthode*, si ton app propose « API setup with Instagram login » : le jeton commence par `IG…` et dure 60 jours.
+Le robot reconnaît les deux types de jeton tout seul.
 
 ### 5. Donner le jeton au robot
 Sur GitHub, dans ton dépôt : *Settings* → *Secrets and variables* → *Actions* → **New repository secret**.
@@ -63,6 +73,10 @@ Onglet **Actions** → active les workflows si GitHub le demande → **Publier l
 (laisse la case **Essai** cochée) → *Run workflow*.
 Ouvre l'exécution : tu dois lire `✓ Essai réussi : tout est prêt, rien n'a été publié.`
 
+Si le message est « aucun compte Instagram rattaché à ce jeton » : récupère l'**identifiant du compte Instagram**
+(affiché à côté du compte dans *Générer des jetons d'accès*) et ajoute-le dans GitHub → *Settings* →
+*Secrets and variables* → *Actions* → onglet **Variables** → *New repository variable* : Name `IG_ID`, Value l'identifiant.
+
 C'est terminé : à partir du **lundi 28 décembre**, un post part chaque jour vers 18 h 30.
 GitHub lance parfois les tâches planifiées avec un retard de 5 à 30 minutes.
 
@@ -72,8 +86,9 @@ GitHub lance parfois les tâches planifiées avec un retard de 5 à 30 minutes.
 - **Suivi** : onglet *Actions* sur GitHub (une coche verte par jour), ou directement sur Instagram.
   En cas d'échec, GitHub t'envoie un e-mail.
 - **Ne programme pas les mêmes posts à la main dans Instagram**, sinon ils risquent de partir deux fois.
-- **Jeton** : il expire 60 jours après sa création, donc vers fin février si tu le crées maintenant. C'est après le dernier post (26/01).
-  Pour d'autres posts plus tard : refais l'étape 4 (*Générer un jeton*) puis mets à jour le secret `IG_TOKEN`.
+- **Jeton** : sa durée dépend de la configuration (indiquée dans l'aperçu, souvent « n'expire jamais » en unified login ;
+  60 jours avec l'ancienne méthode). S'il expire, le robot l'indique dans l'onglet Actions : refais l'étape 4.6
+  (*Générer un jeton*) puis mets à jour le secret `IG_TOKEN`.
 - **Heure d'été** (à partir du 28 mars) : dans `.github/workflows/publier.yml`, remplace `30 17` par `30 16`.
 - **Modifier un post avant sa date** : modifie `contenus.json`, relance `node generer_visuels.mjs`, puis
   `git add -A && git commit -m "Correction" && git push`.

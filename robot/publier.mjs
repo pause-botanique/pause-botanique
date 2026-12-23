@@ -1,11 +1,15 @@
 // Robot de publication @pause.botanique : publie le carrousel du jour via l'API officielle d'Instagram
-// (« Instagram API with Instagram Login », sans Page Facebook).
+// Deux méthodes Meta acceptées, sans Page Facebook :
+//   - « Unified login » (apps récentes) : jeton « system user » (commence par EAA…), API graph.facebook.com ;
+//   - « Instagram login » (apps plus anciennes) : jeton de 60 jours (commence par IG…), API graph.instagram.com.
+// La méthode est déduite du jeton.
 //
 // Lancé chaque jour par GitHub Actions (.github/workflows/publier.yml). À la main :
 //   IG_TOKEN=... IMAGES_BASE=https://... node robot/publier.mjs           publie le post du jour s'il y en a un
 //   IG_TOKEN=... IMAGES_BASE=https://... node robot/publier.mjs --essai   vérifie tout sans rien publier
 //
-// Variables : IG_TOKEN (jeton du tableau de bord Meta, 60 jours), IMAGES_BASE (adresse publique du dépôt),
+// Variables : IG_TOKEN (jeton du tableau de bord Meta), IMAGES_BASE (adresse publique du dépôt),
+//             IG_ID (facultatif : identifiant du compte Instagram, si Meta ne le donne pas automatiquement),
 //             IG_API (facultatif, pour les tests), DATE_JOUR (facultatif, AAAA-MM-JJ, pour les tests).
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -13,8 +17,10 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const ETAT = join(ROOT, "robot", "publies.json");
-const API = process.env.IG_API || "https://graph.instagram.com/v27.0";
-const TOKEN = process.env.IG_TOKEN;
+const TOKEN = (process.env.IG_TOKEN || "").trim();
+const MODE = TOKEN.startsWith("IG") ? "instagram" : "unifie";
+const API = process.env.IG_API ||
+  (MODE === "instagram" ? "https://graph.instagram.com/v27.0" : "https://graph.facebook.com/v27.0");
 const BASE = (process.env.IMAGES_BASE || "").replace(/\/$/, "");
 const ESSAI = process.argv.includes("--essai");
 const PAUSE_MS = Number(process.env.PAUSE_MS || 15000); // attente entre deux vérifications de statut
@@ -55,9 +61,21 @@ async function attendrePret(id, nom) {
   throw new Error(`${nom} toujours en préparation après 5 minutes.`);
 }
 
-// 1. Compte connecté
-const moi = await ig("/me", { params: { fields: "user_id,username" } });
-console.log(`Compte : @${moi.username} (id ${moi.user_id}) · aujourd'hui : ${aujourdhui}`);
+// 1. Compte Instagram à utiliser
+async function compte() {
+  if (process.env.IG_ID) {
+    const c = await ig(`/${process.env.IG_ID}`, { params: { fields: "username" } });
+    return { user_id: process.env.IG_ID, username: c.username };
+  }
+  if (MODE === "instagram") return ig("/me", { params: { fields: "user_id,username" } });
+  // Unified login : /me désigne le « system user » ; les comptes Instagram sont dans assigned_instagram_accounts
+  const { data = [] } = await ig("/me/assigned_instagram_accounts", { params: { fields: "id,username" } });
+  const c = data.find((x) => x.username === "pause.botanique") || data[0];
+  if (!c) stop("aucun compte Instagram rattaché à ce jeton. Vérifie l'étape « Ajouter un compte » dans l'app Meta, ou renseigne la variable IG_ID (voir ROBOT.md).");
+  return { user_id: c.id, username: c.username };
+}
+const moi = await compte();
+console.log(`Compte : @${moi.username} (id ${moi.user_id}) · méthode : ${MODE === "instagram" ? "Instagram login" : "unified login"} · aujourd'hui : ${aujourdhui}`);
 
 // 2. Post à publier : le plus ancien dont la date est arrivée et qui n'est pas encore publié (un seul par jour)
 const prochain = posts.find((p) => p.date <= aujourdhui && !etat[p.n]);

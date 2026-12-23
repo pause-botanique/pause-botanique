@@ -33,6 +33,7 @@ jobs:
       - name: Publier sur Instagram
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_ID: ${{ vars.IG_ID }}
           IMAGES_BASE: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}
           ESSAI: ${{ github.event_name == 'workflow_dispatch' && inputs.essai && '--essai' || '' }}
         run: node robot/publier.mjs $ESSAI
