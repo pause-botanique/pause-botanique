@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pause.Botanique : les 30 carrousels</title>
-<meta name="claude:search" content="Aperçu et plan de lancement de 30 carrousels éducatifs de naturopathie et d'aromathérapie. On coche les étapes de mise en place du compte, on copie la bio, puis on parcourt les posts dans un cadre de téléphone avec leur date de publication et leur légende à copier. Fond vert forêt, visuels beige lin à motifs au trait terracotta.">
+<title>Pause.Botanique : les carrousels</title>
+<meta name="claude:search" content="Aperçu et plan de lancement des carrousels éducatifs de naturopathie et d'aromathérapie. On coche les étapes de mise en place du compte, on copie la bio, puis on parcourt les posts dans un cadre de téléphone avec leur date de publication et leur légende à copier. Fond vert forêt, visuels beige lin à motifs au trait terracotta.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -76,7 +76,7 @@ ol small{display:block;font-size:13px;opacity:.75;text-decoration:none}
 </head>
 <body>
 <header>
-<h1>Les 30 carrousels de Pause.Botanique</h1>
+<h1>Les carrousels de Pause.Botanique</h1>
 <p>Clique sur une couverture pour voir ses 5 slides et sa légende dans le téléphone. Tu peux faire défiler au doigt, avec les boutons ou avec les flèches du clavier (← → pour les slides, ↑ ↓ pour changer de post).</p>
 </header>
 <section class="fin" aria-label="Pour finaliser">
@@ -91,7 +91,7 @@ ol small{display:block;font-size:13px;opacity:.75;text-decoration:none}
 <li><label><input type="checkbox" id="s4"><span>Relire les 30 fiches, idéalement avec un naturopathe ou un pharmacien.<small>Ce sont des conseils santé publiés sous ton nom : relis-les avant la mise en ligne.</small></span></label></li>
 <li><label><input type="checkbox" id="s5"><span>Créer le compte GitHub, le dépôt public « pause-botanique », et y envoyer le projet.<small>Guide ROBOT.md, étapes 2 et 3.</small></span></label></li>
 <li><label><input type="checkbox" id="s6"><span>Créer l'app Meta, générer le jeton Instagram et l'enregistrer dans le secret IG_TOKEN.<small>Guide ROBOT.md, étapes 4 et 5. Pas besoin de Page Facebook.</small></span></label></li>
-<li><label><input type="checkbox" id="s7"><span>Lancer l'essai dans l'onglet Actions de GitHub.<small>Message attendu : « Essai réussi ». Le robot publie ensuite un post par jour vers 18 h 30, dès le lun. 28 déc.</small></span></label></li>
+<li><label><input type="checkbox" id="s7"><span>Lancer l'essai dans l'onglet Actions de GitHub.<small>Message attendu : « Essai réussi ». Au lancement, le robot publie « Bienvenue » et les fiches 1 à 10 (toutes les 10 min), puis une fiche par jour vers 18 h 30.</small></span></label></li>
 </ol>
 <p class="tip">Les cases cochées sont mémorisées dans ce navigateur.</p>
 </div>
@@ -117,12 +117,12 @@ ol small{display:block;font-size:13px;opacity:.75;text-decoration:none}
 <div class="row copycap"><button id="cpcap">Copier la légende</button><span class="ok" id="okc" role="status"></span></div>
 </article>
 <nav class="postnav" aria-label="Changer de post">
-<button id="pprev">← Post</button><span id="pnum">Post 1 sur 30</span><button id="pnext">Post →</button>
+<button id="pprev">← Post</button><span id="pnum">Bienvenue</span><button id="pnext">Post →</button>
 </nav>
 </section>
 <section>
 <h2>Toutes les couvertures</h2>
-<div class="grid" id="grid">Chargement des 30 posts…</div>
+<div class="grid" id="grid">Chargement des posts…</div>
 </section>
 </main>
 <script>
@@ -145,22 +145,23 @@ async function copy(text,out){
 let profil={};
 $('cpbio').addEventListener('click',()=>copy(profil.bio||'',$('okp')));
 $('cpnom').addEventListener('click',()=>copy(profil.nom||'',$('okp')));
-$('cpcap').addEventListener('click',()=>copy(posts[cur-1]?.legende||'',$('okc')));
+$('cpcap').addEventListener('click',()=>copy(posts[cur]?.legende||'',$('okc')));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const showSlide=i=>{slide=i;dots.forEach((d,k)=>d.classList.toggle('on',k===i));$('count').textContent=`${i+1} / 5`;$('prev').disabled=i===0;$('next').disabled=i===4};
 const goSlide=i=>{i=Math.max(0,Math.min(4,i));track.scrollTo({left:i*track.clientWidth,behavior:reduce?'auto':'smooth'})};
-function open(n){
-  n=Math.max(1,Math.min(posts.length,n));cur=n;const p=posts[n-1];
-  track.innerHTML=[1,2,3,4,5].map(i=>`<img src="posts/${esc(p.dir)}/slide_${i}.png" alt="Post ${n}, slide ${i} sur 5">`).join('');
+const nom=p=>p.n===0?'Bienvenue':`Fiche ${p.n}`;
+function open(k){
+  k=Math.max(0,Math.min(posts.length-1,k));cur=k;const p=posts[k],n=p.n;
+  track.innerHTML=[1,2,3,4,5].map(i=>`<img src="posts/${esc(p.dir)}/slide_${i}.png" alt="${nom(p)}, slide ${i} sur 5">`).join('');
   track.scrollLeft=0;showSlide(0);
   $('sujet').textContent=`Programmé le ${p.quand}`;
   $('cap').innerHTML=`<b>Pause.Botanique</b> ${esc(p.legende)}`;
-  $('pnum').textContent=`Post ${n} sur ${posts.length}`;
-  $('pprev').disabled=n===1;$('pnext').disabled=n===posts.length;
-  document.querySelectorAll('.grid a').forEach(a=>a.toggleAttribute('aria-current',+a.dataset.n===n));
+  $('pnum').textContent=`${nom(p)} · ${k+1} sur ${posts.length}`;
+  $('pprev').disabled=k===0;$('pnext').disabled=k===posts.length-1;
+  document.querySelectorAll('.grid a').forEach(a=>a.toggleAttribute('aria-current',+a.dataset.k===k));
   if(location.hash!==`#post-${n}`)history.replaceState(null,'',`#post-${n}`);
 }
-const fromHash=()=>{const m=/^#post-(\d+)$/.exec(location.hash);return m?+m[1]:1};
+const fromHash=()=>{const m=/^#post-(\d+)$/.exec(location.hash);const k=m?posts.findIndex(p=>p.n===+m[1]):0;return k<0?0:k};
 track.addEventListener('scroll',()=>{const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==slide)showSlide(i)},{passive:true});
 $('prev').addEventListener('click',()=>goSlide(slide-1));
 $('next').addEventListener('click',()=>goSlide(slide+1));
@@ -173,11 +174,11 @@ addEventListener('keydown',e=>{
   else if(e.key==='ArrowDown'){e.preventDefault();open(cur+1)}
 });
 addEventListener('hashchange',()=>open(fromHash()));
-$('grid').addEventListener('click',e=>{const a=e.target.closest('a[data-n]');if(!a)return;e.preventDefault();open(+a.dataset.n);if(innerWidth<=860)$('track').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})});
+$('grid').addEventListener('click',e=>{const a=e.target.closest('a[data-k]');if(!a)return;e.preventDefault();open(+a.dataset.k);if(innerWidth<=860)$('track').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})});
 fetch('posts.json').then(r=>r.json()).then(d=>{
   posts=d.posts;profil=d.profil;
   $('ident').textContent='@'+profil.identifiant;$('nom').textContent=profil.nom;$('bio').textContent=profil.bio;
-  $('grid').innerHTML=posts.map(p=>`<a href="#post-${p.n}" data-n="${p.n}"><img src="posts/${esc(p.dir)}/slide_1.png" alt="" loading="lazy"><small><span class="quand">${esc(p.quand)}</span><b>${p.n}.</b> ${esc(p.titre)}</small></a>`).join('');
+  $('grid').innerHTML=posts.map((p,k)=>`<a href="#post-${p.n}" data-k="${k}"><img src="posts/${esc(p.dir)}/slide_1.png" alt="" loading="lazy"><small><span class="quand">${esc(p.quand)}</span><b>${p.n===0?'Bienvenue':p.n+'.'}</b> ${p.n===0?'':esc(p.titre)}</small></a>`).join('');
   open(fromHash());
 }).catch(()=>{$('grid').textContent='Impossible de charger la liste des posts.';$('cap').textContent=''});
 }

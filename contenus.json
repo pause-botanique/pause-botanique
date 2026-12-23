@@ -1,5 +1,21 @@
 [
  {
+  "type": "bienvenue",
+  "etiquette": "NATURO & AROMA",
+  "sujet": "Bienvenue sur Pause Botanique",
+  "slide_1_titre": "Bienvenue dans ta pause botanique",
+  "slide_2_titre": "Ce que tu trouveras ici",
+  "slide_2_texte": "Des fiches pratiques de naturopathie et d'aromathérapie : usages, dosages et précautions, pour prendre soin de toi au naturel.",
+  "slide_3_titre": "Une fiche par jour",
+  "slide_3_texte": "Huiles essentielles, plantes, alimentation et petits gestes du quotidien : chaque jour, une nouvelle fiche à enregistrer.",
+  "slide_4_titre": "Précautions et usage",
+  "slide_4_texte": "Contenu éducatif, il ne remplace pas un avis médical. En cas de doute, de grossesse ou de traitement, parles-en à un professionnel de santé.",
+  "slide_5_titre": "L'essentiel à retenir",
+  "slide_5_texte": "Abonne-toi, enregistre tes fiches préférées et compose ton propre herbier. Belle pause botanique !",
+  "legende_instagram": "Bienvenue sur Pause Botanique ! Ici, chaque jour, une fiche simple et pratique pour découvrir la naturopathie et l'aromathérapie en douceur : les bons usages des huiles essentielles, les plantes du quotidien, l'alimentation et ces petits gestes qui font du bien. Toujours avec les précautions qui vont avec. Enregistre les fiches qui te parlent pour composer ton herbier, et partage-les avec celles et ceux qui aiment prendre soin d'eux au naturel.\n\nQuel sujet aimerais-tu voir dans les prochaines fiches ?\n\n#naturopathie #aromatherapie #huilesessentielles #bienetrenaturel #plantes\n\nInformation à but éducatif uniquement, ne remplace pas un avis médical.",
+  "motif": "pousse"
+ },
+ {
   "sujet": "Huile essentielle de Lavande vraie : 3 usages indispensables au quotidien",
   "slide_1_titre": "Lavande vraie : 3 usages pour chaque jour",
   "slide_2_titre": "Un coucher plus serein",

@@ -9,13 +9,15 @@
 ## Profil et calendrier
 - `profil/photo_profil.png` : photo de profil (1080×1080, prévue pour le recadrage rond d'Instagram).
 - `profil/bio.txt` : identifiant `@pause.botanique`, nom affiché, catégorie et bio (≤ 150 caractères).
-- `calendrier.csv` : date et heure de chaque post (1 par jour à 18 h 30, du lun. 28/12/2026 au mar. 26/01/2027).
+- `calendrier.csv` : date et heure de chaque post (lancement le 23/12/2026 : « Bienvenue » + fiches 1 à 10 ; puis 1 par jour à 18 h 30 jusqu'au 12/01/2027).
   La même date est dans la colonne `Date_Publication` de `contenus.csv` et sur la page d'aperçu.
 - Pour changer la date de départ, l'heure ou le rythme : modifie `DEBUT`, `HEURE` et `RYTHME` (en jours) en haut de
   `generer_visuels.mjs`, puis relance le script. Pour 3 posts par semaine, mets environ `RYTHME = 2`.
 
 ## Publication automatique
-Le robot (`robot/publier.mjs`, lancé chaque jour par GitHub Actions) publie un post par jour à 18 h 30.
+Le robot (`robot/publier.mjs`, lancé chaque jour par GitHub Actions) publie un post par jour à 18 h 30 (et tous les posts en retard, espacés de 10 min, s'il y en a plusieurs).
+
+**Ajouter des fiches** : ajoute-les à la fin de `contenus.json` (mêmes champs, `motif` compris), lance `node generer_visuels.mjs`, puis `git add -A && git commit -m "Nouvelles fiches" && git push`. Elles partiront à la suite, une par jour.
 Installation et suivi : voir **ROBOT.md**. Images envoyées à Instagram : `posts/NN-…/slide_N.jpg` (l'API n'accepte que le JPEG).
 
 ## Modifier un texte ou ajouter des posts
@@ -25,7 +27,7 @@ node generer_visuels.mjs --check   # contrôles uniquement
 node generer_visuels.mjs           # tout régénérer
 node generer_visuels.mjs 3 12      # seulement les posts 3 et 12
 ```
-Contrôles automatiques : 30 posts, 25 mots max par slide, pas d'emoji, pas de « guérit/soigne »,
+Contrôles automatiques : 25 mots max par slide, pas d'emoji, pas de « guérit/soigne »,
 mention grossesse/enfants sur chaque sujet d'huile essentielle, légende de 55 à 95 mots avec une question,
 5 hashtags et la mention légale à la fin. Le script signale aussi tout texte qui déborde de l'image.
 

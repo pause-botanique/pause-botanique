@@ -19,7 +19,8 @@ const INTERDITS = /\b(guérit|guérir|soigne|soigner|remplace un traitement)\b/i
 const EMOJI = /\p{Extended_Pictographic}/u;
 
 // ---------- Calendrier de publication ----------
-const DEBUT = "2026-12-28"; // date du post 1 (AAAA-MM-JJ)
+const DEBUT = "2026-12-23"; // jour de lancement (AAAA-MM-JJ)
+const LOT_LANCEMENT = 11;   // nombre de posts publiés le jour du lancement (Bienvenue + fiches 1 à 10), espacés par le robot
 const HEURE = "18:30";
 const RYTHME = 1;           // jours entre deux posts (1 = tous les jours)
 
@@ -34,6 +35,9 @@ const BIO = [
 ].join("\n");
 
 const posts = JSON.parse(readFileSync(join(ROOT, "contenus.json"), "utf8"));
+// Numérotation : le post « Bienvenue » (type "bienvenue", en tête de liste) porte le n° 0, les fiches gardent 1, 2, 3…
+const DECALAGE = posts[0]?.type === "bienvenue" ? 0 : 1;
+posts.forEach((p, i) => { p.n = i + DECALAGE; });
 const SLIDES = ["slide_1_titre", "slide_2_titre", "slide_2_texte", "slide_3_titre", "slide_3_texte",
   "slide_4_titre", "slide_4_texte", "slide_5_titre", "slide_5_texte"];
 
@@ -41,8 +45,8 @@ const SLIDES = ["slide_1_titre", "slide_2_titre", "slide_2_texte", "slide_3_titr
 const mots = (s) => s.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
 const erreurs = [];
 if (!posts.length) erreurs.push("aucun post dans contenus.json");
-posts.forEach((p, i) => {
-  const n = i + 1;
+posts.forEach((p) => {
+  const n = p.n;
   for (const k of SLIDES) {
     if (!p[k]) erreurs.push(`#${n} ${k} vide`);
     else {
@@ -67,12 +71,12 @@ const [an, mois, jour] = DEBUT.split("-").map(Number);
 const JOURS = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."];
 const MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
 posts.forEach((p, i) => {
-  const d = new Date(Date.UTC(an, mois - 1, jour + i * RYTHME));
+  const d = new Date(Date.UTC(an, mois - 1, jour + Math.max(0, i - LOT_LANCEMENT + 1) * RYTHME));
   p.date = d.toISOString().slice(0, 10);
-  p.date_lisible = `${JOURS[d.getUTCDay()]} ${d.getUTCDate()} ${MOIS[d.getUTCMonth()]} ${d.getUTCFullYear()} · ${HEURE.replace(":", " h ")}`;
+  p.date_lisible = `${JOURS[d.getUTCDay()]} ${d.getUTCDate()} ${MOIS[d.getUTCMonth()]} ${d.getUTCFullYear()} · ${i < LOT_LANCEMENT ? "lancement" : HEURE.replace(":", " h ")}`;
 });
 if (Number.isNaN(Date.UTC(an, mois - 1, jour)) || !/^\d\d:\d\d$/.test(HEURE)) erreurs.push("DEBUT ou HEURE mal écrit");
-if (new Set(posts.map((p) => p.date)).size !== posts.length) erreurs.push("deux posts à la même date");
+if (new Set(posts.slice(LOT_LANCEMENT - 1).map((p) => p.date)).size !== posts.length - LOT_LANCEMENT + 1) erreurs.push("deux posts à la même date après le lancement");
 if (BIO.length > 150) erreurs.push(`bio de ${BIO.length} caractères (150 max)`);
 if (NOM_AFFICHE.length > 30) erreurs.push(`nom affiché de ${NOM_AFFICHE.length} caractères (30 max)`);
 if (!/^[a-z0-9._]{1,30}$/.test(IDENTIFIANT)) erreurs.push("identifiant Instagram invalide");
@@ -93,9 +97,9 @@ writeFileSync(join(ROOT, "contenus.csv"), "\uFEFF" + [COLONNES.join(","), ...lig
 // ---------- Calendrier, bio, données de la page d'aperçu ----------
 const slug = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
   .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").split("-").slice(0, 6).join("-");
-const dossierDe = (p, i) => `${String(i + 1).padStart(2, "0")}-${slug(p.sujet)}`;
+const dossierDe = (p) => `${String(p.n).padStart(2, "0")}-${slug(p.sujet)}`;
 writeFileSync(join(ROOT, "calendrier.csv"), "\uFEFF" + [["N", "Date", "Heure", "Jour", "Titre", "Dossier"].join(","),
-  ...posts.map((p, i) => [i + 1, p.date, HEURE, p.date_lisible.split(" ")[0], p.slide_1_titre, `posts/${dossierDe(p, i)}`].map(cell).join(","))]
+  ...posts.map((p) => [p.n, p.date, HEURE, p.date_lisible.split(" ")[0], p.slide_1_titre, `posts/${dossierDe(p)}`].map(cell).join(","))]
   .join("\r\n") + "\r\n");
 mkdirSync(join(ROOT, "profil"), { recursive: true });
 writeFileSync(join(ROOT, "profil", "bio.txt"),
@@ -103,7 +107,7 @@ writeFileSync(join(ROOT, "profil", "bio.txt"),
 mkdirSync(join(ROOT, "apercu"), { recursive: true });
 writeFileSync(join(ROOT, "apercu", "posts.json"), JSON.stringify({
   profil: { identifiant: IDENTIFIANT, nom: NOM_AFFICHE, bio: BIO },
-  posts: posts.map((p, i) => ({ n: i + 1, dir: dossierDe(p, i), titre: p.slide_1_titre, sujet: p.sujet,
+  posts: posts.map((p) => ({ n: p.n, dir: dossierDe(p), titre: p.slide_1_titre, sujet: p.sujet,
     motif: p.motif, date: p.date, quand: p.date_lisible, legende: p.legende_instagram })),
 }));
 
@@ -165,7 +169,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round
 function html(p, i) {
   let corps;
   if (i === 1) {
-    corps = `${motif(p.motif, "fond")}<div class="page couv">${motif(p.motif, "grand")}<div class="petit">FICHE PRATIQUE</div><div class="trait"></div>
+    corps = `${motif(p.motif, "fond")}<div class="page couv">${motif(p.motif, "grand")}<div class="petit">${esc(p.etiquette || "FICHE PRATIQUE")}</div><div class="trait"></div>
       <h1>${esc(p.slide_1_titre)}</h1><div class="trait"></div></div>
       <div class="glisse">Glisse →</div>`;
   } else {
@@ -187,7 +191,7 @@ html, body { width: 1080px; height: 1080px; background: ${C.vert}; }
 .rond { position: absolute; inset: 64px; border: 8px solid ${C.terracotta}; border-radius: 50%; }
 .logo { position: absolute; left: 50%; top: 150px; width: 520px; height: 520px; transform: translateX(-50%); color: ${C.fond}; stroke-width: 3.4; }
 .nom { position: absolute; left: 0; right: 0; top: 670px; text-align: center; font: 700 104px/1 Lora; color: ${C.fond}; }
-.sous { position: absolute; left: 0; right: 0; top: 800px; text-align: center; font: 600 38px/1 Montserrat; letter-spacing: .3em; padding-left: .3em; color: ${C.terracotta}; }
+.sous { position: absolute; left: 0; right: 0; top: 792px; text-align: center; font: 700 58px/1 Montserrat; letter-spacing: .16em; padding-left: .16em; color: ${C.terracotta}; }
 </style></head><body><div class="rond"></div>${motif("lavande", "logo")}<div class="nom">Pause</div><div class="sous">BOTANIQUE</div></body></html>`;
 // Bibliothèques système de Chromium extraites localement (pas besoin de sudo) : voir LISEZMOI.md
 const libs = join(ROOT, ".libs/root/usr/lib/x86_64-linux-gnu");
@@ -205,9 +209,9 @@ if (seulProfil || !choix.length) {
 const page = await browser.newPage({ viewport: { width: 1080, height: 1350 } });
 const debordements = [];
 for (const [idx, p] of posts.entries()) {
-  const n = idx + 1;
+  const n = p.n;
   if (seulProfil || (choix.length && !choix.includes(n))) continue;
-  const dossier = join(ROOT, "posts", dossierDe(p, idx));
+  const dossier = join(ROOT, "posts", dossierDe(p));
   mkdirSync(dossier, { recursive: true });
   writeFileSync(join(dossier, "legende.txt"), p.legende_instagram + "\n");
   for (let i = 1; i <= 5; i++) {

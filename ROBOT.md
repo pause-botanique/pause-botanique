@@ -77,7 +77,7 @@ Si le message est « aucun compte Instagram rattaché à ce jeton » : récupèr
 (affiché à côté du compte dans *Générer des jetons d'accès*) et ajoute-le dans GitHub → *Settings* →
 *Secrets and variables* → *Actions* → onglet **Variables** → *New repository variable* : Name `IG_ID`, Value l'identifiant.
 
-C'est terminé : à partir du **lundi 28 décembre**, un post part chaque jour vers 18 h 30.
+C'est terminé : le jour du lancement (23/12), le robot publie le post « Bienvenue » puis les fiches 1 à 10, espacés de 10 minutes. Ensuite, une fiche part chaque jour vers 18 h 30.
 GitHub lance parfois les tâches planifiées avec un retard de 5 à 30 minutes.
 
 ---

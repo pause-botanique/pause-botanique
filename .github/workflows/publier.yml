@@ -22,7 +22,7 @@ concurrency:
 jobs:
   publier:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 180   # le jour du lancement : 11 posts espacés de 10 min
     steps:
       - uses: actions/checkout@v4
 
