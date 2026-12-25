@@ -77,21 +77,40 @@ async function story(p, publier) {
   return (await ig(`/${moi.user_id}/media_publish`, { method: "POST", params: { creation_id: id } })).id;
 }
 
-// Reel : la vidéo est envoyée directement depuis le dépôt (envoi « resumable »), puis publiée
+// Reel : la vidéo est envoyée directement depuis le dépôt (envoi « resumable »), puis publiée.
+// Le serveur d'envoi d'Instagram renvoie parfois une erreur passagère (« Request processing failed ») :
+// on réessaie avec un nouveau conteneur, et au dernier essai on laisse Instagram télécharger la vidéo depuis GitHub.
+async function envoyerReel(p, video, parUrl) {
+  const params = { media_type: "REELS", caption: p.legende_reel, share_to_feed: "false" };
+  if (parUrl) params.video_url = `${BASE}/posts/${p.dir}/reel.mp4`; else params.upload_type = "resumable";
+  const conteneur = await ig(`/${moi.user_id}/media`, { method: "POST", params });
+  if (!parUrl) {
+    const uri = conteneur.uri || `https://rupload.facebook.com/ig-api-upload/v27.0/${conteneur.id}`;
+    const r = await fetch(uri, { method: "POST", body: video,
+      headers: { Authorization: `OAuth ${TOKEN}`, offset: "0", file_size: String(video.length) } });
+    const rep = await r.json().catch(() => ({}));
+    if (!r.ok || rep.success === false || rep.error) throw new Error(`envoi de la vidéo refusé : ${rep.error?.message || rep.debug_info?.message || r.status}`);
+  }
+  await attendrePret(conteneur.id, "Reel", 40); // une vidéo peut demander une dizaine de minutes de traitement
+  return conteneur.id;
+}
 async function reel(p, publier) {
   const fichier = join(ROOT, "posts", p.dir, "reel.mp4");
   if (!existsSync(fichier)) throw new Error(`vidéo absente : posts/${p.dir}/reel.mp4`);
   const video = readFileSync(fichier);
-  const conteneur = await ig(`/${moi.user_id}/media`, { method: "POST", params: {
-    media_type: "REELS", upload_type: "resumable", caption: p.legende_reel, share_to_feed: "false" } });
-  const uri = conteneur.uri || `https://rupload.facebook.com/ig-api-upload/v27.0/${conteneur.id}`;
-  const r = await fetch(uri, { method: "POST", body: video,
-    headers: { Authorization: `OAuth ${TOKEN}`, offset: "0", file_size: String(video.length) } });
-  const rep = await r.json().catch(() => ({}));
-  if (!r.ok || rep.success === false || rep.error) throw new Error(`envoi de la vidéo refusé : ${rep.error?.message || rep.debug_info?.message || r.status}`);
-  await attendrePret(conteneur.id, "Reel", 40); // une vidéo peut demander une dizaine de minutes de traitement
+  const ESSAIS = [false, false, true]; // envoi direct, envoi direct, puis téléchargement par Instagram depuis GitHub
+  let id, derniere;
+  for (const [i, parUrl] of ESSAIS.entries()) {
+    try { id = await envoyerReel(p, video, parUrl); break; }
+    catch (e) {
+      derniere = e;
+      console.log(`⚠ Reel, essai ${i + 1}/${ESSAIS.length}${parUrl ? " (via GitHub)" : ""} : ${e.message}`);
+      if (i < ESSAIS.length - 1) await attendre((i + 1) * 4 * PAUSE_MS); // 1 min, puis 2 min
+    }
+  }
+  if (!id) throw derniere;
   if (!publier) return null;
-  return (await ig(`/${moi.user_id}/media_publish`, { method: "POST", params: { creation_id: conteneur.id } })).id;
+  return (await ig(`/${moi.user_id}/media_publish`, { method: "POST", params: { creation_id: id } })).id;
 }
 
 // 1. Compte Instagram à utiliser
