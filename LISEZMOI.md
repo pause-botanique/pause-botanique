@@ -64,3 +64,9 @@ Taille des textes : `ECHELLE` dans le script (1.5 par défaut ; 1 = tailles exac
 
 > Avant de publier, relis les fiches : ce sont des contenus santé. Le ton et les mentions respectent le prompt,
 > mais une relecture humaine reste indispensable.
+
+## Fiches vitrines, couvertures inversées et « Stories à la une »
+- Une fiche peut porter `"date_forcee": "AAAA-MM-JJ"` : elle sort du calendrier régulier et part ce jour-là, après la fiche du jour (ex. les 3 fiches vitrines n°91 à 93, à épingler).
+- `"vitrine": true` ou un numéro impair à partir de 15 : couverture sur fond vert (damier dans la grille).
+- `node generer_visuels.mjs --une` : couvertures des « Stories à la une » dans `profil/a-la-une/` (à poser à la main dans Instagram).
+- `node generer_visuels.mjs --apercu fiches.json dossier` : rend des fiches hors calendrier pour les relire, sans toucher à `posts/`.

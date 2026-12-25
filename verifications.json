@@ -2052,5 +2052,116 @@
     "url": "https://rhs.org.uk/herbs/containers"
    }
   ]
+ },
+ "91": {
+  "sujet": "Les 10 règles d'or des huiles essentielles",
+  "date": "2026-12-25",
+  "empreinte": "4dc4c990f8f10f89",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "slide_2_texte (importante) : Il manque la règle du rangement hors de portée des enfants. C'est la première cause d'intoxication (âge médian 3 ans, flacon confondu avec la vitamine D). Pour une fiche « règles d'or » épinglée, c'est indispensable. Je l'intègre à la règle 4 pour garder 10 règles.",
+   "slide_4_texte (importante) : « Demande conseil » est trop faible : l'ANSES et les centres antipoison déconseillent les huiles essentielles pendant la grossesse et l'allaitement, chez l'enfant et en cas d'asthme. Il manque aussi la conduite à tenir en cas d'ingestion : ne pas faire vomir.",
+   "legende_instagram (mineure) : La légende doit reprendre le rangement hors de portée des enfants, ajouté en slide 2."
+  ],
+  "sources": [
+   {
+    "affirmation": "Huiles essentielles déconseillées aux enfants et aux femmes enceintes (substances neurotoxiques ou fœtotoxiques), à garder hors de portée des enfants ; vigilance en cas d'asthme",
+    "organisme": "ANSES",
+    "url": "https://www.anses.fr/fr/content/huiles-essentielles-risques-et-precautions"
+   },
+   {
+    "affirmation": "Intoxications aux huiles essentielles signalées aux centres antipoison : surtout des ingestions chez de jeunes enfants, dont des confusions avec un médicament",
+    "organisme": "ANSES (rapport de toxicovigilance 2022)",
+    "url": "https://www.anses.fr/fr/system/files/VPC2022SA0190RA.pdf?download=1"
+   },
+   {
+    "affirmation": "Après une ingestion : ne pas faire vomir, rincer la bouche, appeler le centre antipoison",
+    "organisme": "INSPQ (santé publique du Québec)",
+    "url": "https://www.inspq.qc.ca/mieux-vivre/enfant/soins-sante/premiers-soins/empoisonnement-et-contact-avec-des-produits-dangereux"
+   },
+   {
+    "affirmation": "Huiles essentielles : intérêt réel mais limites et risques (BfR)",
+    "organisme": "BfR",
+    "url": "https://www.bfr.bund.de/assets/01_Ver%C3%B6ffentlichungen/FAQ_englisch/essential_oils-fragrant-benefits-with-limitations.pdf"
+   }
+  ]
+ },
+ "92": {
+  "sujet": "Par où commencer en aromathérapie et en tisanes : le guide débutant de Pause Botanique",
+  "date": "2026-12-25",
+  "empreinte": "8ead78a0294f477a",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "slide_4_texte (majeure) : Les précautions propres au tea tree manquent alors que c'est l'une des trois huiles conseillées : c'est un sensibilisant cutané modéré (SCCS), et il devient plus allergisant une fois oxydé (air, chaleur, lumière). Le seuil « avant 6 ans » est aussi plus permissif que l'EMA : tea tree et lavande seulement à partir de 12 ans, menthe poivrée pas avant 8 ans en usage cutané (et contre-indiquée avant 2 ans, risque de laryngospasme). La mention « visage d'un enfant » est trop étroite : la menthe poivrée doit rester loin du visage et des yeux quel que soit l'âge."
+  ],
+  "sources": [
+   {
+    "affirmation": "Les médicaments à base d'huile de tea tree sont réservés à l'adulte et à l'adolescent de plus de 12 ans ; effets indésirables : irritation, réactions cutanées allergiques ; contre-indiqué en cas d'hypersensibilité (y compris à la colophane)",
+    "organisme": "EMA / HMPC",
+    "url": "https://www.ema.europa.eu/en/medicines/herbal/melaleucae-aetheroleum"
+   },
+   {
+    "affirmation": "Monographie UE de l'huile essentielle de Melaleuca (tea tree) : âge minimal, contre-indications, mises en garde",
+    "organisme": "EMA / HMPC",
+    "url": "https://www.ema.europa.eu/en/documents/herbal-monograph/final-european-union-herbal-monograph-melaleuca-alternifolia-maiden-and-betch-cheel-m-linariifolia-smith-m-dissitiflora-f-mueller-and-or-other-species-melaleuca-aetheroleum-first-version_en.pdf"
+   },
+   {
+    "affirmation": "Le tea tree est un sensibilisant cutané modéré ; il s'oxyde à l'air et à la chaleur en formant des produits qui augmentent son pouvoir sensibilisant",
+    "organisme": "Commission européenne / SCCS",
+    "url": "https://health.ec.europa.eu/publications/sccs-scientific-opinion-tea-tree-oil-casec-no-68647-73-4-285-377-1_en"
+   },
+   {
+    "affirmation": "Menthe poivrée : contre-indiquée avant 2 ans (le menthol peut provoquer apnée réflexe et laryngospasme) et chez l'enfant ayant des antécédents de convulsions ; usage cutané non recommandé avant 8 ans",
+    "organisme": "EMA / HMPC",
+    "url": "https://www.ema.europa.eu/en/medicines/herbal/menthae-piperitae-aetheroleum"
+   },
+   {
+    "affirmation": "Les huiles essentielles sont déconseillées aux enfants et aux femmes enceintes (substances neurotoxiques ou fœtotoxiques)",
+    "organisme": "ANSES",
+    "url": "https://www.anses.fr/fr/content/huiles-essentielles-risques-et-precautions"
+   },
+   {
+    "affirmation": "L'ANSES et les centres antipoison recommandent aux asthmatiques et aux femmes enceintes ou allaitantes de ne pas utiliser d'huiles essentielles en diffusion",
+    "organisme": "ANSES / Centres antipoison",
+    "url": "https://www.anses.fr/fr/content/sprays-et-diffuseurs-base-dhuiles-essentielles-lanses-appelle-la-vigilance"
+   }
+  ]
+ },
+ "93": {
+  "sujet": "Le calendrier des tisanes de l'hiver : une tasse le matin, une tasse le soir",
+  "date": "2026-12-25",
+  "empreinte": "9de860dec2e67de2",
+  "verificateur": "agent pharmacien / phytothérapeute / aromatologue",
+  "corrections_appliquees": [
+   "slide_4_texte (importante) : Le romarin par voie orale est contre-indiqué en cas d'obstruction des voies biliaires, de calculs biliaires, d'inflammation de la vésicule ou de maladie du foie. L'EMA/HMPC le déconseille aussi pendant la grossesse et l'allaitement, et avant 12 ans. La contre-indication biliaire et hépatique est absente.",
+   "slide_2_texte (mineure) : « Traditionnellement utilisés pour accompagner les matins d'hiver » ne correspond à aucun usage traditionnel reconnu. L'HMPC retient le thym pour la toux grasse des rhumes et le romarin pour les troubles digestifs légers. La dose (une cuillère à café, environ 1 à 2 g, 10 min à couvert) est conforme."
+  ],
+  "sources": [
+   {
+    "affirmation": "Romarin (feuille) : usage traditionnel pour la dyspepsie ; déconseillé avant 12 ans, pendant la grossesse et l'allaitement ; à éviter en cas d'obstruction biliaire, de calculs, de cholécystite ou de maladie du foie",
+    "organisme": "EMA/HMPC",
+    "url": "https://www.ema.europa.eu/en/medicines/herbal/rosmarini-folium"
+   },
+   {
+    "affirmation": "Thym : tisane de 1 à 2 g dans 150 ml d'eau bouillante, 3 à 4 fois par jour ; usage traditionnel pour la toux grasse des rhumes ; déconseillé avant 4 ans",
+    "organisme": "EMA/HMPC",
+    "url": "https://www.ema.europa.eu/en/documents/herbal-monograph/final-community-herbal-monograph-thymus-vulgaris-l-and-thymus-zygis-l-herba_en.pdf"
+   },
+   {
+    "affirmation": "Tilleul : usage traditionnel pour le stress mental léger et le rhume ; pas de données avant 4 ans",
+    "organisme": "EMA/HMPC",
+    "url": "https://www.ema.europa.eu/en/medicines/herbal/tiliae-flos"
+   },
+   {
+    "affirmation": "Verveine odorante : usage traditionnel pour les troubles légers du sommeil et le stress",
+    "organisme": "EMA/HMPC",
+    "url": "https://www.ema.europa.eu/en/medicines/herbal/verbenae-citriodorae-folium"
+   },
+   {
+    "affirmation": "Camomille : contre-indiquée en cas d'allergie aux astéracées",
+    "organisme": "EMA/HMPC",
+    "url": "https://www.ema.europa.eu/en/medicines/herbal/matricariae-flos"
+   }
+  ]
  }
 }

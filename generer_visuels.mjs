@@ -76,13 +76,18 @@ posts.forEach((p) => {
 const [an, mois, jour] = DEBUT.split("-").map(Number);
 const JOURS = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."];
 const MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+// Une fiche peut avoir une date imposée (« date_forcee », ex. les fiches vitrines) : elle sort du calendrier régulier
+let rang = 0;
 posts.forEach((p, i) => {
-  const d = new Date(Date.UTC(an, mois - 1, jour + Math.max(0, i - LOT_LANCEMENT + 1) * RYTHME));
+  const d = p.date_forcee ? new Date(p.date_forcee + "T00:00:00Z")
+    : new Date(Date.UTC(an, mois - 1, jour + Math.max(0, rang++ - LOT_LANCEMENT + 1) * RYTHME));
   p.date = d.toISOString().slice(0, 10);
   p.date_lisible = `${JOURS[d.getUTCDay()]} ${d.getUTCDate()} ${MOIS[d.getUTCMonth()]} ${d.getUTCFullYear()} · ${i < LOT_LANCEMENT ? "lancement" : HEURE.replace(":", " h ")}`;
 });
 if (Number.isNaN(Date.UTC(an, mois - 1, jour)) || !/^\d\d:\d\d$/.test(HEURE)) erreurs.push("DEBUT ou HEURE mal écrit");
-if (new Set(posts.slice(LOT_LANCEMENT - 1).map((p) => p.date)).size !== posts.length - LOT_LANCEMENT + 1) erreurs.push("deux posts à la même date après le lancement");
+const reguliers = posts.filter((p) => !p.date_forcee);
+if (posts.some((p) => p.date_forcee && !/^\d{4}-\d\d-\d\d$/.test(p.date_forcee))) erreurs.push("date_forcee mal écrite (AAAA-MM-JJ)");
+if (new Set(reguliers.slice(LOT_LANCEMENT - 1).map((p) => p.date)).size !== reguliers.length - LOT_LANCEMENT + 1) erreurs.push("deux posts à la même date après le lancement");
 if (BIO.length > 150) erreurs.push(`bio de ${BIO.length} caractères (150 max)`);
 if (NOM_AFFICHE.length > 30) erreurs.push(`nom affiché de ${NOM_AFFICHE.length} caractères (30 max)`);
 if (!/^[a-z0-9._]{1,30}$/.test(IDENTIFIANT)) erreurs.push("identifiant Instagram invalide");
@@ -93,7 +98,7 @@ if (erreurs.length) {
   console.error("Contrôles en échec :\n- " + erreurs.join("\n- "));
   process.exit(1);
 }
-console.log(`Contrôles OK : ${posts.length} posts conformes, bio de ${BIO.length}/150 caractères, du ${posts[0].date} au ${posts.at(-1).date}.`);
+console.log(`Contrôles OK : ${posts.length} posts conformes, bio de ${BIO.length}/150 caractères, du ${posts[0].date} au ${posts.map((p) => p.date).sort().at(-1)}.`);
 if (process.argv.includes("--check")) process.exit(0);
 
 // Légende du Reel : courte, renvoie vers le carrousel ; reprend les hashtags et la mention légale de la fiche
@@ -181,9 +186,13 @@ svg { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round
 .grand { display: block; width: 210px; height: 210px; margin: 0 auto 44px; color: ${C.terracotta}; }
 .coin { position: absolute; top: 80px; right: 84px; width: 140px; height: 140px; color: ${C.vert}; opacity: .18; }
 .fond { position: absolute; bottom: -90px; left: -90px; width: 420px; height: 420px; color: ${C.vert}; opacity: .06; stroke-width: 1.6; }
+/* couverture inversée (fond vert) : une fiche sur 2 à partir de la n°15, et les fiches vitrines, pour rythmer la grille */
+body.inv { background: ${C.vert}; color: ${C.fond}; }
+body.inv .fond { color: ${C.fond}; opacity: .07; }
 .petit { font-size: ${px(15)}; text-align: center; letter-spacing: .2em; font-weight: 600; color: ${C.terracotta}; }
 `;
 
+const inversee = (p) => Boolean(p.vitrine) || (p.n >= 15 && p.n % 2 === 1); // une fiche sur deux, à partir de la n°15 (non encore publiée)
 function html(p, i) {
   let corps;
   if (i === 1) {
@@ -191,17 +200,29 @@ function html(p, i) {
       <h1>${esc(p.slide_1_titre)}</h1>${p.latin ? `<div class="latin">${esc(p.latin)}</div>` : ""}<div class="trait"></div></div>
       <div class="glisse">Glisse →</div>`;
   } else {
-    const texte = `<p>${esc(p[`slide_${i}_texte`])}</p>`;
+    // liste numérotée (« 1. … 2. … ») : une règle par ligne
+    const brut = esc(p[`slide_${i}_texte`]);
+    const texte = `<p>${/^\d+\. /.test(brut) ? brut.replace(/ (\d+\. )/g, "<br>$1") : brut}</p>`;
     corps = `${motif(p.motif, "coin")}<div class="page"><div class="num">${String(i - 1).padStart(2, "0")} / 04</div>
       <h2>${esc(p[`slide_${i}_titre`])}</h2><div class="trait"></div>
       ${i === 4 ? `<div class="encadre">${texte}</div>` : texte}</div>`;
   }
   return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>${css}</style></head>
-    <body>${corps}<div class="compte">${COMPTE}</div></body></html>`;
+    <body${i === 1 && inversee(p) ? ' class="inv"' : ""}>${corps}<div class="compte">${COMPTE}</div></body></html>`;
 }
 
 const choix = process.argv.slice(2).map(Number).filter(Boolean);
-const seulProfil = process.argv.includes("--profil");
+const seulProfil = process.argv.includes("--profil") || process.argv.includes("--une");
+// Aperçu : node generer_visuels.mjs --apercu fiches.json dossier  → rend des fiches hors calendrier, sans rien toucher à posts/
+const iApercu = process.argv.indexOf("--apercu");
+const APERCU = iApercu > 0 ? { fiches: JSON.parse(readFileSync(process.argv[iApercu + 1], "utf8")), dossier: process.argv[iApercu + 2] } : null;
+// Couvertures des « Stories à la une » (1080×1920 ; Instagram n'en garde que le rond central)
+const UNES = [["1-bienvenue", "pousse"], ["2-huiles-essentielles", "flacon"], ["3-tisanes", "tasse"], ["4-assiette", "bol"], ["5-soins", "goutte"], ["6-rituels", "lune"]];
+const une = (m) => `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${css}
+html, body { width: 1080px; height: 1920px; background: ${C.vert}; }
+.rond { position: absolute; left: 190px; top: 610px; width: 700px; height: 700px; border: 10px solid ${C.terracotta}; border-radius: 50%; }
+.ico { position: absolute; left: 340px; top: 760px; width: 400px; height: 400px; color: ${C.fond}; stroke-width: 3.4; }
+</style></head><body><div class="rond"></div>${motif(m, "ico")}</body></html>`;
 
 // Photo de profil : Instagram l'affiche en rond, tout tient dans le cercle central
 const profil = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${css}
@@ -216,7 +237,18 @@ const libs = join(ROOT, ".libs/root/usr/lib/x86_64-linux-gnu");
 const browser = await chromium.launch({
   env: { ...process.env, LD_LIBRARY_PATH: [libs, process.env.LD_LIBRARY_PATH].filter(Boolean).join(":") },
 });
-if (seulProfil || !choix.length) {
+if (process.argv.includes("--une")) {
+  const pu = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
+  mkdirSync(join(ROOT, "profil", "a-la-une"), { recursive: true });
+  for (const [nom, m] of UNES) {
+    await pu.setContent(une(m), { waitUntil: "load" });
+    await pu.screenshot({ path: join(ROOT, "profil", "a-la-une", `${nom}.png`) });
+  }
+  await pu.close();
+  console.log(`✓ profil/a-la-une/ (${UNES.length} couvertures)`);
+} else if (APERCU) {
+  // rien ici : les fiches d'aperçu sont rendues dans la boucle ci-dessous
+} else if (seulProfil || !choix.length) {
   const pp = await browser.newPage({ viewport: { width: 1080, height: 1080 } });
   await pp.setContent(profil, { waitUntil: "load" });
   await pp.evaluate(() => document.fonts.ready);
@@ -227,10 +259,11 @@ if (seulProfil || !choix.length) {
 const page = await browser.newPage({ viewport: { width: 1080, height: 1350 } });
 const pageStory = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
 const debordements = [];
-for (const [idx, p] of posts.entries()) {
+const aRendre = APERCU ? APERCU.fiches.map((f, k) => ({ n: posts.length + k, ...f })) : posts;
+for (const [idx, p] of aRendre.entries()) {
   const n = p.n;
-  if (seulProfil || (choix.length && !choix.includes(n))) continue;
-  const dossier = join(ROOT, "posts", dossierDe(p));
+  if (seulProfil || (!APERCU && choix.length && !choix.includes(n))) continue;
+  const dossier = APERCU ? join(APERCU.dossier, dossierDe(p)) : join(ROOT, "posts", dossierDe(p));
   mkdirSync(dossier, { recursive: true });
   writeFileSync(join(dossier, "legende.txt"), p.legende_instagram + "\n");
   for (let i = 1; i <= 5; i++) {
@@ -264,7 +297,7 @@ for (const [idx, p] of posts.entries()) {
   await pageStory.evaluate(() => document.fonts.ready);
   await pageStory.screenshot({ path: join(dossier, "story.jpg"), type: "jpeg", quality: 90 });
   // Reel (vidéo 9:16 avec fond sonore composé)
-  fabriquerReel(dossier, p);
+  if (!APERCU) fabriquerReel(dossier, p);
   console.log(`✓ ${dossier.replace(ROOT + "/", "")}`);
 }
 await browser.close();
