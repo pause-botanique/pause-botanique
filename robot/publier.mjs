@@ -43,7 +43,21 @@ const VERIFS = lireVerifications(ROOT);
 const aujourdhui = process.env.DATE_JOUR ||
   new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris" }).format(new Date()); // AAAA-MM-JJ, heure de Paris
 
-async function ig(chemin, { method = "GET", params = {} } = {}) {
+// Limite d'appels atteinte (« Application request limit reached », codes 4, 17, 32, 613) : Instagram demande d'attendre.
+// L'appel n'a pas été exécuté, on peut donc le refaire sans risque de doublon : 5, 10, 20 puis 30 min d'attente.
+const ATTENTES_LIMITE = [5, 10, 20, 30].map((min) => min * Number(process.env.MINUTE_MS || 60000));
+const estLimite = (e) => [4, 17, 32, 613].includes(e.code) || /request limit|rate limit|too many/i.test(e.message || "");
+async function ig(chemin, options = {}) {
+  for (let k = 0; ; k++) {
+    try { return await appel(chemin, options); }
+    catch (err) {
+      if (!err.limite || k >= ATTENTES_LIMITE.length) throw err;
+      console.log(`⚠ Limite d'appels Instagram atteinte : nouvel essai dans ${ATTENTES_LIMITE[k] / Number(process.env.MINUTE_MS || 60000)} min.`);
+      await attendre(ATTENTES_LIMITE[k]);
+    }
+  }
+}
+async function appel(chemin, { method = "GET", params = {} } = {}) {
   const url = new URL(API + chemin);
   const init = { method, headers: { Authorization: `Bearer ${TOKEN}` } };
   if (method === "GET") for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
@@ -53,7 +67,7 @@ async function ig(chemin, { method = "GET", params = {} } = {}) {
   if (!r.ok || data.error) {
     const e = data.error || {};
     const indice = e.code === 190 ? " → jeton expiré ou invalide : génère-en un nouveau (voir ROBOT.md)." : "";
-    throw new Error(`API ${method} ${chemin} : ${e.message || r.status}${indice}`);
+    throw Object.assign(new Error(`API ${method} ${chemin} : ${e.message || r.status}${indice}`), { limite: estLimite(e) });
   }
   return data;
 }
@@ -227,7 +241,8 @@ for (const [k, p] of liste.entries()) {
     method: "POST", params: { media_type: "CAROUSEL", children: enfants.join(","), caption: p.legende },
   });
   await attendrePret(carrousel.id, "Carrousel");
-  const { id: media } = await ig(`/${moi.user_id}/media_publish`, { method: "POST", params: { creation_id: carrousel.id } });
+  const { id: media } = await ig(`/${moi.user_id}/media_publish`, { method: "POST", params: { creation_id: carrousel.id } })
+    .catch((e) => stop(`post ${p.n} non publié : ${e.message}${e.limite ? " (limite d'appels Instagram : il repartira au prochain passage)" : ""}`));
   etat[p.n] = { media, le: new Date().toISOString() };
   sauver();
   console.log(`✓ Post ${p.n} publié (média ${media}).`);
