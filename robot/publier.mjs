@@ -30,7 +30,25 @@ const ESSAIS_MAX = 20;                                  // 20 × 15 s = 5 min ma
 const ESPACEMENT_MIN = Number(process.env.ESPACEMENT_MIN ?? 10); // minutes entre deux posts publiés le même jour
 const TACHE = process.env.TACHE === "reel" ? "reel" : "carrousel";
 
-const stop = (msg) => { console.error(`✗ ${msg}`); process.exit(1); };
+// Plusieurs passages planifiés par jour (voir publier.yml) : le robot ne fait que ce qui reste à faire.
+//   - avant l'heure (12 h 25 pour le Reel, 18 h 25 pour le carrousel, heure de Paris) il ne fait rien :
+//     les deux horaires d'été et d'hiver sont planifiés, le changement d'heure est donc automatique ;
+//   - un échec en journée n'est pas une erreur : le passage suivant réessaie. Seul l'échec du dernier passage
+//     de la journée (après 16 h pour le Reel, 22 h pour le carrousel) déclenche l'e-mail d'alerte de GitHub.
+const PLANIFIE = process.env.PLANIFIE === "1" && !ESSAI;
+const [hParis, mParis] = (process.env.HEURE_PARIS || new Intl.DateTimeFormat("fr-FR",
+  { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date())).split(":").map(Number);
+const minutesParis = hParis * 60 + mParis;
+const dernierPassage = !PLANIFIE || minutesParis >= (TACHE === "reel" ? 16 * 60 : 22 * 60);
+const stop = (msg) => {
+  console.error(`✗ ${msg}`);
+  if (!dernierPassage) { console.log("→ Nouvel essai automatique au prochain passage de la journée, rien à faire de ton côté."); process.exit(0); }
+  process.exit(1);
+};
+if (PLANIFIE && minutesParis < (TACHE === "reel" ? 12 * 60 + 25 : 18 * 60 + 25)) {
+  console.log(`Passage de ${hParis} h ${String(mParis).padStart(2, "0")} (heure de Paris) : trop tôt pour ${TACHE === "reel" ? "le Reel" : "le post"}, rien à faire.`);
+  process.exit(0);
+}
 process.on("unhandledRejection", (e) => stop(e?.message || String(e)));
 if (!TOKEN) stop("IG_TOKEN manquant (secret GitHub « IG_TOKEN »).");
 if (!BASE.startsWith("http")) stop("IMAGES_BASE manquant ou invalide.");
@@ -164,6 +182,7 @@ const moi = await compte();
 console.log(`Compte : @${moi.username} (id ${moi.user_id}) · méthode : ${MODE === "instagram" ? "Instagram login" : "unified login"} · aujourd'hui : ${aujourdhui}`);
 
 const sauver = () => writeFileSync(ETAT, JSON.stringify(etat, null, 2) + "\n");
+const jourParis = (iso) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris" }).format(new Date(iso));
 
 // Tâche « reel » (vers 12 h 30) : le Reel de la plus ancienne fiche déjà parue en carrousel et sans Reel
 if (TACHE === "reel") {
@@ -192,11 +211,20 @@ if (TACHE === "reel") {
 //    Après une panne ou un blocage du compte, le rattrapage est limité à MAX_PAR_JOUR posts par soir (2 par défaut),
 //    les plus anciens d'abord : publier dix posts d'un coup paraîtrait suspect à Instagram.
 const MAX_PAR_JOUR = Number(process.env.MAX_PAR_JOUR || 2);
+// Story manquée à un passage précédent (post publié aujourd'hui sans story) : on la retente
+if (!ESSAI) for (const p of posts) {
+  const e = etat[p.n];
+  if (!e?.media || e.story || !e.le || jourParis(e.le) !== aujourdhui) continue;
+  try { e.story = await story(p, true); sauver(); console.log(`✓ Story de la fiche ${p.n} publiée (rattrapage).`); }
+  catch (err) { console.log(`⚠ Story de la fiche ${p.n} toujours impossible : ${err.message}`); }
+}
+const dejaAujourdhui = Object.values(etat).filter((e) => e.le && jourParis(e.le) === aujourdhui).length; // limite par jour, tous passages confondus
 const tousDus = posts.filter((p) => p.date <= aujourdhui && !etat[p.n]).sort((a, b) => a.date.localeCompare(b.date) || a.n - b.n);
-const dus = tousDus.slice(0, MAX_PAR_JOUR);
-if (tousDus.length > dus.length) console.log(`${tousDus.length} posts en attente : ${dus.length} ce soir (${dus.map((p) => p.n).join(", ")}), les autres les jours suivants.`);
+const dus = tousDus.slice(0, Math.max(0, MAX_PAR_JOUR - dejaAujourdhui));
+if (dus.length && tousDus.length > dus.length) console.log(`${tousDus.length} posts en attente : ${dus.length} ce soir (${dus.map((p) => p.n).join(", ")}), les autres les jours suivants.`);
 const suivant = posts.find((p) => !etat[p.n]);
 if (!dus.length) {
+  if (tousDus.length) { console.log(`Déjà ${dejaAujourdhui} post(s) publié(s) aujourd'hui : les ${tousDus.length} en attente partiront les jours suivants.`); process.exit(0); }
   console.log(suivant ? `Rien à publier aujourd'hui. Prochain : post ${suivant.n} le ${suivant.quand}.` : `Les ${posts.length} posts sont publiés : ajoute les suivants dans contenus.json (voir LISEZMOI.md).`);
   if (!ESSAI || !suivant) process.exit(0);
 }

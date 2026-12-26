@@ -1,12 +1,19 @@
-name: Publier le post du jour (carrousel + story à 18 h 30, Reel à 12 h 30)
+name: Publier le post du jour (carrousel + story vers 18 h 30, Reel vers 12 h 30, avec rattrapages)
 
 on:
   schedule:
-    # 17 h 30 UTC = 18 h 30 à Paris en hiver (GitHub peut lancer avec quelques minutes de retard).
-    # À partir du 28 mars (heure d'été), mettre "30 16 * * *" pour rester à 18 h 30.
+    # Plusieurs passages par jour : le robot ne fait que ce qui reste à faire (jamais de doublon).
+    # Heures en UTC ; le robot vérifie l'heure de Paris, donc rien à changer aux changements d'heure.
+    # Carrousel + story : 16 h 30 UTC (18 h 30 en été), 17 h 30 UTC (18 h 30 en hiver), puis 2 passages de rattrapage.
+    - cron: "30 16 * * *"
     - cron: "30 17 * * *"
-    # 11 h 30 UTC = 12 h 30 à Paris : le Reel du jour (à passer à "30 10 * * *" en heure d'été).
+    - cron: "30 19 * * *"
+    - cron: "30 21 * * *"
+    # Reel : 10 h 30 UTC (12 h 30 en été), 11 h 30 UTC (12 h 30 en hiver), puis 2 passages de rattrapage.
+    - cron: "30 10 * * *"
     - cron: "30 11 * * *"
+    - cron: "30 13 * * *"
+    - cron: "30 15 * * *"
   workflow_dispatch:
     inputs:
       essai:
@@ -43,7 +50,8 @@ jobs:
           IG_ID: ${{ vars.IG_ID }}
           IMAGES_BASE: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}
           ESSAI: ${{ github.event_name == 'workflow_dispatch' && inputs.essai && '--essai' || '' }}
-          TACHE: ${{ github.event.schedule == '30 11 * * *' && 'reel' || inputs.tache || 'carrousel' }}
+          TACHE: ${{ contains(fromJSON('["30 10 * * *","30 11 * * *","30 13 * * *","30 15 * * *"]'), github.event.schedule) && 'reel' || inputs.tache || 'carrousel' }}
+          PLANIFIE: ${{ github.event_name == 'schedule' && '1' || '' }}
         run: node robot/publier.mjs $ESSAI
 
       - name: Enregistrer le post publié

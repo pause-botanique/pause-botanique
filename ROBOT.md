@@ -89,7 +89,10 @@ GitHub lance parfois les tâches planifiées avec un retard de 5 à 30 minutes.
 - **Jeton** : sa durée dépend de la configuration (indiquée dans l'aperçu, souvent « n'expire jamais » en unified login ;
   60 jours avec l'ancienne méthode). S'il expire, le robot l'indique dans l'onglet Actions : refais l'étape 4.6
   (*Générer un jeton*) puis mets à jour le secret `IG_TOKEN`.
-- **Heure d'été** (à partir du 28 mars) : dans `.github/workflows/publier.yml`, remplace `30 17` par `30 16`.
+- **Heure d'été / d'hiver** : rien à faire, les deux horaires sont planifiés et le robot vérifie l'heure de Paris.
+- **Passages de rattrapage** : 4 passages pour le carrousel (dès 18 h 30) et 4 pour le Reel (dès 12 h 30). Un passage ne fait
+  que ce qui reste à faire (jamais de doublon, 2 posts et 1 Reel par jour au maximum). Un échec en journée est réessayé
+  au passage suivant ; seul l'échec du dernier passage (vers 22 h 30 ou 16 h 30) envoie un e-mail d'alerte GitHub.
 - **Modifier un post avant sa date** : modifie `contenus.json`, relance `node generer_visuels.mjs`, puis
   `git add -A && git commit -m "Correction" && git push`.
 - **Jour manqué** (panne, jeton expiré) : le robot publie le post en retard le lendemain, puis continue dans l'ordre.
