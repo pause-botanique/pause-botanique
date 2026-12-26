@@ -155,7 +155,12 @@ if (TACHE === "reel") {
 
 // 2. Posts à publier : ceux dont la date est arrivée et qui ne sont pas encore publiés, du plus ancien au plus récent.
 //    D'habitude un seul par jour ; le jour du lancement (ou après une panne), plusieurs, espacés de ESPACEMENT_MIN minutes.
-const dus = posts.filter((p) => p.date <= aujourdhui && !etat[p.n]);
+//    Après une panne ou un blocage du compte, le rattrapage est limité à MAX_PAR_JOUR posts par soir (2 par défaut),
+//    les plus anciens d'abord : publier dix posts d'un coup paraîtrait suspect à Instagram.
+const MAX_PAR_JOUR = Number(process.env.MAX_PAR_JOUR || 2);
+const tousDus = posts.filter((p) => p.date <= aujourdhui && !etat[p.n]).sort((a, b) => a.date.localeCompare(b.date) || a.n - b.n);
+const dus = tousDus.slice(0, MAX_PAR_JOUR);
+if (tousDus.length > dus.length) console.log(`${tousDus.length} posts en attente : ${dus.length} ce soir (${dus.map((p) => p.n).join(", ")}), les autres les jours suivants.`);
 const suivant = posts.find((p) => !etat[p.n]);
 if (!dus.length) {
   console.log(suivant ? `Rien à publier aujourd'hui. Prochain : post ${suivant.n} le ${suivant.quand}.` : `Les ${posts.length} posts sont publiés : ajoute les suivants dans contenus.json (voir LISEZMOI.md).`);
