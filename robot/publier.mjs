@@ -51,7 +51,8 @@ async function ig(chemin, options = {}) {
   for (let k = 0; ; k++) {
     try { return await appel(chemin, options); }
     catch (err) {
-      if (!err.limite || k >= ATTENTES_LIMITE.length) throw err;
+      // media_publish : jamais refait à l'aveugle (Instagram publie parfois malgré l'erreur) → voir publierConteneur()
+      if (!err.limite || k >= ATTENTES_LIMITE.length || chemin.endsWith("/media_publish")) throw err;
       console.log(`⚠ Limite d'appels Instagram atteinte : nouvel essai dans ${ATTENTES_LIMITE[k] / Number(process.env.MINUTE_MS || 60000)} min.`);
       await attendre(ATTENTES_LIMITE[k]);
     }
@@ -72,6 +73,25 @@ async function appel(chemin, { method = "GET", params = {} } = {}) {
   return data;
 }
 const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
+// Publication d'un conteneur. Si Instagram répond « limite d'appels », la publication a parfois eu lieu quand même
+// (vu le 26/12) : avant de réessayer, on vérifie sur le compte avec retrouver() pour ne jamais publier en double.
+async function publierConteneur(id, retrouver) {
+  for (let k = 0; ; k++) {
+    try { return (await ig(`/${moi.user_id}/media_publish`, { method: "POST", params: { creation_id: id } })).id; }
+    catch (err) {
+      if (!err.limite || k >= ATTENTES_LIMITE.length) throw err;
+      console.log(`⚠ Limite d'appels Instagram atteinte à la publication : vérification dans ${ATTENTES_LIMITE[k] / Number(process.env.MINUTE_MS || 60000)} min.`);
+      await attendre(ATTENTES_LIMITE[k]);
+      const trouve = await retrouver().catch(() => null);
+      if (trouve) { console.log(`Publié malgré l'erreur (média ${trouve}).`); return trouve; }
+      if (trouve === false) throw err; // impossible de vérifier (story) : on ne prend pas le risque d'un doublon
+    }
+  }
+}
+const dejaSurLeCompte = (debut) => async () => {
+  const r = await ig(`/${moi.user_id}/media`, { params: { fields: "id,caption", limit: "10" } });
+  return (r.data || []).find((m) => (m.caption || "").startsWith(debut))?.id || null;
+};
 async function attendrePret(id, nom, max = ESSAIS_MAX) {
   for (let k = 0; k < max; k++) {
     const { status_code } = await ig(`/${id}`, { params: { fields: "status_code" } });
@@ -88,7 +108,7 @@ async function story(p, publier) {
   const { id } = await ig(`/${moi.user_id}/media`, { method: "POST", params: { image_url, media_type: "STORIES" } });
   await attendrePret(id, "Story");
   if (!publier) return null;
-  return (await ig(`/${moi.user_id}/media_publish`, { method: "POST", params: { creation_id: id } })).id;
+  return publierConteneur(id, async () => false);
 }
 
 // Reel : la vidéo est envoyée directement depuis le dépôt (envoi « resumable »), puis publiée.
@@ -124,7 +144,7 @@ async function reel(p, publier) {
   }
   if (!id) throw derniere;
   if (!publier) return null;
-  return (await ig(`/${moi.user_id}/media_publish`, { method: "POST", params: { creation_id: id } })).id;
+  return publierConteneur(id, dejaSurLeCompte(p.legende_reel.slice(0, 80)));
 }
 
 // 1. Compte Instagram à utiliser
@@ -204,7 +224,14 @@ for (const [k, p] of liste.entries()) {
   const deja = (recents.data || []).find((m) => (m.caption || "").startsWith(debut));
   if (deja) {
     console.log(`Déjà publié (média ${deja.id}) : je l'enregistre sans republier.`);
-    if (!ESSAI) { etat[p.n] = { media: deja.id, le: deja.timestamp }; sauver(); }
+    if (!ESSAI) {
+      etat[p.n] = { media: deja.id, le: deja.timestamp }; sauver();
+      // publié malgré une erreur lors d'un passage précédent : on rattrape sa story s'il date de moins de 26 h
+      if (Date.now() - new Date(deja.timestamp).getTime() < 26 * 3600e3) {
+        try { etat[p.n].story = await story(p, true); sauver(); console.log(`✓ Story publiée en rattrapage (média ${etat[p.n].story}).`); }
+        catch (e) { console.log(`⚠ Story non publiée : ${e.message}`); }
+      }
+    }
     continue;
   }
 
@@ -241,7 +268,7 @@ for (const [k, p] of liste.entries()) {
     method: "POST", params: { media_type: "CAROUSEL", children: enfants.join(","), caption: p.legende },
   });
   await attendrePret(carrousel.id, "Carrousel");
-  const { id: media } = await ig(`/${moi.user_id}/media_publish`, { method: "POST", params: { creation_id: carrousel.id } })
+  const media = await publierConteneur(carrousel.id, dejaSurLeCompte(debut))
     .catch((e) => stop(`post ${p.n} non publié : ${e.message}${e.limite ? " (limite d'appels Instagram : il repartira au prochain passage)" : ""}`));
   etat[p.n] = { media, le: new Date().toISOString() };
   sauver();
