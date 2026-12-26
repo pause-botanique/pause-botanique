@@ -111,6 +111,18 @@ const dejaSurLeCompte = (debut) => async () => {
   const r = await ig(`/${moi.user_id}/media`, { params: { fields: "id,caption", limit: "10" } });
   return (r.data || []).find((m) => (m.caption || "").startsWith(debut))?.id || null;
 };
+// Légende publiée (avec le sujet en tête pour le référencement) ; l'anti-doublon reconnaît aussi l'ancienne forme
+const legendeDe = (p) => p.legende_publiee || p.legende;
+const dejaLegende = (p, caption = "") => [legendeDe(p), p.legende].some((l) => caption.startsWith(l.slice(0, 80)));
+// Slide de carrousel avec texte alternatif ; si Instagram refuse ce champ, on recommence sans (jamais bloquant)
+let altAccepte = true;
+async function slide(image_url, alt) {
+  if (alt && altAccepte) {
+    try { return await ig(`/${moi.user_id}/media`, { method: "POST", params: { image_url, is_carousel_item: "true", alt_text: alt.slice(0, 1000) } }); }
+    catch (e) { if (e.limite) throw e; altAccepte = false; console.log(`⚠ Texte alternatif refusé par Instagram (${e.message}) : slides publiées sans.`); }
+  }
+  return ig(`/${moi.user_id}/media`, { method: "POST", params: { image_url, is_carousel_item: "true" } });
+}
 async function attendrePret(id, nom, max = ESSAIS_MAX) {
   for (let k = 0; k < max; k++) {
     const { status_code } = await ig(`/${id}`, { params: { fields: "status_code" } });
@@ -225,7 +237,7 @@ if (!ESSAI) {
   const attente = posts.filter((p) => p.date <= aujourdhui && !etat[p.n]);
   const recents = attente.length ? (await ig(`/${moi.user_id}/media`, { params: { fields: "id,caption,timestamp", limit: "25" } })).data || [] : [];
   for (const p of attente) {
-    const deja = recents.find((m) => (m.caption || "").startsWith(p.legende.slice(0, 80)));
+    const deja = recents.find((m) => dejaLegende(p, m.caption));
     if (!deja) continue;
     console.log(`Post ${p.n} déjà sur le compte (média ${deja.id}) : je l'enregistre sans le republier.`);
     etat[p.n] = { media: deja.id, le: deja.timestamp }; sauver();
@@ -269,9 +281,8 @@ for (const [k, p] of liste.entries()) {
   console.log("Images : 5/5 accessibles en JPEG.");
 
   // 4. Sécurité anti-doublon : si la légende est déjà sur le compte, on note le post comme publié sans le republier
-  const debut = p.legende.slice(0, 80);
   const recents = await ig(`/${moi.user_id}/media`, { params: { fields: "id,caption,timestamp", limit: "25" } });
-  const deja = (recents.data || []).find((m) => (m.caption || "").startsWith(debut));
+  const deja = (recents.data || []).find((m) => dejaLegende(p, m.caption));
   if (deja) {
     console.log(`Déjà publié (média ${deja.id}) : je l'enregistre sans republier.`);
     if (!ESSAI) {
@@ -293,7 +304,8 @@ for (const [k, p] of liste.entries()) {
     // Test de la permission de publier : on prépare la slide 1 SANS la publier.
     // Ce brouillon n'apparaît jamais sur le compte et Instagram le supprime seul au bout de 24 h.
     try {
-      const { id } = await ig(`/${moi.user_id}/media`, { method: "POST", params: { image_url: images[0], is_carousel_item: "true" } });
+      const { id } = await slide(images[0], p.alt?.[0]);
+      console.log(altAccepte && p.alt ? "Texte alternatif : accepté par Instagram." : "Texte alternatif : non pris en charge, publication sans.");
       await attendrePret(id, "Slide de test");
       console.log("Permission de publier : OK (slide de test préparée par Instagram, non publiée).");
       await story(p, false);
@@ -310,15 +322,15 @@ for (const [k, p] of liste.entries()) {
   // 5. Publication : 5 conteneurs d'images → 1 conteneur carrousel → publication
   const enfants = [];
   for (const [i, image_url] of images.entries()) {
-    const { id } = await ig(`/${moi.user_id}/media`, { method: "POST", params: { image_url, is_carousel_item: "true" } });
+    const { id } = await slide(image_url, p.alt?.[i]);
     await attendrePret(id, `Slide ${i + 1}`);
     enfants.push(id);
   }
   const carrousel = await ig(`/${moi.user_id}/media`, {
-    method: "POST", params: { media_type: "CAROUSEL", children: enfants.join(","), caption: p.legende },
+    method: "POST", params: { media_type: "CAROUSEL", children: enfants.join(","), caption: legendeDe(p) },
   });
   await attendrePret(carrousel.id, "Carrousel");
-  const media = await publierConteneur(carrousel.id, dejaSurLeCompte(debut))
+  const media = await publierConteneur(carrousel.id, dejaSurLeCompte(legendeDe(p).slice(0, 80)))
     .catch((e) => stop(`post ${p.n} non publié : ${e.message}${e.limite ? " (limite d'appels Instagram : il repartira au prochain passage)" : ""}`));
   etat[p.n] = { media, le: maintenant() };
   sauver();

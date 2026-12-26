@@ -102,6 +102,18 @@ console.log(`Contrôles OK : ${posts.length} posts conformes, bio de ${BIO.lengt
 if (process.argv.includes("--check")) process.exit(0);
 
 // Légende du Reel : courte, renvoie vers le carrousel ; reprend les hashtags et la mention légale de la fiche
+// Référencement : la légende publiée commence par le sujet de la fiche (déjà vérifié), riche en mots-clés recherchés
+// (« huile essentielle de… », « sommeil », « tisane »…) ; la recherche Instagram lit surtout ce début de légende.
+function legendePubliee(p) {
+  if (p.type === "bienvenue") return p.legende_instagram;
+  return `${p.sujet}\n\n${p.legende_instagram}`;
+}
+// Texte alternatif de chaque slide (lu par les lecteurs d'écran et par la recherche Instagram), tiré du texte vérifié
+function textesAlternatifs(p) {
+  return [1, 2, 3, 4, 5].map((i) => i === 1
+    ? `Fiche pratique Pause Botanique, « ${p.slide_1_titre} »${p.latin ? ` (${p.latin})` : ""}. Couverture, à faire glisser pour lire la suite.`
+    : `${p.slide_1_titre}, partie ${i - 1} sur 4. ${p[`slide_${i}_titre`]} : ${p[`slide_${i}_texte`]}`);
+}
 function legendeReel(p) {
   const [corps] = p.legende_instagram.split("\n\n");
   const tags = (p.legende_instagram.match(/#\w+/gu) || []).join(" ");
@@ -130,7 +142,7 @@ mkdirSync(join(ROOT, "apercu"), { recursive: true });
 writeFileSync(join(ROOT, "apercu", "posts.json"), JSON.stringify({
   profil: { identifiant: IDENTIFIANT, nom: NOM_AFFICHE, bio: BIO },
   posts: posts.map((p) => ({ n: p.n, dir: dossierDe(p), titre: p.slide_1_titre, sujet: p.sujet,
-    motif: p.motif, date: p.date, quand: p.date_lisible, legende: p.legende_instagram, legende_reel: legendeReel(p), empreinte: p.empreinte, ...(p.vitrine ? { vitrine: true } : {}) })),
+    motif: p.motif, date: p.date, quand: p.date_lisible, legende: p.legende_instagram, legende_reel: legendeReel(p), legende_publiee: legendePubliee(p), alt: textesAlternatifs(p), empreinte: p.empreinte, ...(p.vitrine ? { vitrine: true } : {}) })),
 }));
 
 // ---------- Visuels ----------
