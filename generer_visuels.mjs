@@ -130,7 +130,7 @@ mkdirSync(join(ROOT, "apercu"), { recursive: true });
 writeFileSync(join(ROOT, "apercu", "posts.json"), JSON.stringify({
   profil: { identifiant: IDENTIFIANT, nom: NOM_AFFICHE, bio: BIO },
   posts: posts.map((p) => ({ n: p.n, dir: dossierDe(p), titre: p.slide_1_titre, sujet: p.sujet,
-    motif: p.motif, date: p.date, quand: p.date_lisible, legende: p.legende_instagram, legende_reel: legendeReel(p), empreinte: p.empreinte })),
+    motif: p.motif, date: p.date, quand: p.date_lisible, legende: p.legende_instagram, legende_reel: legendeReel(p), empreinte: p.empreinte, ...(p.vitrine ? { vitrine: true } : {}) })),
 }));
 
 // ---------- Visuels ----------

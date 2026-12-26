@@ -91,7 +91,7 @@ GitHub lance parfois les tâches planifiées avec un retard de 5 à 30 minutes.
   (*Générer un jeton*) puis mets à jour le secret `IG_TOKEN`.
 - **Heure d'été / d'hiver** : rien à faire, les deux horaires sont planifiés et le robot vérifie l'heure de Paris.
 - **Passages de rattrapage** : 4 passages pour le carrousel (dès 18 h 30) et 4 pour le Reel (dès 12 h 30). Un passage ne fait
-  que ce qui reste à faire (jamais de doublon, 2 posts et 1 Reel par jour au maximum). Un échec en journée est réessayé
+  que ce qui reste à faire (jamais de doublon ; par jour au maximum : 1 fiche et 1 Reel ; les fiches vitrines partent toutes le jour prévu). Un échec en journée est réessayé
   au passage suivant ; seul l'échec du dernier passage (vers 22 h 30 ou 16 h 30) envoie un e-mail d'alerte GitHub.
 - **Modifier un post avant sa date** : modifie `contenus.json`, relance `node generer_visuels.mjs`, puis
   `git add -A && git commit -m "Correction" && git push`.

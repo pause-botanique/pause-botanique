@@ -90,6 +90,7 @@ async function appel(chemin, { method = "GET", params = {} } = {}) {
   }
   return data;
 }
+const maintenant = () => process.env.MAINTENANT || new Date().toISOString(); // MAINTENANT : pour les tests
 const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
 // Publication d'un conteneur. Si Instagram répond « limite d'appels », la publication a parfois eu lieu quand même
 // (vu le 26/12) : avant de réessayer, on vérifie sur le compte avec retrouver() pour ne jamais publier en double.
@@ -208,9 +209,9 @@ if (TACHE === "reel") {
 
 // 2. Posts à publier : ceux dont la date est arrivée et qui ne sont pas encore publiés, du plus ancien au plus récent.
 //    D'habitude un seul par jour ; le jour du lancement (ou après une panne), plusieurs, espacés de ESPACEMENT_MIN minutes.
-//    Après une panne ou un blocage du compte, le rattrapage est limité à MAX_PAR_JOUR posts par soir (2 par défaut),
+//    Après une panne ou un blocage du compte, le rattrapage est limité à MAX_PAR_JOUR fiche par jour (1 par défaut ; les vitrines à part),
 //    les plus anciens d'abord : publier dix posts d'un coup paraîtrait suspect à Instagram.
-const MAX_PAR_JOUR = Number(process.env.MAX_PAR_JOUR || 2);
+const MAX_PAR_JOUR = Number(process.env.MAX_PAR_JOUR || 1);
 // Story manquée à un passage précédent (post publié aujourd'hui sans story) : on la retente
 if (!ESSAI) for (const p of posts) {
   const e = etat[p.n];
@@ -218,9 +219,30 @@ if (!ESSAI) for (const p of posts) {
   try { e.story = await story(p, true); sauver(); console.log(`✓ Story de la fiche ${p.n} publiée (rattrapage).`); }
   catch (err) { console.log(`⚠ Story de la fiche ${p.n} toujours impossible : ${err.message}`); }
 }
-const dejaAujourdhui = Object.values(etat).filter((e) => e.le && jourParis(e.le) === aujourdhui).length; // limite par jour, tous passages confondus
+// Posts en attente mais déjà visibles sur le compte (publiés malgré une erreur lors d'un passage précédent) :
+// on les enregistre sans les republier, sans qu'ils comptent dans la limite du jour, et on rattrape leur story (< 26 h).
+if (!ESSAI) {
+  const attente = posts.filter((p) => p.date <= aujourdhui && !etat[p.n]);
+  const recents = attente.length ? (await ig(`/${moi.user_id}/media`, { params: { fields: "id,caption,timestamp", limit: "25" } })).data || [] : [];
+  for (const p of attente) {
+    const deja = recents.find((m) => (m.caption || "").startsWith(p.legende.slice(0, 80)));
+    if (!deja) continue;
+    console.log(`Post ${p.n} déjà sur le compte (média ${deja.id}) : je l'enregistre sans le republier.`);
+    etat[p.n] = { media: deja.id, le: deja.timestamp }; sauver();
+    if (new Date(maintenant()).getTime() - new Date(deja.timestamp).getTime() < 26 * 3600e3) {
+      try { etat[p.n].story = await story(p, true); sauver(); console.log(`✓ Story du post ${p.n} publiée en rattrapage.`); }
+      catch (e) { console.log(`⚠ Story du post ${p.n} non publiée : ${e.message}`); }
+    }
+  }
+}
+// Limite par jour, tous passages confondus : MAX_PAR_JOUR fiche(s) du calendrier (1 par défaut).
+// Les fiches vitrines (date imposée) n'entrent pas dans cette limite : elles partent toutes le jour prévu.
+const estVitrine = (n) => Boolean(posts.find((p) => p.n === Number(n))?.vitrine);
+const duJour = Object.entries(etat).filter(([, e]) => e.le && jourParis(e.le) === aujourdhui);
+const dejaAujourdhui = duJour.length;
+const placesFiches = Math.max(0, MAX_PAR_JOUR - duJour.filter(([n]) => !estVitrine(n)).length);
 const tousDus = posts.filter((p) => p.date <= aujourdhui && !etat[p.n]).sort((a, b) => a.date.localeCompare(b.date) || a.n - b.n);
-const dus = tousDus.slice(0, Math.max(0, MAX_PAR_JOUR - dejaAujourdhui));
+const dus = [...tousDus.filter((p) => !p.vitrine).slice(0, placesFiches), ...tousDus.filter((p) => p.vitrine)];
 if (dus.length && tousDus.length > dus.length) console.log(`${tousDus.length} posts en attente : ${dus.length} ce soir (${dus.map((p) => p.n).join(", ")}), les autres les jours suivants.`);
 const suivant = posts.find((p) => !etat[p.n]);
 if (!dus.length) {
@@ -255,7 +277,7 @@ for (const [k, p] of liste.entries()) {
     if (!ESSAI) {
       etat[p.n] = { media: deja.id, le: deja.timestamp }; sauver();
       // publié malgré une erreur lors d'un passage précédent : on rattrape sa story s'il date de moins de 26 h
-      if (Date.now() - new Date(deja.timestamp).getTime() < 26 * 3600e3) {
+      if (new Date(maintenant()).getTime() - new Date(deja.timestamp).getTime() < 26 * 3600e3) {
         try { etat[p.n].story = await story(p, true); sauver(); console.log(`✓ Story publiée en rattrapage (média ${etat[p.n].story}).`); }
         catch (e) { console.log(`⚠ Story non publiée : ${e.message}`); }
       }
@@ -298,7 +320,7 @@ for (const [k, p] of liste.entries()) {
   await attendrePret(carrousel.id, "Carrousel");
   const media = await publierConteneur(carrousel.id, dejaSurLeCompte(debut))
     .catch((e) => stop(`post ${p.n} non publié : ${e.message}${e.limite ? " (limite d'appels Instagram : il repartira au prochain passage)" : ""}`));
-  etat[p.n] = { media, le: new Date().toISOString() };
+  etat[p.n] = { media, le: maintenant() };
   sauver();
   console.log(`✓ Post ${p.n} publié (média ${media}).`);
   try {
